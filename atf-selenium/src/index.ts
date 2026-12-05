@@ -65,14 +65,13 @@ class SeleniumEngine implements UiEngine {
   }
   async select(selector: string, label: string) {
     const element = await this.actionable(selector);
-    const options = await element.findElements(By.css('option'));
-    for (const option of options) {
-      if ((await option.getText()).trim() === label && await option.isEnabled()) {
-        await option.click();
-        return;
-      }
-    }
-    throw new Error('No matching enabled option for ' + selector);
+    const option = await this.driver.executeScript<WebElement | null>(
+      (select: HTMLSelectElement, text: string) => Array.from(select.options ?? []).find(candidate =>
+        candidate.text.trim() === text && !candidate.matches(':disabled')) ?? null,
+      element, label
+    );
+    if (!option) throw new Error('No matching enabled option for ' + selector);
+    await option.click();
   }
   private async actionable(selector: string, editable = false): Promise<WebElement> {
     const element = await this.driver.wait(async () => {

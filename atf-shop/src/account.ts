@@ -29,6 +29,8 @@ export async function registerAccount(evidence: ShopEvidence, base: string, sett
   const validation = shopApi.registration(registration);
   const fields = ['LOGIN_EMAIL','LOGIN_PASSWORD','LOGIN_SUBMIT'] as const;
   try {
+    if (registration.status < 200 || registration.status > 299)
+      throw new Error('Original registration request returned HTTP ' + registration.status + '.');
     await ui.await('Registration returns to sign in', '/auth/login', () => ui.currentUrl(), url => new URL(url).pathname.startsWith('/auth/login'));
     for (const field of fields) await evidence.ready(field);
   } catch (problem) {
