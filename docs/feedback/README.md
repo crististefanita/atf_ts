@@ -12,8 +12,8 @@ ATF_TS deține identitățile scenariilor, configurarea de execuție și verific
 | TS-004 | Înregistrează dovezile Node native în registrul comun al schimbărilor de teste. | Verificat în ambele ediții cu câte o rulare nativă admisă și una respinsă. |
 | TS-005 | Folosește Toolkitul publicat de J0 pentru a măsura fișierele rapoartelor Shop și a păstra verdictul nativ. | Rapoartele Playwright și Selenium existente au fost reconciliate, cu 5/5 cazuri pe fiecare motor. |
 | TS-006 | Citează surse din commitul Git și leagă reluarea de inventarul capturat al dovezilor. | Verificat. Sursele neurmărite sunt excluse. Editarea, ștergerea sau adăugarea unei dovezi blochează reluarea. |
-| TS-007 | Calculează termenul Extent de la intrarea în coadă și oprește întregul arbore de procese la expirare. | Deschis. TypeScript pornește termenul după așteptare și oprește doar procesul Java direct. |
-| TS-008 | Leagă rapoartele originale păstrate din catalog și asociază modulele cu selecțiile native de teste. | Deschis. Depozitul are un index al amprentelor și verdictelor. Fișierele HTML și recipisele originale rămân în copia de calificare. |
+| TS-007 | Calculează termenul Extent de la intrarea în coadă și oprește arborele de procese la expirarea unei cereri active. | Verificat cu procese reale. O cerere expirată în coadă este eliminată. Expirarea unei cereri active sau a opririi eliberează arborele. |
+| TS-008 | Leagă rapoartele originale din catalog și asociază modulele cu selecțiile native de teste. | Matricea este verificată față de fișierele testelor native. HTML-urile și recipisele originale rămân în copia de calificare. |
 
 ## Dovezile calificării Shop
 

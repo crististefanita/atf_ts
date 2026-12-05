@@ -16,6 +16,7 @@ atf-governance/test/
 atf-governance/bridge/src/
 atf-node/src/
 atf-node/test/
+atf-reporting/src/transport.ts
 atf-reporting/test/
 atf-shop/src/
 atf-shop/test/

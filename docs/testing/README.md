@@ -8,6 +8,26 @@ Alege verificarea cea mai restrânsă care poate eșua pentru comportamentul urm
 | Componentă browser | Furnizor real, HTTP pasiv și randare Extent pe o pagină locală | npm run test:browsers |
 | Shop | Cele șase identități originale în aplicația configurată | npm run test:shop |
 
+<a id="test-coverage"></a>
+
+## Acoperirea modulelor
+
+✓ marchează modulul care deține teste pentru selecție. Linia indică lipsa unui fișier de test pentru acea selecție. Componenta de browser verifică ambii furnizori prin adaptorul Node comun.
+
+| Modul | Implicit | Componentă browser | Shop |
+| --- | :---: | :---: | :---: |
+| [atf-core](../../atf-core/README.md) | ✓ | — | — |
+| [atf-api](../../atf-api/README.md) | ✓ | — | — |
+| [atf-ui](../../atf-ui/README.md) | ✓ | — | — |
+| [atf-playwright](../../atf-playwright/README.md) | — | — | — |
+| [atf-selenium](../../atf-selenium/README.md) | — | — | — |
+| [atf-reporting](../../atf-reporting/README.md) | ✓ | — | — |
+| [atf-node](../../atf-node/README.md) | — | ✓ | — |
+| [atf-shop-contracts](../../atf-shop-contracts/README.md) | ✓ | — | — |
+| [atf-shop](../../atf-shop/README.md) | ✓ | — | ✓ |
+| [atf-rag](../../atf-rag/README.md) | ✓ | — | — |
+| [atf-governance](../../atf-governance/README.md) | ✓ | — | — |
+
 ## Cum devine observația Shop verdict?
 
 ```mermaid

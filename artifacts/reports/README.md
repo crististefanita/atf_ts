@@ -10,6 +10,7 @@ Calificarea asociază invocarea nativă Node cu raportul Extent produs de aceea�
 
 - [Contractul raportului](../../docs/Reporting.md)
 - [Interpretarea rezultatelor](../../docs/testing/Results.md)
+- [Matricea modulelor și selecțiilor](../../docs/testing/README.md#test-coverage)
 
 ## Structura calificării Shop
 

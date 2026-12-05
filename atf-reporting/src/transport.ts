@@ -1,26 +1,42 @@
-import { spawn, spawnSync } from 'node:child_process';
+import { execFile, spawn, spawnSync } from 'node:child_process';
 import type { ChildProcessWithoutNullStreams } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { delimiter, join } from 'node:path';
 import { createInterface } from 'node:readline';
-import { once } from 'node:events';
 
 const jar = 'atf-reporting-1.0.0-j31.jar';
+const renderOperations = new Set(['flush', 'audit', 'close']);
+const terminationBudgetMs = 5_000;
 type JsonObject = Record<string, unknown>;
 interface Reply { id: number; ok: boolean; data?: JsonObject; result?: JsonObject; error?: string }
+interface BridgeCommand { executable: string; args: readonly string[] }
+interface PendingReply {
+  id: number;
+  deadline: number;
+  expired: Error;
+  resolve: (value: JsonObject) => void;
+  reject: (problem: Error) => void;
+}
 
 export class JavaReportTransport {
   #child: ChildProcessWithoutNullStreams;
   #id = 0;
   #closing = false;
   #tail: Promise<unknown> = Promise.resolve();
-  #pending: { id: number; resolve: (value: JsonObject) => void; reject: (problem: Error) => void } | undefined;
+  #pending: PendingReply | undefined;
   #failure: Error | undefined;
   #stderr = '';
+  #closed: Promise<void>;
+  #termination: Promise<void> | undefined;
+  #disposal: Promise<void> | undefined;
 
-  constructor(root: string, private readonly timeoutMs: number) {
-    this.#child = spawn(javaCommand(), ['-cp', classpath(root), 'com.atf.reporting.bridge.Bridge'], { cwd: root, windowsHide: true });
+  constructor(root: string, private readonly timeoutMs: number, command?: BridgeCommand) {
+    if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2_147_483_647)
+      throw new Error('REPORT-DEADLINE: Use a positive deadline within the Node timer range.');
+    const bridge = command ?? { executable: javaCommand(), args: ['-cp', classpath(root), 'com.atf.reporting.bridge.Bridge'] };
+    this.#child = spawn(bridge.executable, bridge.args, { cwd: root, windowsHide: true, detached: process.platform !== 'win32' });
+    this.#closed = new Promise(resolve => this.#child.once('close', () => resolve()));
     const output = createInterface({ input: this.#child.stdout });
     output.on('line', line => this.accept(line));
     this.#child.stderr.setEncoding('utf8').on('data', (text: string) => { this.#stderr = (this.#stderr + text).slice(-4096); });
@@ -47,8 +63,12 @@ export class JavaReportTransport {
       return;
     }
     const pending = this.#pending;
-    if (!pending || pending.id !== reply.id || typeof reply.ok !== 'boolean') {
+    if (!pending || !reply || pending.id !== reply.id || typeof reply.ok !== 'boolean') {
       this.fail(new Error('Reporting bridge reply has an unexpected id or outcome.'));
+      return;
+    }
+    if (performance.now() >= pending.deadline) {
+      this.fail(pending.expired);
       return;
     }
     this.#pending = undefined;
@@ -61,37 +81,94 @@ export class JavaReportTransport {
     const pending = this.#pending;
     this.#pending = undefined;
     pending?.reject(this.#failure);
+    // Disposal observes any failure to terminate without replacing the original protocol error.
+    void this.stopBridge().catch(() => undefined);
   }
 
   send(op: string, payload: JsonObject = {}): Promise<JsonObject> {
+    if (this.#failure) return Promise.reject(this.#failure);
+    if (this.#closing) return Promise.reject(new Error('Reporting bridge is closed.'));
+    const budget = renderOperations.has(op) ? Math.max(120_000, this.timeoutMs) : this.timeoutMs;
+    const deadline = performance.now() + budget;
+    const expired = new Error('REPORT-DEADLINE: ' + op + ' exceeded its queue and response budget of ' + budget + ' ms.');
+    let activeId: number | undefined;
+    let timer: NodeJS.Timeout;
+    const expiration = new Promise<JsonObject>((_, reject) => {
+      timer = setTimeout(() => {
+        if (activeId !== undefined && this.#pending?.id === activeId) this.fail(expired);
+        reject(expired);
+      }, budget);
+    });
     const task = this.#tail.then(async () => {
       if (this.#failure) throw this.#failure;
       if (this.#closing) throw new Error('Reporting bridge is closed.');
+      if (performance.now() >= deadline) throw expired;
       const id = ++this.#id;
-      const renderBudgetMs = ['flush', 'audit', 'close'].includes(op) ? Math.max(120_000, this.timeoutMs) : this.timeoutMs;
-      const timer = setTimeout(() => {
-        this.fail(new Error('Reporting bridge timed out during ' + op));
-        this.#child.kill();
-      }, renderBudgetMs);
-      try {
-        return await new Promise<JsonObject>((resolve, reject) => {
-          this.#pending = { id, resolve, reject };
-          this.#child.stdin.write(JSON.stringify({ version: 1, id, op, payload }) + '\n', 'utf8');
+      const request = JSON.stringify({ version: 1, id, op, payload }) + '\n';
+      if (performance.now() >= deadline) throw expired;
+      activeId = id;
+      return new Promise<JsonObject>((resolve, reject) => {
+        this.#pending = { id, deadline, expired, resolve, reject };
+        this.#child.stdin.write(request, 'utf8', failure => {
+          if (failure) this.fail(failure);
         });
-      } finally { clearTimeout(timer); }
+      });
     });
     this.#tail = task.catch(() => undefined);
-    return task;
+    return Promise.race([task, expiration]).finally(() => clearTimeout(timer));
   }
 
-  async dispose(): Promise<void> {
-    if (this.#closing) return;
-    this.#closing = true;
-    if (this.#child.exitCode !== null || this.#child.signalCode !== null) return;
-    this.#child.stdin.end();
-    const timer = setTimeout(() => this.#child.kill(), this.timeoutMs);
-    try { await once(this.#child, 'close'); } finally { clearTimeout(timer); }
+  dispose(): Promise<void> {
+    return this.#disposal ??= this.releaseBridge();
   }
+
+  private async releaseBridge(): Promise<void> {
+    this.#closing = true;
+    if (this.#termination) return this.#termination;
+    this.#child.stdin.end();
+    if (!await this.waitForClose(this.timeoutMs)) await this.stopBridge();
+    else await this.#termination;
+  }
+
+  private stopBridge(): Promise<void> {
+    return this.#termination ??= this.terminateAndWait();
+  }
+
+  private async terminateAndWait(): Promise<void> {
+    try {
+      await terminateProcessTree(this.#child);
+      if (!await this.waitForClose(terminationBudgetMs))
+        throw new Error('The bridge did not close its streams.');
+    } catch (problem) {
+      this.#child.kill('SIGKILL');
+      throw new Error('REPORT-TREE: Could not confirm release of the owned bridge process tree.', { cause: problem });
+    }
+  }
+
+  private async waitForClose(budget: number): Promise<boolean> {
+    let timer: NodeJS.Timeout;
+    const expired = new Promise<false>(resolve => { timer = setTimeout(() => resolve(false), budget); });
+    return Promise.race([this.#closed.then(() => true), expired]).finally(() => clearTimeout(timer));
+  }
+}
+
+async function terminateProcessTree(child: ChildProcessWithoutNullStreams): Promise<void> {
+  const pid = child.pid;
+  if (!pid) return;
+  if (process.platform !== 'win32') {
+    try { process.kill(-pid, 'SIGKILL'); }
+    catch (problem) { if ((problem as NodeJS.ErrnoException).code !== 'ESRCH') throw problem; }
+    return;
+  }
+  if (child.exitCode !== null || child.signalCode !== null) return;
+  const systemRoot = process.env.SystemRoot;
+  const taskkill = systemRoot ? join(systemRoot, 'System32', 'taskkill.exe') : 'taskkill.exe';
+  return new Promise((resolve, reject) => {
+    execFile(taskkill, ['/PID', String(pid), '/T', '/F'], { windowsHide: true, timeout: terminationBudgetMs }, error => {
+      if (error) reject(error);
+      else resolve();
+    });
+  });
 }
 
 export function inspectPublishedExtent(root: string, directory: string): readonly string[] {

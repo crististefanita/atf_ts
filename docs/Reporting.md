@@ -18,6 +18,15 @@ Eșecul pregătirii browserului rămâne terminal, fără un pas de business inv
 
 Publicarea și inspecția raportului au un buget separat. Încărcarea motorului de randare nu reduce timpul alocat observațiilor din browser.
 
+| Starea transportului | Termen și rezultat |
+| --- | --- |
+| Cerere în coadă | Timpul se măsoară de la intrarea în coadă. O cerere expirată este eliminată înainte de trimitere. |
+| Cerere activă | Același termen include răspunsul. La expirare, operația eșuează și arborele de procese al punții este oprit. |
+| Scriere, audit sau închidere | Fiecare operație păstrează un termen minim de 120 de secunde, inclusiv timpul petrecut în coadă. |
+| Oprire | Puntea are la dispoziție termenul de oprire pentru a se închide normal. La nevoie, transportul oprește întregul arbore de procese. |
+
+`REPORT-DEADLINE` păstrează eșecul principal. `REPORT-TREE` semnalează o eliberare neconfirmată, pe care raportul o păstrează lângă eșecul principal.
+
 ## Validează publicația originală
 
 Puntea verifică în Extent, în fila Tests, numele scenariilor și punctelor de control, rândurile UI și API și capturile PNG încorporate. JAR-ul verifică și contractul de randare.

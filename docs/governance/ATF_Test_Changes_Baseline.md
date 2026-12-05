@@ -158,6 +158,43 @@ testChanges:
 
 </details>
 
+## TS-007
+
+<details>
+<summary><strong>Controalele verificate de raportare și testare</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-007-EN
+    status: VERIFIED
+    base: 296b5040fb1472bf29368961b83ab149e3a6f46a
+    expires: 2027-01-03
+    reason: Bind reporting queue deadlines, process tree release and native test selection documentation to their reviewed paths.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: a8c669b3f1a48dd2e61b2f290618ba01277c0fc0e8f7d531e872906a3539aa99
+    paths:
+      - atf-governance/test/documents.test.ts
+      - atf-reporting/src/transport.ts
+      - atf-reporting/test/fixtures/bridge-process.mjs
+      - atf-reporting/test/transport.test.ts
+      - config/test-change-paths.txt
+  - id: TS-007-RO
+    status: VERIFIED
+    base: 6ba575aeb591f8f3f4d0d84e765ab4ea066f629a
+    expires: 2027-01-03
+    reason: Bind reporting queue deadlines, process tree release and native test selection documentation to their reviewed paths.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 00fbdb439b2194f7eab377738f08e1b245d7f79a9e5bfdcb947b4977fafa148b
+    paths:
+      - atf-governance/test/documents.test.ts
+      - atf-reporting/src/transport.ts
+      - atf-reporting/test/fixtures/bridge-process.mjs
+      - atf-reporting/test/transport.test.ts
+      - config/test-change-paths.txt
+```
+
+</details>
+
 ## Referințe
 
 - [Biblioteca comună](ATF_Governance_Library.md)
