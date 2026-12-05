@@ -45,9 +45,9 @@ function bridge(entry: string, input: unknown, owner: string): unknown {
   return JSON.parse(output.stdout) as unknown;
 }
 
-export function auditTestChanges(base: string, receipts = '-', owner = projectRoot()) {
-  const args = ['check', owner, base, 'docs/feedback', 'docs/governance/ATF_Test_Changes_Baseline.md',
-    'config/test-change-paths.txt', receipts === '-' ? receipts : resolve(owner, receipts)];
+export function auditTestChanges(base: string, receipts = '-', root = projectRoot(), owner = projectRoot()) {
+  const args = ['check', resolve(root), base, 'docs/feedback', 'docs/governance/ATF_Test_Changes_Baseline.md',
+    'config/test-change-paths.txt', receipts === '-' ? receipts : resolve(root, receipts)];
   const result = spawnBridge('TestChangeAudit', owner, args);
   return { exitCode: result.status ?? 1, output: [result.stdout.trim(), result.stderr.trim()].filter(Boolean).join('\n') };
 }

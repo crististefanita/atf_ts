@@ -1,12 +1,24 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { tmpdir } from 'node:os';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { projectRoot } from '@atf-ts/core';
-import { assertLibraryPins, auditDocumentation, productionDocuments } from '../src/index.js';
+import { assertLibraryPins, auditDocumentation, auditTestChanges, productionDocuments } from '../src/index.js';
 
 const root = projectRoot();
+function withFixture(run: (fixture: string) => void): void {
+  const target = join(root, 'target');
+  mkdirSync(target, { recursive: true });
+  const parent = realpathSync(target);
+  assert.equal(dirname(parent), realpathSync(root));
+  const fixture = mkdtempSync(join(parent, 'governance-'));
+  try { run(fixture); }
+  finally {
+    assert.equal(dirname(realpathSync(fixture)), parent);
+    rmSync(fixture, { recursive: true, force: true });
+  }
+}
 test('consumes the pinned producer artifacts and admits the maintained documentation', () => {
   assertLibraryPins(root);
   const pages = productionDocuments(root);
@@ -14,14 +26,40 @@ test('consumes the pinned producer artifacts and admits the maintained documenta
   assert.deepEqual(auditDocumentation(root,pages).findings,[]);
 });
 test('shared Markdown rejects broken links and gives the owner a repair hint', () => {
-  const fixture = mkdtempSync(join(tmpdir(),'atf-ts-doc-'));
-  try {
+  withFixture(fixture => {
     writeFileSync(join(fixture,'README.md'),'# Owner\n\n[Contract](missing.md)\n');
     const finding = auditDocumentation(fixture,['README.md']).findings.find(row => row.rule.includes('LINK'));
     assert.ok(finding?.hint);
     writeFileSync(join(fixture,'missing.md'),'# Contract\n');
     assert.deepEqual(auditDocumentation(fixture,['README.md']).findings,[]);
-  } finally { rmSync(fixture,{recursive:true,force:true}); }
+  });
+});
+
+test('the published test-change gate rejects an unregistered protected test change', () => {
+  withFixture(fixture => {
+    const put = (path: string, value: string) => {
+      const file = join(fixture, path);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, value);
+    };
+    const git = (...arguments_: string[]) => execFileSync('git', ['-C', fixture, ...arguments_], { encoding: 'utf8' }).trim();
+    git('init', '-q');
+    git('config', 'core.autocrlf', 'false');
+    git('remote', 'add', 'origin', join(fixture, '.git', 'fixture-origin.git'));
+    put('config/test-change-paths.txt', 'atf-node/test/\n');
+    put('docs/feedback/README.md', '# Feedback\n');
+    put('docs/governance/ATF_Test_Changes_Baseline.md', '# Baseline\n');
+    put('atf-node/test/owned.test.ts', '// Original test\n');
+    git('add', '--', '.');
+    git('-c', 'user.name=ATF fixture', '-c', 'user.email=atf@example.test', 'commit', '-qm', 'Fixture baseline');
+    const base = git('rev-parse', 'HEAD');
+    const unchanged = auditTestChanges(base, '-', fixture, root);
+    assert.equal(unchanged.exitCode, 0, unchanged.output);
+    put('atf-node/test/owned.test.ts', '// Changed test\n');
+    const rejected = auditTestChanges(base, '-', fixture, root);
+    assert.notEqual(rejected.exitCode, 0);
+    assert.match(rejected.output, /TEST-CHANGE-REQUIRED/);
+  });
 });
 test('keeps runtime workspaces free of application and test-runner dependencies', () => {
   const meta = JSON.parse(readFileSync(join(root,'package.json'),'utf8')) as {workspaces:string[]};
