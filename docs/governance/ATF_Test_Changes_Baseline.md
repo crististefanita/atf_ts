@@ -23,6 +23,45 @@ node --test --test-name-pattern="^accepts reviewed test changes$" --test-reporte
 
 Folosește URI-ul raportorului și un raport `.node-test.json` nou în directorul extern cu dovezi. `check` citește recipisa verificată din aceeași arhivă externă.
 
+## TS-004
+
+<details>
+<summary><strong>Controale Node verificate</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-004-EN
+    status: VERIFIED
+    base: 75d04009d121b47574137323766c3543bdd20edf
+    expires: 2027-01-03
+    reason: Bind the native Node result to the protected governance integration and exact reviewed changes.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 293c587257659a57896b63a921e06553c0bc745920759ab06a4eb80bc2ee243b
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/GovernancePublication.java
+      - atf-governance/src/index.ts
+      - config/test-change-paths.txt
+      - package.json
+      - scripts/audit-changes.mjs
+      - scripts/test-change.proof.mjs
+  - id: TS-004-RO
+    status: VERIFIED
+    base: 9f52fdb61223399b3f4aed23a7eb8796d45c87e2
+    expires: 2027-01-03
+    reason: Bind the native Node result to the protected governance integration and exact reviewed changes.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 74ec81989fa8216f4b716b71e49e35ac893a32199c1357b553dff7e3b7a16bb7
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/GovernancePublication.java
+      - atf-governance/src/index.ts
+      - config/test-change-paths.txt
+      - package.json
+      - scripts/audit-changes.mjs
+      - scripts/test-change.proof.mjs
+```
+
+</details>
+
 ## Referințe
 
 - [Biblioteca comună](ATF_Governance_Library.md)
