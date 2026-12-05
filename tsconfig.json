@@ -1,0 +1,38 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./atf-core"
+    },
+    {
+      "path": "./atf-api"
+    },
+    {
+      "path": "./atf-ui"
+    },
+    {
+      "path": "./atf-playwright"
+    },
+    {
+      "path": "./atf-selenium"
+    },
+    {
+      "path": "./atf-reporting"
+    },
+    {
+      "path": "./atf-node"
+    },
+    {
+      "path": "./atf-shop-contracts"
+    },
+    {
+      "path": "./atf-shop"
+    },
+    {
+      "path": "./atf-rag"
+    },
+    {
+      "path": "./atf-governance"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Practice Shop contract
+
+The same scenario identity and independent expected values apply to both engines. Reusable framework packages do not know Shop selectors.
+
+| Reference identity | Evidence | Business question |
+| --- | --- | --- |
+| CatalogUiIT | UI | Does the detail preserve catalog identity? |
+| ShopPurchaseUiIT | UI + API | Can the configured guest complete purchase? |
+| ShopUiOnlyPurchaseUiIT | UI | Can visible checkpoints prove the same purchase? |
+| ShopSingleFlowUiIT | UI | Can one consolidated validation explain the purchase? |
+| ShopNewAccountUiIT | UI + API | Can a newly registered customer purchase? |
+| ShopAuthenticatedUiIT | UI + API | Can an independent existing customer purchase? |
+
+## Account fixture
+
+The existing-account case uses a project-local ignored fixture. Provisioning is explicit and refuses to overwrite an existing account file.
+
+<details>
+<summary><strong>Execution recipe</strong></summary>
+
+```sh
+npm run fixture:shop
+npm run test:shop
+```
+
+</details>
+
+- [Scenario identities and setup](../atf-shop/src/index.ts)
+- [Independent expectations](../atf-shop-contracts/src/index.ts)

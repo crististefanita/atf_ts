@@ -1,0 +1,37 @@
+{
+  "name": "atf-ts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
+  "workspaces": [
+    "atf-core",
+    "atf-api",
+    "atf-ui",
+    "atf-playwright",
+    "atf-selenium",
+    "atf-reporting",
+    "atf-node",
+    "atf-shop-contracts",
+    "atf-shop",
+    "atf-rag",
+    "atf-governance"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "build:bridges": "node scripts/build-bridges.mjs",
+    "test": "npm run build && node scripts/test.mjs",
+    "test:browsers": "npm run build && node scripts/test.mjs --browsers",
+    "test:shop": "npm run build && node scripts/test.mjs --shop",
+    "test:governance": "npm run build && node scripts/test.mjs --governance",
+    "audit:editions": "node scripts/audit-editions.mjs",
+    "fixture:shop": "npm run build && node scripts/provision-shop.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1"
+  }
+}

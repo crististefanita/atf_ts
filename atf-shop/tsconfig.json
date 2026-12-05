@@ -1,0 +1,32 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist",
+    "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo"
+  },
+  "include": [
+    "src/**/*.ts",
+    "test/**/*.ts"
+  ],
+  "references": [
+    {
+      "path": "../atf-core"
+    },
+    {
+      "path": "../atf-api"
+    },
+    {
+      "path": "../atf-ui"
+    },
+    {
+      "path": "../atf-shop-contracts"
+    },
+    {
+      "path": "../atf-node"
+    },
+    {
+      "path": "../atf-reporting"
+    }
+  ]
+}

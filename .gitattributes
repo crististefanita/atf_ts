@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.jar binary
+*.png binary
+lib/*.pom -text whitespace=cr-at-eol
