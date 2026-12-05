@@ -2,13 +2,13 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import type { Finding } from './index.js';
+import { measureEvidence, type EvidenceFile } from './evidence-toolkit.js';
 
 type Engine = 'playwright' | 'selenium';
 type Outcome = 'PASS' | 'FAIL' | 'SKIP';
 export interface ExpectedCase { testClass: string; method: string; title: string; policy: string }
 export interface NativeCase { name: string; outcome: Outcome; durationMs: number }
-export interface NativeReceipt {
-  schemaVersion: 1;
+interface ReceiptOrigin {
   engine: Engine;
   runId: string;
   sourceHead: string;
@@ -17,6 +17,7 @@ export interface NativeReceipt {
   htmlSha256: string;
   auditSha256: string;
 }
+export type NativeReceipt = ReceiptOrigin & ({ schemaVersion: 1 } | { schemaVersion: 2; reportFiles: EvidenceFile[] });
 interface Comparison { name: string; expected: string; actual: string; passed: boolean }
 interface Exchange { method: string; url: string; comparisons: Comparison[]; responseBodySha256?: string }
 interface Event {
@@ -28,7 +29,7 @@ interface Audit {
   schemaVersion: number; engine: Engine; runId: string; htmlSha256: string; viewportWidth: number; viewportHeight: number;
   cases: AuditCase[];
 }
-export interface QualifiedEvidence { receipt: NativeReceipt; audit: Audit; findings: Finding[] }
+export interface QualifiedEvidence { receipt: NativeReceipt; audit: Audit; files: EvidenceFile[]; findings: Finding[] }
 
 const digest = (data: Uint8Array) => createHash('sha256').update(data).digest('hex');
 const hash = /^[\da-f]{64}$/;
@@ -41,24 +42,37 @@ function exactOrder(actual: readonly unknown[], expected: readonly unknown[]): b
   return JSON.stringify(actual) === JSON.stringify(expected);
 }
 
-export function inspectQualification(directory: string, expected: readonly ExpectedCase[]): QualifiedEvidence {
+export async function inspectQualification(directory: string, expected: readonly ExpectedCase[]): Promise<QualifiedEvidence> {
+  const files = await measureEvidence(directory);
+  const sha256 = (name: string) => files.find(file => file.path === name)?.sha256;
   const receiptPath = join(directory, 'native.json');
   const auditPath = join(directory, 'audit.json');
-  const reportPath = join(directory, 'extent-report.html');
-  const receipt = JSON.parse(readFileSync(receiptPath, 'utf8')) as NativeReceipt;
+  const rawReceipt = readFileSync(receiptPath);
   const rawAudit = readFileSync(auditPath);
+  const receipt = JSON.parse(rawReceipt.toString('utf8')) as NativeReceipt;
   const audit = JSON.parse(rawAudit.toString('utf8')) as Audit;
-  const html = digest(readFileSync(reportPath));
+  const html = sha256('extent-report.html');
   const findings: Finding[] = [];
 
-  if (receipt.schemaVersion !== 1 || audit.schemaVersion !== 2
+  if (![1, 2].includes(receipt.schemaVersion) || audit.schemaVersion !== 2
     || receipt.runId !== basename(directory) || receipt.runId !== audit.runId
     || !['playwright', 'selenium'].includes(receipt.engine) || receipt.engine !== audit.engine
     || !/^[a-f0-9]{40,64}$/.test(receipt.sourceHead)
-    || receipt.auditSha256 !== digest(rawAudit) || receipt.htmlSha256 !== html || audit.htmlSha256 !== html
+    || digest(rawReceipt) !== sha256('native.json') || digest(rawAudit) !== sha256('audit.json')
+    || receipt.auditSha256 !== sha256('audit.json') || !html || receipt.htmlSha256 !== html || audit.htmlSha256 !== html
     || !Number.isInteger(audit.viewportWidth) || !Number.isInteger(audit.viewportHeight)) {
     findings.push(finding('SHOP-REPORT-ORIGIN', receiptPath, 'The native receipt, audit and original HTML do not identify one engine run.',
       'Retain the original report, audit and Node results together. Do not copy a receipt from another run.'));
+  }
+
+  if (receipt.schemaVersion === 2) {
+    const observed = files.filter(file => file.path !== 'native.json');
+    const recorded = Array.isArray(receipt.reportFiles)
+      ? receipt.reportFiles.map(file => [file?.path, file?.bytes, file?.sha256]) : [];
+    if (!exactOrder(recorded, observed.map(file => [file.path, file.bytes, file.sha256]))) {
+      findings.push(finding('SHOP-REPORT-INVENTORY', receiptPath, 'The retained report file inventory differs from the native receipt.',
+        'Restore the original files and remove unrecorded additions. Recheck with the pinned J0 Toolkit.'));
+    }
   }
 
   if (!Array.isArray(receipt.cases) || !Array.isArray(audit.cases) || receipt.exitCode !== 0
@@ -68,7 +82,7 @@ export function inspectQualification(directory: string, expected: readonly Expec
       'Run the five declared Shop purchase cases once. Retain the native test names and the original audit in the same order.'));
   }
 
-  if (!Array.isArray(receipt.cases) || !Array.isArray(audit.cases)) return { receipt, audit, findings };
+  if (!Array.isArray(receipt.cases) || !Array.isArray(audit.cases)) return { receipt, audit, files, findings };
   for (const [index, declared] of expected.entries()) {
     const native = receipt.cases[index];
     const observed = audit.cases[index];
@@ -80,7 +94,7 @@ export function inspectQualification(directory: string, expected: readonly Expec
     }
     inspectCase(observed, declared, auditPath, findings);
   }
-  return { receipt, audit, findings };
+  return { receipt, audit, files, findings };
 }
 
 function inspectCase(observed: AuditCase, expected: ExpectedCase, path: string, findings: Finding[]) {

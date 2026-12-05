@@ -6,6 +6,9 @@ config/test-change-paths.txt
 scripts/audit-changes.mjs
 scripts/test.mjs
 scripts/test-change.proof.mjs
+scripts/compare-shop.mjs
+scripts/qualify-shop.mjs
+lib/evidence-toolkit.json
 atf-api/test/
 atf-core/test/
 atf-governance/src/

@@ -10,12 +10,17 @@ The parity map records the exact Java and C# source revisions. Recheck both the 
 | TS-002 | Qualify the five existing Shop purchase cases on both engines. | 5/5 on each engine. Catalog keeps its earlier verification. |
 | TS-003 | Match original Extent reports to native outcomes and checkpoint evidence. | Verified for both engines at 1100 × 790. |
 | TS-004 | Register native Node proof in the shared test-change ledger. | Verified in both editions with one admitted and one rejected native run each. |
+| TS-005 | Use the published J0 Toolkit to measure Shop report files and preserve the native result. | Existing Playwright and Selenium reports reconciled, 5/5 cases each. |
+| TS-006 | Admit only tracked, captured RAG inputs. Refuse replay when their bytes change. | Open. The audit reproduced an untracked Markdown citation. |
+| TS-007 | Apply the Extent timeout from queue entry and terminate the managed process tree on expiration. | Open. TypeScript currently starts the budget after the queue and stops the direct Java process. |
+| TS-008 | Link retained original reports from the catalog and map modules to native test selections. | Open. The repository has an index of checksums and verdicts. The original HTML and receipts stay in the qualification checkout. |
 
 ## Shop qualification evidence
 
 - The purchase pair ran on `f639c42` and passed the comparison verifier at `a4a6189`.
 - Each report contains 46 checkpoints and 21 API exchanges. Browser release was confirmed for all five invocations.
 - The original reports and receipts are under `target/shop-qualification-20261205/attempt-2` in the qualification checkout.
+- The [accepted report index](../../artifacts/reports/shop-qualification-20261205.json) records the source revision, original case verdicts, and three measured files per engine.
 - The first Selenium attempt recorded a registration timeout and a login failure. Direct API verification returned HTTP 401 for the original account before replacement.
 
 ## References

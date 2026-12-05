@@ -1,15 +1,15 @@
 import { spawnSync, execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadConfiguration, projectRoot } from '@atf-ts/core';
-import { inspectQualification } from '@atf-ts/governance';
+import { assertLibraryPins, inspectQualification, measureEvidence } from '@atf-ts/governance';
 import { scenarios, shopSettings } from '@atf-ts/shop';
 
 const output = process.argv[2];
 if (!output) throw new Error('Supply a new qualified run directory as the first argument.');
 const root = projectRoot();
+assertLibraryPins(root);
 const selected = scenarios.filter(scenario => scenario.policy !== 'catalog');
 const settings = shopSettings(root);
 if (!existsSync(settings.accountFile)) throw new Error('Prepare the independent existing-account fixture before qualifying the Shop selection.');
@@ -33,11 +33,14 @@ const inside = relative(realpathSync(directory), run);
 if (!inside || inside.startsWith('..') || isAbsolute(inside) || basename(inside) !== inside || basename(html) !== 'extent-report.html') {
   throw new Error('The native reporter returned a report outside its current owned run.');
 }
-const hash = file => createHash('sha256').update(readFileSync(file)).digest('hex');
-const receipt = { schemaVersion:1, engine:config.engine, runId:basename(run), sourceHead, exitCode:execution.status ?? 1, cases:native.cases,
-  htmlSha256:hash(html), auditSha256:hash(join(run,'audit.json')) };
+const reportFiles = await measureEvidence(run, root);
+const htmlSha256 = reportFiles.find(file => file.path === 'extent-report.html')?.sha256;
+const auditSha256 = reportFiles.find(file => file.path === 'audit.json')?.sha256;
+if (!htmlSha256 || !auditSha256) throw new Error('Retain the original Extent HTML and audit before recording native evidence.');
+const receipt = { schemaVersion:2, engine:config.engine, runId:basename(run), sourceHead, exitCode:execution.status ?? 1, cases:native.cases,
+  htmlSha256, auditSha256, reportFiles };
 writeFileSync(join(run,'native.json'),JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});
-const qualification = inspectQualification(run,selected);
+const qualification = await inspectQualification(run,selected);
 for (const item of qualification.findings) console.error(item.rule+' '+item.message+' Repair hint: '+item.hint);
 console.log('Retained qualification directory: '+run);
 process.exitCode = qualification.findings.length ? 1 : 0;

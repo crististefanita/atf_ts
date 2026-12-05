@@ -17,7 +17,7 @@ One Shop suite selects Playwright or Selenium from configuration. Expected value
 
 | Technology | Selection | Role |
 | --- | --- | --- |
-| Node.js / npm | 24 / 11 | Runtime and locked installation |
+| Node.js / npm | ≥24.22.3, <25 / 11 | Runtime and locked installation |
 | TypeScript | [5.9.3](package.json) | Strict compilation and declarations |
 | Playwright | [1.65.1](atf-playwright/package.json) | Chromium provider |
 | Selenium | [4.54.0](atf-selenium/package.json) | Chrome WebDriver provider |
