@@ -4,7 +4,7 @@
 
 Folosește calea finală afișată de rularea selectată. Directorul de rapoarte se poate suprascrie fără modificarea configurării sursă.
 
-Rapoartele istorice Java și C# aparțin proiectelor originale. Rezultatele TypeScript se verifică prin invocarea nativă Node și propriul raport Extent.
+Calificarea asociază invocarea nativă Node cu raportul Extent produs de aceeași rulare.
 
 ## Referințe
 

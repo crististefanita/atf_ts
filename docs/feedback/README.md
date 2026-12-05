@@ -1,17 +1,17 @@
 # Feedback activ
 
-## Conversia Java în TypeScript
+## Verificarea frameworkului
 
-Harta parității consemnează reviziile exacte Java și C#. Reverifică atât comportamentul nativ, cât și ghidurile pereche la schimbarea unui contract.
+ATF_TS deține identitățile scenariilor, configurarea de execuție și verificările native. Reverifică comportamentul și ambele ediții ale ghidului când se schimbă un contract.
 
 | Revizie | Dovadă de acceptanță | Stare |
 | --- | --- | --- |
-| TS-001 | Verificările native acoperă modulele TypeScript mapate și bibliotecile originale. | Verificat local |
+| TS-001 | Verificările native acoperă modulele TypeScript și bibliotecile fixate. | Verificat local |
 | TS-002 | Califică cele cinci cazuri existente de cumpărare pe ambele motoare. | 5/5 pe fiecare motor. Catalogul păstrează verificarea anterioară. |
 | TS-003 | Corelează rapoartele Extent originale cu verdictele native și dovezile pe puncte de control. | Verificat pe ambele motoare la 1100 × 790. |
 | TS-004 | Înregistrează dovezile Node native în registrul comun al schimbărilor de teste. | Verificat în ambele ediții cu câte o rulare nativă admisă și una respinsă. |
 | TS-005 | Folosește Toolkitul publicat de J0 pentru a măsura fișierele rapoartelor Shop și a păstra verdictul nativ. | Rapoartele Playwright și Selenium existente au fost reconciliate, cu 5/5 cazuri pe fiecare motor. |
-| TS-006 | Admite în RAG doar sursele urmărite și capturate. Respinge reluarea dacă se schimbă octeții surselor. | Deschis. Auditul a reprodus citarea unui fișier Markdown neurmărit. |
+| TS-006 | Citează surse din commitul Git și leagă reluarea de inventarul capturat al dovezilor. | Verificat. Sursele neurmărite sunt excluse. Editarea, ștergerea sau adăugarea unei dovezi blochează reluarea. |
 | TS-007 | Calculează termenul Extent de la intrarea în coadă și oprește întregul arbore de procese la expirare. | Deschis. TypeScript pornește termenul după așteptare și oprește doar procesul Java direct. |
 | TS-008 | Leagă rapoartele originale păstrate din catalog și asociază modulele cu selecțiile native de teste. | Deschis. Depozitul are un index al amprentelor și verdictelor. Fișierele HTML și recipisele originale rămân în copia de calificare. |
 
@@ -27,5 +27,5 @@ Harta parității consemnează reviziile exacte Java și C#. Reverifică atât c
 
 - [Recipisele verificate ale schimbărilor](../governance/ATF_Test_Changes_Baseline.md)
 
-- [Harta parității](../../config/parity.json)
+- [Capturarea și reluarea RAG](../RAG.md)
 - [Selecția testelor](Testing_Selection_Review.md)

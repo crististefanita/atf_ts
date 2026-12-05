@@ -21,4 +21,7 @@ atf-shop/src/
 atf-shop/test/
 atf-shop-contracts/test/
 atf-ui/test/
+atf-rag/package.json
+atf-rag/tsconfig.json
+atf-rag/src/
 atf-rag/test/

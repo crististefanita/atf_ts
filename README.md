@@ -7,6 +7,7 @@
 O singură suită Shop alege Playwright sau Selenium din configurare. Valorile așteptate rămân în scenariu, iar biblioteca Java originală Reporting generează Extent.
 
 - **Execuție:** module TypeScript și runner-ul nativ Node.
+- **Responsabilitate:** Contractele Shop și verificarea sunt gestionate aici. Artefactele comune de raportare și guvernanță sunt fixate în `lib/`.
 - **Verificare:** controale de browser, comparații independente și cele șase scenarii Shop existente.
 - **Navigare:** [Harta documentației](docs/README.md) și [strategia de testare](docs/testing/README.md).
 
@@ -24,6 +25,7 @@ O singură suită Shop alege Playwright sau Selenium din configurare. Valorile a
 | Java / Maven | 21 / 3.9+ | Compilează și rulează punțile publicate |
 | Reporting / Governance Kit | [j31 / g14](lib/README.md) | Extent și guvernanță comună |
 | LangGraph | [1.7.7](atf-rag/package.json) | Coordonează revizia pe sursă |
+| Git | Copie de lucru cu commit | Furnizează octeții imuabili ai surselor citate de RAG |
 
 </details>
 

@@ -64,10 +64,22 @@ test('the published test-change gate rejects an unregistered protected test chan
 test('keeps runtime workspaces free of application and test-runner dependencies', () => {
   const meta = JSON.parse(readFileSync(join(root,'package.json'),'utf8')) as {workspaces:string[]};
   assert.equal(meta.workspaces.length,11);
-  for (const name of ['atf-core','atf-api','atf-ui','atf-playwright','atf-selenium','atf-reporting','atf-shop-contracts','atf-rag']) {
+  for (const path of meta.workspaces) {
+    const manifest = JSON.parse(readFileSync(join(root,path,'package.json'),'utf8')) as {
+      dependencies: Record<string,string>; devDependencies: Record<string,string>;
+    };
+    for (const version of Object.values({ ...manifest.dependencies, ...manifest.devDependencies })) {
+      assert.doesNotMatch(version, /^(?:file:|link:|git(?:[+:]|hub:)|https?:)|^\.\.?[/\\]/i,
+        path + ' must use published dependencies or workspaces owned by this checkout.');
+    }
+  }
+  for (const name of ['atf-core','atf-api','atf-ui','atf-playwright','atf-selenium','atf-reporting','atf-shop-contracts']) {
     const manifest = JSON.parse(readFileSync(join(root,name,'package.json'),'utf8')) as {dependencies:Record<string,string>};
     for (const forbidden of ['@atf-ts/shop','@atf-ts/node','@atf-ts/governance']) {
       assert.equal(Object.hasOwn(manifest.dependencies,forbidden),false,name + ' must not acquire ' + forbidden);
     }
   }
+  const rag = JSON.parse(readFileSync(join(root,'atf-rag','package.json'),'utf8')) as { dependencies: Record<string,string> };
+  assert.deepEqual(Object.keys(rag.dependencies).sort(), ['@atf-ts/governance','@langchain/langgraph'],
+    'Keep review tooling on the published evidence Toolkit and LangGraph.');
 });
