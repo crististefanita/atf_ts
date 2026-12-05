@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { projectRoot } from '@atf-ts/core';
 import { assertLibraryPins, auditDocumentation, auditTestChanges, productionDocuments } from '../src/index.js';
@@ -82,4 +82,19 @@ test('keeps runtime workspaces free of application and test-runner dependencies'
   const rag = JSON.parse(readFileSync(join(root,'atf-rag','package.json'),'utf8')) as { dependencies: Record<string,string> };
   assert.deepEqual(Object.keys(rag.dependencies).sort(), ['@atf-ts/governance','@langchain/langgraph'],
     'Keep review tooling on the published evidence Toolkit and LangGraph.');
+});
+
+test('the testing matrix matches the native selections owned by each workspace', () => {
+  const { workspaces } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { workspaces: string[] };
+  const guide = readFileSync(join(root, 'docs', 'testing', 'README.md'), 'utf8');
+  const rows = [...guide.matchAll(/^\| \[(atf-[a-z-]+)\]\(\.\.\/\.\.\/\1\/README\.md\) \| ([✓—]) \| ([✓—]) \| ([✓—]) \|/gm)];
+  assert.deepEqual(rows.map(row => row[1]), workspaces, 'DOC-TEST-MATRIX: List each workspace once in manifest order.');
+  for (const [, module, ...declared] of rows) {
+    const directory = join(root, module!, 'test');
+    const files = existsSync(directory) ? readdirSync(directory) : [];
+    const owned = ['.test.ts', '.browser.ts', '.e2e.ts'].map(suffix =>
+      files.some(name => name.endsWith(suffix)) ? '✓' : '—');
+    assert.deepEqual(declared, owned,
+      'DOC-TEST-MATRIX: Update ' + module + ' for its default, browser and Shop test files.');
+  }
 });

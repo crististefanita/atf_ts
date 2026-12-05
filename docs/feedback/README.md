@@ -12,8 +12,8 @@ ATF_TS owns its scenario identities, runtime configuration and native checks. Re
 | TS-004 | Register native Node proof in the shared test-change ledger. | Verified in both editions with one admitted and one rejected native run each. |
 | TS-005 | Use the published J0 Toolkit to measure Shop report files and preserve the native result. | Existing Playwright and Selenium reports reconciled, 5/5 cases each. |
 | TS-006 | Cite committed Git sources and bind replay to the captured evidence inventory. | Verified. Untracked sources stay out. Edited, removed and added evidence blocks replay. |
-| TS-007 | Apply the Extent timeout from queue entry and terminate the managed process tree on expiration. | Open. TypeScript currently starts the budget after the queue and stops the direct Java process. |
-| TS-008 | Link retained original reports from the catalog and map modules to native test selections. | Open. The repository has an index of checksums and verdicts. The original HTML and receipts stay in the qualification checkout. |
+| TS-007 | Apply the Extent timeout from queue entry and terminate the managed process tree after active expiration. | Verified with real child processes. An expired queued item is never sent. Active and shutdown deadlines release the tree. |
+| TS-008 | Link retained originals from the catalog and map modules to native test selections. | The matrix is verified against native test files. The original HTML and receipts stay in the qualification checkout. |
 
 ## Shop qualification evidence
 

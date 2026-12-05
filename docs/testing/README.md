@@ -8,6 +8,26 @@ Choose the smallest check that can fail for the behavior you expect. The public 
 | Browser component | A real provider, passive HTTP and original Extent rendering on a local fixture | npm run test:browsers |
 | Shop | The six original case identities against the configured application | npm run test:shop |
 
+<a id="test-coverage"></a>
+
+## Module coverage
+
+✓ marks a module that owns tests for the selection. A dash means it has no test file in that selection. The browser component exercises both providers through the shared Node adapter.
+
+| Module | Default | Browser component | Shop |
+| --- | :---: | :---: | :---: |
+| [atf-core](../../atf-core/README.md) | ✓ | — | — |
+| [atf-api](../../atf-api/README.md) | ✓ | — | — |
+| [atf-ui](../../atf-ui/README.md) | ✓ | — | — |
+| [atf-playwright](../../atf-playwright/README.md) | — | — | — |
+| [atf-selenium](../../atf-selenium/README.md) | — | — | — |
+| [atf-reporting](../../atf-reporting/README.md) | ✓ | — | — |
+| [atf-node](../../atf-node/README.md) | — | ✓ | — |
+| [atf-shop-contracts](../../atf-shop-contracts/README.md) | ✓ | — | — |
+| [atf-shop](../../atf-shop/README.md) | ✓ | — | ✓ |
+| [atf-rag](../../atf-rag/README.md) | ✓ | — | — |
+| [atf-governance](../../atf-governance/README.md) | ✓ | — | — |
+
 ## How does a Shop observation become a verdict?
 
 ```mermaid

@@ -18,6 +18,15 @@ Browser setup failure remains terminal without an invented business step. The re
 
 The report publisher owns a separate render and inspection budget. A busy renderer does not shorten the browser observation window.
 
+| Transport state | Deadline and outcome |
+| --- | --- |
+| Queued request | The budget starts at admission to the queue. An expired item is never sent. |
+| Request in flight | The same budget covers the reply. Expiration fails the active operation and terminates the bridge process tree. |
+| Flush, audit or close | Each operation keeps a minimum budget of 120 seconds, including any queue delay. |
+| Shutdown | Disposal allows the bridge to exit within its shutdown budget, then terminates the owned process tree if necessary. |
+
+`REPORT-DEADLINE` preserves the primary failure. `REPORT-TREE` identifies an unconfirmed cleanup, which the report keeps with the primary failure.
+
 ## Validate the original publication
 
 The bridge checks the Extent Tests view for exact scenario and checkpoint names, UI and API table rows, and inline PNGs. The JAR checks the published rendering contract.

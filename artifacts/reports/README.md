@@ -10,6 +10,7 @@ Qualification pairs the native Node invocation with the Extent report produced b
 
 - [Report contract](../../docs/Reporting.md)
 - [Result interpretation](../../docs/testing/Results.md)
+- [Module and selection matrix](../../docs/testing/README.md#test-coverage)
 
 ## Shop qualification layout
 
