@@ -10,12 +10,17 @@ Harta parității consemnează reviziile exacte Java și C#. Reverifică atât c
 | TS-002 | Califică cele cinci cazuri existente de cumpărare pe ambele motoare. | 5/5 pe fiecare motor. Catalogul păstrează verificarea anterioară. |
 | TS-003 | Corelează rapoartele Extent originale cu verdictele native și dovezile pe puncte de control. | Verificat pe ambele motoare la 1100 × 790. |
 | TS-004 | Înregistrează dovezile Node native în registrul comun al schimbărilor de teste. | Verificat în ambele ediții cu câte o rulare nativă admisă și una respinsă. |
+| TS-005 | Folosește Toolkitul publicat de J0 pentru a măsura fișierele rapoartelor Shop și a păstra verdictul nativ. | Rapoartele Playwright și Selenium existente au fost reconciliate, cu 5/5 cazuri pe fiecare motor. |
+| TS-006 | Admite în RAG doar sursele urmărite și capturate. Respinge reluarea dacă se schimbă octeții surselor. | Deschis. Auditul a reprodus citarea unui fișier Markdown neurmărit. |
+| TS-007 | Calculează termenul Extent de la intrarea în coadă și oprește întregul arbore de procese la expirare. | Deschis. TypeScript pornește termenul după așteptare și oprește doar procesul Java direct. |
+| TS-008 | Leagă rapoartele originale păstrate din catalog și asociază modulele cu selecțiile native de teste. | Deschis. Depozitul are un index al amprentelor și verdictelor. Fișierele HTML și recipisele originale rămân în copia de calificare. |
 
 ## Dovezile calificării Shop
 
 - Cazurile de cumpărare au rulat pe `f639c42` și au trecut verificatorul de comparație la `a4a6189`.
 - Fiecare raport conține 46 de puncte de control și 21 de schimburi API. Eliberarea browserului a fost confirmată pentru toate cele cinci invocări.
 - Rapoartele și dovezile originale se află în `target/shop-qualification-20261205/attempt-2` din copia de calificare.
+- [Indexul rapoartelor acceptate](../../artifacts/reports/shop-qualification-20261205.json) consemnează revizia sursei, verdictele originale și trei fișiere măsurate per motor.
 - Prima încercare Selenium a înregistrat o expirare la înregistrare și un eșec la autentificare. Verificarea directă prin API a primit HTTP 401 pentru contul inițial înainte de înlocuire.
 
 ## Referințe

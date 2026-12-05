@@ -62,6 +62,53 @@ testChanges:
 
 </details>
 
+## TS-005
+
+<details>
+<summary><strong>Controalele verificate ale integrării Toolkitului</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-005-EN
+    status: VERIFIED
+    base: 4fc45b573db8146edec25da73083868500b209c2
+    expires: 2027-01-03
+    reason: Bind the pinned evidence Toolkit and native Shop report inventory to the reviewed consumer paths.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 68ca3640be7d9f8788156b98c80e49d80d4e5f7b595e3d18d8025a960b77afd1
+    paths:
+      - atf-governance/src/evidence-toolkit.ts
+      - atf-governance/src/extent-qualification.ts
+      - atf-governance/src/index.ts
+      - atf-governance/test/extent-qualification.test.ts
+      - config/test-change-paths.txt
+      - lib/evidence-toolkit.json
+      - package-lock.json
+      - package.json
+      - scripts/compare-shop.mjs
+      - scripts/qualify-shop.mjs
+  - id: TS-005-RO
+    status: VERIFIED
+    base: c005af6113233c87d6db216a3fa242855595285b
+    expires: 2027-01-03
+    reason: Bind the pinned evidence Toolkit and native Shop report inventory to the reviewed consumer paths.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 3f25e60a1b6a05d7d7e9602efe1e816b5f494064704fd7272153d8ebf12573cf
+    paths:
+      - atf-governance/src/evidence-toolkit.ts
+      - atf-governance/src/extent-qualification.ts
+      - atf-governance/src/index.ts
+      - atf-governance/test/extent-qualification.test.ts
+      - config/test-change-paths.txt
+      - lib/evidence-toolkit.json
+      - package-lock.json
+      - package.json
+      - scripts/compare-shop.mjs
+      - scripts/qualify-shop.mjs
+```
+
+</details>
+
 ## Referințe
 
 - [Biblioteca comună](ATF_Governance_Library.md)

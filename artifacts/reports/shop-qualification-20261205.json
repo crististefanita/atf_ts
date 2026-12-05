@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "runs": [
+    {
+      "engine": "playwright",
+      "runId": "playwright-20261205-201700902-2c9838c5",
+      "sourceHead": "f639c42238ebde334695e1306d164ec0799b153f",
+      "exitCode": 0,
+      "cases": [
+        {
+          "name": "configuredGuestCanCompletePurchase",
+          "outcome": "PASS",
+          "durationMs": 25402.1955
+        },
+        {
+          "name": "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+          "outcome": "PASS",
+          "durationMs": 24703.0107
+        },
+        {
+          "name": "configuredGuestCompletesOneUiOnlyFlow",
+          "outcome": "PASS",
+          "durationMs": 15811.2783
+        },
+        {
+          "name": "newAccountCanCompletePurchase",
+          "outcome": "PASS",
+          "durationMs": 17067.7572
+        },
+        {
+          "name": "existingAccountCanCompletePurchase",
+          "outcome": "PASS",
+          "durationMs": 76748.3341
+        }
+      ],
+      "files": [
+        {
+          "path": "audit.json",
+          "bytes": 105963,
+          "sha256": "e1f7e1aab974d9ede8fe3d6e14f8bb81c38f240a94a26690be351ac77e8b9782"
+        },
+        {
+          "path": "extent-report.html",
+          "bytes": 16535089,
+          "sha256": "4823d2720bc3728a3d529ad07f9c8e5ed6e49cd32bc382de42a111b88264ea0a"
+        },
+        {
+          "path": "native.json",
+          "bytes": 988,
+          "sha256": "634dda466c7f681d19e83d037ebfb1463cdf7931db556af2582102d127480a27"
+        }
+      ]
+    },
+    {
+      "engine": "selenium",
+      "runId": "selenium-20261205-200523784-47a1e7a0",
+      "sourceHead": "f639c42238ebde334695e1306d164ec0799b153f",
+      "exitCode": 0,
+      "cases": [
+        {
+          "name": "configuredGuestCanCompletePurchase",
+          "outcome": "PASS",
+          "durationMs": 33937.4404
+        },
+        {
+          "name": "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+          "outcome": "PASS",
+          "durationMs": 85166.4491
+        },
+        {
+          "name": "configuredGuestCompletesOneUiOnlyFlow",
+          "outcome": "PASS",
+          "durationMs": 108831.8353
+        },
+        {
+          "name": "newAccountCanCompletePurchase",
+          "outcome": "PASS",
+          "durationMs": 257321.638
+        },
+        {
+          "name": "existingAccountCanCompletePurchase",
+          "outcome": "PASS",
+          "durationMs": 144997.8274
+        }
+      ],
+      "files": [
+        {
+          "path": "audit.json",
+          "bytes": 106080,
+          "sha256": "d55d838066cbc892f3ca77451aa7f9d4b1520a6f7a26f8d7cbfbca429dd5c729"
+        },
+        {
+          "path": "extent-report.html",
+          "bytes": 16645689,
+          "sha256": "2312a5be6112ecd6c92936cc90c5cb843d1a002b603609521a723230de5ecdfa"
+        },
+        {
+          "path": "native.json",
+          "bytes": 986,
+          "sha256": "80eee9e556c46036ee46489fda2f1e4b96e0186d33dfabad35aa355ce36369b5"
+        }
+      ]
+    }
+  ]
+}

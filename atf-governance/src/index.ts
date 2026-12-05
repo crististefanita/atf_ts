@@ -3,7 +3,9 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { delimiter, join, relative, resolve } from 'node:path';
 import { projectRoot } from '@atf-ts/core';
+import { assertEvidenceToolkitPins } from './evidence-toolkit.js';
 
+export { measureEvidence } from './evidence-toolkit.js';
 export * from './extent-qualification.js';
 
 const ignored = new Set(['.git','node_modules','dist','target']);
@@ -80,6 +82,7 @@ export function auditEditions(englishRoot: string, romanianRoot: string): Findin
 }
 
 export function assertLibraryPins(root = projectRoot()): void {
+  assertEvidenceToolkitPins(root);
   type Publication = { jar: string; pom: string; jarSha256: string; pomSha256: string; sourceArchive?: string; sourceArchiveSha256?: string };
   const manifest = JSON.parse(readFileSync(join(root, 'lib', 'library-provenance.json'), 'utf8')) as {
     libraries: Publication[]

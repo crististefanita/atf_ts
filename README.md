@@ -17,7 +17,7 @@ O singură suită Shop alege Playwright sau Selenium din configurare. Valorile a
 
 | Tehnologie | Versiune | Rol |
 | --- | --- | --- |
-| Node.js / npm | 24 / 11 | Execuție și instalare din lockfile |
+| Node.js / npm | ≥24.22.3, <25 / 11 | Execuție și instalare din lockfile |
 | TypeScript | [5.9.3](package.json) | Compilare strictă și declarații |
 | Playwright | [1.65.1](atf-playwright/package.json) | Furnizor Chromium |
 | Selenium | [4.54.0](atf-selenium/package.json) | Furnizor Chrome prin WebDriver |
