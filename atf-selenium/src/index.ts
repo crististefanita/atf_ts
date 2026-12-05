@@ -1,7 +1,7 @@
 import { Builder, By, logging } from 'selenium-webdriver';
 import type { WebElement } from 'selenium-webdriver';
 import chrome from 'selenium-webdriver/chrome.js';
-import { TrafficJournal } from '@atf-ts/api';
+import { durableTrafficOptions, TrafficJournal } from '@atf-ts/api';
 import type { RequestEvidence } from '@atf-ts/api';
 import { ABSENT, suppress, toError } from '@atf-ts/core';
 import type { RunConfiguration } from '@atf-ts/core';
@@ -96,6 +96,7 @@ class SeleniumEngine implements UiEngine {
   async currentUrl() { return this.driver.getCurrentUrl(); }
   async screenshot() { return Buffer.from(await this.driver.takeScreenshot(), 'base64'); }
   async captureTraffic(origin: string) {
+    await this.driver.sendAndGetDevToolsCommand('Network.enable', durableTrafficOptions);
     await this.driver.manage().logs().get(logging.Type.PERFORMANCE);
     this.#requests.clear();
     this.#traffic.capture(origin);
@@ -153,6 +154,7 @@ class SeleniumEngine implements UiEngine {
 
   private async finish(id: string, pending: Pending, status: number): Promise<void> {
     let body: string | undefined;
+    let unavailable = false;
     const type = pending.type ?? '';
     if (/\bjson\b/i.test(type)) {
       try {
@@ -162,9 +164,11 @@ class SeleniumEngine implements UiEngine {
           if (result.body.length <= (base64 ? 87_384 : 65_536))
             body = base64 ? Buffer.from(result.body, 'base64').toString('utf8') : result.body;
         }
-      } catch { this.#traffic.issue(pending.request.sequence, 'Browser response body could not be retained.'); }
+        unavailable = body === undefined;
+      } catch { unavailable = true; }
     }
-    this.#traffic.finish(pending.request, status, type, body);
+    if (unavailable) this.#traffic.issue(pending.request.sequence, 'Browser response body could not be retained.');
+    this.#traffic.finish(pending.request, status, type, body, unavailable);
   }
 }
 

@@ -36,6 +36,7 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
     private boolean api;
     private boolean missingApiBody;
     private boolean phaseRejected;
+    private boolean browserReleased;
     private boolean closed;
     private int comparisons;
     private int sequence;
@@ -145,6 +146,7 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
     public void released(String browser) {
         recordStep("AND Release configured browser", List.of(), AtfReportStatus.INFO);
         phase.step(AtfGherkinKeyword.AND, "Release configured browser", browser, "", AtfReportStatus.INFO);
+        browserReleased = true;
     }
     private void retainSkippedActions() {
         var names = List.of("Sequence", "Operation", "Target", "Expected completion", "Observed completion", "Elapsed", "Business verdict");
@@ -194,7 +196,7 @@ public final class ReportCase implements UiAuditSink, AutoCloseable {
 
     Map<String,Object> audit() {
         return Map.of("testClass", testClass, "method", method, "title", title, "outcome", finalOutcome.name(),
-                "events", List.copyOf(audit));
+                "releaseStatus", browserReleased ? "RELEASED" : "UNCONFIRMED", "events", List.copyOf(audit));
     }
 
     boolean hasApi() { return api; }

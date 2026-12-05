@@ -4,6 +4,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { delimiter, join, relative, resolve } from 'node:path';
 import { projectRoot } from '@atf-ts/core';
 
+export * from './extent-qualification.js';
+
 const ignored = new Set(['.git','node_modules','dist','target']);
 const bridgeLibs = ['atf-governance-kit-1.0.0-g12.jar','atf-core-1.0.0-c6.jar'];
 const kit = 'atf.api:atf-governance-kit:1.0.0-g12';

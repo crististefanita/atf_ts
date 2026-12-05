@@ -1,0 +1,138 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import type { Finding } from './index.js';
+
+type Engine = 'playwright' | 'selenium';
+type Outcome = 'PASS' | 'FAIL' | 'SKIP';
+export interface ExpectedCase { testClass: string; method: string; title: string; policy: string }
+export interface NativeCase { name: string; outcome: Outcome; durationMs: number }
+export interface NativeReceipt {
+  schemaVersion: 1;
+  engine: Engine;
+  runId: string;
+  sourceHead: string;
+  exitCode: number;
+  cases: NativeCase[];
+  htmlSha256: string;
+  auditSha256: string;
+}
+interface Comparison { name: string; expected: string; actual: string; passed: boolean }
+interface Exchange { method: string; url: string; comparisons: Comparison[]; responseBodySha256?: string }
+interface Event {
+  kind: string; title: string; phase: string; target: string; screenshotSha256: string;
+  comparisons: Comparison[]; exchanges: Exchange[];
+}
+interface AuditCase { testClass: string; method: string; title: string; outcome: Outcome; releaseStatus: string; events: Event[] }
+interface Audit {
+  schemaVersion: number; engine: Engine; runId: string; htmlSha256: string; viewportWidth: number; viewportHeight: number;
+  cases: AuditCase[];
+}
+export interface QualifiedEvidence { receipt: NativeReceipt; audit: Audit; findings: Finding[] }
+
+const digest = (data: Uint8Array) => createHash('sha256').update(data).digest('hex');
+const hash = /^[\da-f]{64}$/;
+const identity = (row: Pick<AuditCase, 'testClass' | 'method' | 'title'>) => [row.testClass, row.method, row.title];
+
+function finding(rule: string, path: string, message: string, hint: string): Finding {
+  return { rule, path, message, hint };
+}
+function exactOrder(actual: readonly unknown[], expected: readonly unknown[]): boolean {
+  return JSON.stringify(actual) === JSON.stringify(expected);
+}
+
+export function inspectQualification(directory: string, expected: readonly ExpectedCase[]): QualifiedEvidence {
+  const receiptPath = join(directory, 'native.json');
+  const auditPath = join(directory, 'audit.json');
+  const reportPath = join(directory, 'extent-report.html');
+  const receipt = JSON.parse(readFileSync(receiptPath, 'utf8')) as NativeReceipt;
+  const rawAudit = readFileSync(auditPath);
+  const audit = JSON.parse(rawAudit.toString('utf8')) as Audit;
+  const html = digest(readFileSync(reportPath));
+  const findings: Finding[] = [];
+
+  if (receipt.schemaVersion !== 1 || audit.schemaVersion !== 2
+    || receipt.runId !== basename(directory) || receipt.runId !== audit.runId
+    || !['playwright', 'selenium'].includes(receipt.engine) || receipt.engine !== audit.engine
+    || !/^[a-f0-9]{40,64}$/.test(receipt.sourceHead)
+    || receipt.auditSha256 !== digest(rawAudit) || receipt.htmlSha256 !== html || audit.htmlSha256 !== html
+    || !Number.isInteger(audit.viewportWidth) || !Number.isInteger(audit.viewportHeight)) {
+    findings.push(finding('SHOP-REPORT-ORIGIN', receiptPath, 'The native receipt, audit and original HTML do not identify one engine run.',
+      'Retain the original report, audit and Node results together. Do not copy a receipt from another run.'));
+  }
+
+  if (!Array.isArray(receipt.cases) || !Array.isArray(audit.cases) || receipt.exitCode !== 0
+    || !exactOrder(receipt.cases.map(row => row.name), expected.map(row => row.method))
+    || !exactOrder(audit.cases.map(identity), expected.map(identity))) {
+    findings.push(finding('SHOP-REPORT-SELECTION', receiptPath, 'Native results and rendered case inventory differ from the ordered Shop selection.',
+      'Run the five declared Shop purchase cases once. Retain the native test names and the original audit in the same order.'));
+  }
+
+  if (!Array.isArray(receipt.cases) || !Array.isArray(audit.cases)) return { receipt, audit, findings };
+  for (const [index, declared] of expected.entries()) {
+    const native = receipt.cases[index];
+    const observed = audit.cases[index];
+    if (!native || !observed) continue;
+    if (native.outcome !== 'PASS' || observed.outcome !== 'PASS' || observed.releaseStatus !== 'RELEASED'
+      || !Number.isFinite(native.durationMs) || native.durationMs < 0) {
+      findings.push(finding('SHOP-REPORT-OUTCOME', receiptPath, declared.testClass + ' lacks matching passing outcomes and completed browser release.',
+        'Diagnose the original Node failure or deferred cleanup. Qualify only a passing execution with confirmed browser release.'));
+    }
+    inspectCase(observed, declared, auditPath, findings);
+  }
+  return { receipt, audit, findings };
+}
+
+function inspectCase(observed: AuditCase, expected: ExpectedCase, path: string, findings: Finding[]) {
+  const validations = Array.isArray(observed.events) ? observed.events.filter(event => event.kind === 'VALIDATION') : [];
+  const invalid = validations.some(event => !hash.test(event.screenshotSha256) || !Array.isArray(event.comparisons)
+    || !Array.isArray(event.exchanges)
+    || !event.comparisons.every(row => row.passed === true)
+    || event.exchanges.some(exchange => !Array.isArray(exchange.comparisons) || !exchange.comparisons.length
+      || exchange.comparisons.some(row => row.passed !== true)));
+  if (!validations.length || invalid)
+    findings.push(finding('SHOP-REPORT-COMPARISON', path, expected.testClass + ' lacks passing checkpoint values or an original screenshot.',
+      'Retain the actual viewport capture and each independently evaluated expected, observed and verdict value.'));
+  if (invalid) return;
+  const api = validations.flatMap(event => event.exchanges);
+  const usesApi = ['guest-api','new-account','existing-account'].includes(expected.policy);
+  const usesAccount = ['new-account','existing-account'].includes(expected.policy);
+  if ((usesApi ? api.length === 0 : api.length !== 0)
+    || expected.policy === 'guest-flow' && validations.length !== 1
+    || usesAccount && !validations.some(event => event.phase === 'SETUP' && event.exchanges.some(exchange =>
+      exchange.method === 'POST' && new URL(exchange.url).pathname === '/users/login')))
+    findings.push(finding('SHOP-REPORT-EVIDENCE-LANES', path, expected.testClass + ' does not preserve its UI/API or preparation ownership.',
+      'Keep UI-only checkpoints separate from passive API evidence, and keep account authentication in setup.'));
+}
+
+const ulid = /\b[0-7][0-9A-HJKMNP-TV-Z]{25}\b/g;
+const volatileApiLabels = new Set([
+  'API product id', 'API selected product belongs to search', 'API cart request product',
+  'API cart contains configured line', 'API order uses active cart'
+]);
+const expectedValue = (row: Comparison, api: boolean) => {
+  if (api && volatileApiLabels.has(row.name)) return row.expected.replace(ulid, '<ULID>');
+  if (api && row.name === 'UI/API invoice correlation') return row.expected.replace(/\bINV-[A-Za-z0-9_-]+\b/g, '<invoice>');
+  return row.expected;
+};
+function signature(audit: Audit) {
+  return audit.cases.map(row => [identity(row), row.outcome, row.events.map(event => [
+    event.kind, event.title, event.phase, event.target,
+    event.comparisons.map(compare => [compare.name, expectedValue(compare, false)]),
+    event.exchanges.map(exchange => [exchange.method, new URL(exchange.url).pathname
+      .replace(/\/(products|carts)\/([0-7][0-9A-HJKMNP-TV-Z]{25})(?=\/|$)/g, '/$1/<ULID>'),
+    exchange.comparisons.map(compare => [compare.name, expectedValue(compare, true)])])
+  ])]);
+}
+
+export function compareQualifications(left: QualifiedEvidence, right: QualifiedEvidence): Finding[] {
+  const findings = [...left.findings, ...right.findings];
+  if (findings.length) return findings;
+  const different = left.receipt.engine === right.receipt.engine || left.audit.runId === right.audit.runId
+    || left.receipt.sourceHead !== right.receipt.sourceHead
+    || left.audit.viewportWidth !== right.audit.viewportWidth || left.audit.viewportHeight !== right.audit.viewportHeight
+    || !exactOrder(signature(left.audit), signature(right.audit));
+  if (different) findings.push(finding('SHOP-REPORT-ENGINE-PARITY', 'native.json', 'The two engines do not own equivalent source, cases, checkpoints and expectations.',
+    'Use one source revision and viewport. Preserve business expectations and normalize only the declared per-run API identities.'));
+  return findings;
+}

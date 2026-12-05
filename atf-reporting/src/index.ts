@@ -3,6 +3,8 @@ import { suppress, toError } from '@atf-ts/core';
 import type { Outcome, RunConfiguration, UiAuditEvent } from '@atf-ts/core';
 import { JavaReportTransport } from './transport.js';
 
+export { inspectPublishedExtent } from './transport.js';
+
 export interface CaseIdentity { readonly testClass: string; readonly testPackage: string; readonly title: string; readonly method: string }
 
 export class ReportRun {

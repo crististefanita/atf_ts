@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import type { ChildProcessWithoutNullStreams } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
@@ -20,14 +20,7 @@ export class JavaReportTransport {
   #stderr = '';
 
   constructor(root: string, private readonly timeoutMs: number) {
-    const target = join(root, 'atf-reporting', 'bridge', 'target');
-    const bridge = join(target, 'classes');
-    const dependencies = join(target, 'lib');
-    if (!existsSync(bridge) || !existsSync(dependencies)) throw new Error('Build the Java reporting bridge with npm run build:bridges.');
-    const runJar = join(root, 'lib', jar);
-    const cp = [bridge, runJar, ...readdirSync(dependencies).filter(name => name.endsWith('.jar') && name !== jar).sort()
-      .map(name => join(dependencies, name))].join(delimiter);
-    this.#child = spawn(javaCommand(), ['-cp', cp, 'com.atf.reporting.bridge.Bridge'], { cwd: root, windowsHide: true });
+    this.#child = spawn(javaCommand(), ['-cp', classpath(root), 'com.atf.reporting.bridge.Bridge'], { cwd: root, windowsHide: true });
     const output = createInterface({ input: this.#child.stdout });
     output.on('line', line => this.accept(line));
     this.#child.stderr.setEncoding('utf8').on('data', (text: string) => { this.#stderr = (this.#stderr + text).slice(-4096); });
@@ -99,6 +92,27 @@ export class JavaReportTransport {
     const timer = setTimeout(() => this.#child.kill(), this.timeoutMs);
     try { await once(this.#child, 'close'); } finally { clearTimeout(timer); }
   }
+}
+
+export function inspectPublishedExtent(root: string, directory: string): readonly string[] {
+  const result = spawnSync(javaCommand(), ['-cp', classpath(root), 'com.atf.reporting.bridge.PublishedEvidenceAudit', directory], {
+    cwd: root, encoding: 'utf8', windowsHide: true, timeout: 120_000
+  });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error('Cannot inspect original published Extent evidence: ' + result.stderr.trim());
+  const findings: unknown = JSON.parse(result.stdout);
+  if (!Array.isArray(findings) || !findings.every(finding => typeof finding === 'string'))
+    throw new Error('The publication auditor returned an invalid response.');
+  return findings;
+}
+
+function classpath(root: string): string {
+  const target = join(root, 'atf-reporting', 'bridge', 'target');
+  const bridge = join(target, 'classes');
+  const dependencies = join(target, 'lib');
+  if (!existsSync(bridge) || !existsSync(dependencies)) throw new Error('Build the Java reporting bridge with npm run build:bridges.');
+  return [bridge, join(root, 'lib', jar), ...readdirSync(dependencies).filter(name => name.endsWith('.jar') && name !== jar).sort()
+    .map(name => join(dependencies, name))].join(delimiter);
 }
 
 export function javaCommand(): string {

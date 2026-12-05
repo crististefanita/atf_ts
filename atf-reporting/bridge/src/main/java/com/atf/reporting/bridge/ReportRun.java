@@ -2,6 +2,7 @@ package com.atf.reporting.bridge;
 
 import com.atf.reporting.bridge.Bridge.Closeables;
 import com.atf.reporting.bridge.Bridge.RunConfiguration;
+import com.atf.reporting.ReportEvidenceReview;
 import atf.reporting.artifact.ReportArtifactInspector;
 import atf.reporting.artifact.ReportArtifactProfile;
 import atf.reporting.configuration.ReportEnvironmentField;
@@ -63,7 +64,7 @@ public final class ReportRun implements AutoCloseable {
     public ReportCase openCase(String testClass, String testPackage, String title, String method) {
         if (closed) throw new IllegalStateException("Report run is closed");
         var scenario = session.startScenario(testClass, testPackage, title,
-                List.of("UI", "NUnit", configuration.engine().id()));
+                List.of("UI", "Node", configuration.engine().id()));
         var report = new ReportCase(scenario, testClass, title, method);
         cases.add(report);
         return report;
@@ -76,12 +77,13 @@ public final class ReportRun implements AutoCloseable {
         resources.add(session);
         Closeables.closeAll(resources.toArray(AutoCloseable[]::new));
         originalDigest = digest(path());
-        inspectCandidate(path());
         retainAudit();
+        inspectCandidate(path());
     }
 
     public void inspectCandidate(Path candidate) {
         if (!closed) throw new IllegalStateException("Close the evidence inventory before inspecting a candidate");
+        if (!digest(candidate).equals(originalDigest)) throw new IllegalStateException("REPORT-ORIGIN: restore the original publisher bytes");
         var profile = new ReportArtifactProfile(ReportArtifactProfile.Renderer.EXTENT,
                 cases.stream().map(ReportCase::inventory).toList());
         boolean nestedApi = cases.stream().anyMatch(ReportCase::hasApi);
@@ -91,15 +93,25 @@ public final class ReportRun implements AutoCloseable {
                 && nestedApi && cases.stream().filter(ReportCase::hasApi).allMatch(ReportCase::rejectedCaptureGap))).toList();
         if (!violations.isEmpty()) throw new IllegalStateException("Published report contract failed: " + violations
                 + "; Repair hint: compare the source-authored UI inventory with the original HTML. Check phase, step and comparison ownership, then verify the pinned library pair.");
-        if (!digest(candidate).equals(originalDigest)) throw new IllegalStateException("REPORT-ORIGIN: restore the original publisher bytes");
+        try {
+            var findings = ReportEvidenceReview.inspect(candidate, new ObjectMapper().valueToTree(audit()));
+            if (!findings.isEmpty()) throw new IllegalStateException(String.join("\n", findings));
+        } catch (IllegalStateException failure) {
+            throw failure;
+        } catch (Exception failure) {
+            throw new IllegalStateException("REPORT-EVIDENCE: restore a parseable original Tests view", failure);
+        }
+    }
+
+    private Map<String, Object> audit() {
+        return Map.of("schemaVersion", 2, "engine", configuration.engine().id(), "runId", path().getParent().getFileName().toString(),
+                "viewportWidth", configuration.width(),
+                "viewportHeight", configuration.height(), "htmlSha256", originalDigest, "cases", cases.stream().map(ReportCase::audit).toList());
     }
 
     private void retainAudit() {
-        var audit = Map.of("schemaVersion", 1, "engine", configuration.engine().id(), "runId", path().getParent().getFileName().toString(),
-                "viewportWidth", configuration.width(),
-                "viewportHeight", configuration.height(), "htmlSha256", originalDigest, "cases", cases.stream().map(ReportCase::audit).toList());
         try {
-            Files.writeString(path().resolveSibling("audit.json"), new ObjectMapper().writeValueAsString(audit) + "\n");
+            Files.writeString(path().resolveSibling("audit.json"), new ObjectMapper().writeValueAsString(audit()) + "\n");
         } catch (IOException failure) {
             throw new IllegalStateException("Cannot retain source-authored report evidence", failure);
         }

@@ -1,5 +1,3 @@
-import { mkdir, writeFile } from 'node:fs/promises';
-import { dirname } from 'node:path';
 import type { UiActions } from '@atf-ts/ui';
 import { existingAccount, syntheticAccount } from './settings.js';
 import type { ShopSettings } from './settings.js';
@@ -9,6 +7,7 @@ import { ShopEvidence } from './evidence.js';
 import { registerAccount, signIn } from './account.js';
 
 export { shopSettings } from './settings.js';
+export { provisionExistingAccount } from './fixture.js';
 
 export const scenarios = [
   { testClass: 'CatalogUiIT', method: 'selectedProductKeepsItsIdentityOnTheDetailPage', title: 'Selected product keeps its identity on the detail page', policy: 'catalog' },
@@ -46,15 +45,4 @@ export function bindScenario(scenario: Scenario, base: string, settings: ShopSet
       await prepared.finish();
     }
   };
-}
-
-export async function provisionExistingAccount(ui: UiActions, base: string, settings: ShopSettings): Promise<void> {
-  const account = syntheticAccount();
-  await mkdir(dirname(settings.accountFile), { recursive: true });
-  const evidence = new ShopEvidence(ui, false, true);
-  await ui.captureTraffic(settings.api);
-  await registerAccount(evidence, base, settings, account);
-  await signIn(evidence, base, account);
-  const properties = Object.entries(account).map(([key, value]) => key + '=' + value).join('\n') + '\n';
-  await writeFile(settings.accountFile, properties, { flag: 'wx', mode: 0o600 });
 }
