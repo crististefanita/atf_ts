@@ -15,3 +15,5 @@ Browser setup failure remains terminal without an invented business step. The re
 
 - [Typed transport contract](../atf-reporting/src/index.ts)
 - [Artifact layout](../artifacts/reports/README.md)
+
+The report publisher owns a separate render and inspection budget. A busy renderer does not shorten the browser observation window.

@@ -75,10 +75,11 @@ export class JavaReportTransport {
       if (this.#failure) throw this.#failure;
       if (this.#closing) throw new Error('Reporting bridge is closed.');
       const id = ++this.#id;
+      const renderBudgetMs = ['flush', 'audit', 'close'].includes(op) ? Math.max(120_000, this.timeoutMs) : this.timeoutMs;
       const timer = setTimeout(() => {
         this.fail(new Error('Reporting bridge timed out during ' + op));
         this.#child.kill();
-      }, this.timeoutMs);
+      }, renderBudgetMs);
       try {
         return await new Promise<JsonObject>((resolve, reject) => {
           this.#pending = { id, resolve, reject };
