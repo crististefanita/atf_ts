@@ -1,0 +1,14 @@
+import { resolve } from 'node:path';
+import { compareQualifications, inspectQualification } from '@atf-ts/governance';
+import { projectRoot } from '@atf-ts/core';
+import { inspectPublishedExtent } from '@atf-ts/reporting';
+import { scenarios } from '@atf-ts/shop';
+const [playwright,selenium] = process.argv.slice(2);
+if (!playwright || !selenium) throw new Error('Supply both owned engine run directories.');
+const selected = scenarios.filter(row => row.policy !== 'catalog');
+const findings = compareQualifications(inspectQualification(resolve(playwright),selected),inspectQualification(resolve(selenium),selected));
+for (const finding of findings) console.error(finding.rule+' '+finding.message+' Repair hint: '+finding.hint);
+const layoutFindings = [playwright,selenium].flatMap(run => inspectPublishedExtent(projectRoot(),resolve(run)));
+for (const finding of layoutFindings) console.error(finding);
+if (findings.length || layoutFindings.length) process.exitCode = 1;
+else console.log('Both engines passed the same five original Shop cases with matching checkpoint expectations.');

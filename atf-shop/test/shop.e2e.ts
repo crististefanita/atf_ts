@@ -13,8 +13,8 @@ let report: ReportRun;
 before(async () => { report = await ReportRun.open(config, 'Practice Shop'); });
 after(async () => {
   if (report) {
-    await report.close();
-    process.stdout.write('Extent: ' + report.path + '\n');
+    try { await report.close(); }
+    finally { process.stdout.write('Extent: ' + report.path + '\n'); }
   }
 });
 for (const scenario of scenarios.filter(candidate => !selected.size || selected.has(candidate.testClass))) {

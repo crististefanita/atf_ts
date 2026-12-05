@@ -30,13 +30,14 @@ export async function registerAccount(evidence: ShopEvidence, base: string, sett
   const fields = ['LOGIN_EMAIL','LOGIN_PASSWORD','LOGIN_SUBMIT'] as const;
   try {
     await ui.await('Registration returns to sign in', '/auth/login', () => ui.currentUrl(), url => new URL(url).pathname.startsWith('/auth/login'));
-    await evidence.checkpoint('A new synthetic account is registered', await evidence.controls(fields, fields), [validation]);
+    for (const field of fields) await evidence.ready(field);
   } catch (problem) {
     const primary = toError(problem);
     try { await evidence.checkpoint('Registration did not reach sign in', await evidence.controls(fields, fields), [validation]); }
     catch (secondary) { suppress(primary, secondary); }
     throw primary;
   }
+  await evidence.checkpoint('A new synthetic account is registered', await evidence.controls(fields, fields), [validation]);
 }
 
 export async function signIn(evidence: ShopEvidence, base: string, account: Credentials): Promise<void> {

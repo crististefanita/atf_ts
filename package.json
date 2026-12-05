@@ -28,6 +28,8 @@
     "test:shop": "npm run build && node scripts/test.mjs --shop",
     "test:governance": "npm run build && node scripts/test.mjs --governance",
     "audit:editions": "node scripts/audit-editions.mjs",
+    "qualify:shop": "npm run build && node scripts/qualify-shop.mjs",
+    "qualify:compare": "node scripts/compare-shop.mjs",
     "fixture:shop": "npm run build && node scripts/provision-shop.mjs"
   },
   "devDependencies": {
