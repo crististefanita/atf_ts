@@ -2,7 +2,7 @@
 
 ## At a glance
 
-One suite implements the catalog check and five purchase intents from J8. The scenarios bind the same UI contract on both providers.
+One suite covers the catalog check and five purchase scenarios. The scenarios bind the same UI contract on both providers.
 
 ## Operational boundary
 

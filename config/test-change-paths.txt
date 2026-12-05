@@ -2,7 +2,10 @@ package-lock.json
 package.json
 tsconfig.base.json
 tsconfig.json
+config/test-change-paths.txt
+scripts/audit-changes.mjs
 scripts/test.mjs
+scripts/test-change.proof.mjs
 atf-api/test/
 atf-core/test/
 atf-governance/src/

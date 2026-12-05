@@ -20,7 +20,7 @@ The report publisher owns a separate render and inspection budget. A busy render
 
 ## Validate the original publication
 
-The bridge uses the J8 Tests-view auditor to verify the exact scenario, checkpoint, UI and API table rows and inline PNGs. The JAR still checks the published rendering contract.
+The bridge checks the Extent Tests view for exact scenario and checkpoint names, UI and API table rows, and inline PNGs. The JAR checks the published rendering contract.
 
 Browser capture keeps original JSON across navigation. Qualification requires completed, auditable comparisons. A missing body is recorded as a capture diagnostic.
 

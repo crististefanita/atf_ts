@@ -1,4 +1,4 @@
-# ATF TS — reusable browser automation
+# ATF TS — TypeScript web and API test automation
 
 <a id="at-a-glance"></a>
 
@@ -22,7 +22,7 @@ One Shop suite selects Playwright or Selenium from configuration. Expected value
 | Playwright | [1.65.1](atf-playwright/package.json) | Chromium provider |
 | Selenium | [4.54.0](atf-selenium/package.json) | Chrome WebDriver provider |
 | Java / Maven | 21 / 3.9+ | Build and host the published bridges |
-| Reporting / Governance Kit | [j31 / g12](lib/README.md) | Extent and shared governance |
+| Reporting / Governance Kit | [j31 / g14](lib/README.md) | Extent and shared governance |
 | LangGraph | [1.7.7](atf-rag/package.json) | Orchestrates source review |
 
 </details>
