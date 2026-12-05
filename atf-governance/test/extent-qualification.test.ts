@@ -33,9 +33,14 @@ function evidence(root: string, engine: 'playwright' | 'selenium', id: string, a
   const cases = [{ ...identity, outcome: 'PASS', releaseStatus: amend?.release === false ? 'UNCONFIRMED' : 'RELEASED', events: [{
     kind: 'VALIDATION', title: 'Catalog identity', phase: 'TEST BODY', target: 'Practice Shop', screenshotSha256: '1'.repeat(64),
     comparisons: [{ name: 'Order total', expected: amend?.amount ?? '£4.00', actual: '£4.00', passed: true }],
-    exchanges: [{ method: 'GET', url: 'https://shop.invalid/products/' + id, comparisons: [
-      { name: 'API product id', expected: id, actual: id, passed: true }
-    ] }]
+    exchanges: [
+      { method: 'GET', url: 'https://shop.invalid/products/' + id, comparisons: [
+        { name: 'API product id', expected: id, actual: id, passed: true }
+      ] },
+      { method: 'GET', url: 'https://shop.invalid/carts/' + id.toLowerCase(), comparisons: [
+        { name: 'API order uses active cart', expected: id.toLowerCase(), actual: id.toLowerCase(), passed: true }
+      ] }
+    ]
   }] }];
   const raw = JSON.stringify({ schemaVersion: 2, engine, viewportWidth: 1100, viewportHeight: 790,
     runId: basename(path), htmlSha256: fingerprint(html), cases });

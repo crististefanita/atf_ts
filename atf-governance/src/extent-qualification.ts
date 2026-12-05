@@ -105,7 +105,7 @@ function inspectCase(observed: AuditCase, expected: ExpectedCase, path: string, 
       'Keep UI-only checkpoints separate from passive API evidence, and keep account authentication in setup.'));
 }
 
-const ulid = /\b[0-7][0-9A-HJKMNP-TV-Z]{25}\b/g;
+const ulid = /\b[0-7][0-9A-HJKMNP-TV-Z]{25}\b/gi;
 const volatileApiLabels = new Set([
   'API product id', 'API selected product belongs to search', 'API cart request product',
   'API cart contains configured line', 'API order uses active cart'
@@ -120,7 +120,7 @@ function signature(audit: Audit) {
     event.kind, event.title, event.phase, event.target,
     event.comparisons.map(compare => [compare.name, expectedValue(compare, false)]),
     event.exchanges.map(exchange => [exchange.method, new URL(exchange.url).pathname
-      .replace(/\/(products|carts)\/([0-7][0-9A-HJKMNP-TV-Z]{25})(?=\/|$)/g, '/$1/<ULID>'),
+      .replace(/\/(products|carts)\/([0-7][0-9A-HJKMNP-TV-Z]{25})(?=\/|$)/gi, '/$1/<ULID>'),
     exchange.comparisons.map(compare => [compare.name, expectedValue(compare, true)])])
   ])]);
 }
