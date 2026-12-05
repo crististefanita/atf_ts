@@ -17,3 +17,11 @@ Eșecul pregătirii browserului rămâne terminal, fără un pas de business inv
 - [Structura artefactelor](../artifacts/reports/README.md)
 
 Publicarea și inspecția raportului au un buget separat. Încărcarea motorului de randare nu reduce timpul alocat observațiilor din browser.
+
+## Validează publicația originală
+
+Puntea folosește auditorul J8 pentru a verifica scenariul, punctele de control, rândurile UI și API și capturile PNG încorporate. JAR-ul verifică în continuare contractul de randare.
+
+Captura browserului păstrează răspunsul JSON original la navigare. Calificarea cere comparații finalizate și auditabile. Lipsa corpului răspunsului apare în diagnosticul capturii.
+
+Verificarea perechii recitește fișierele originale și compară ordinea cazurilor și așteptările de business. Permite ID-uri generate în rutele și rândurile API declarate, inclusiv ID-urile de coș scrise cu litere mici.

@@ -51,3 +51,40 @@ npm run test:shop
 </details>
 
 Setează mediul prin [configurare](../architecture/Configuration.md). [Rezultatele](Results.md) explică ce face o rulare auditabilă.
+
+## Califică cele cinci cazuri de cumpărare Shop
+
+Calificarea rulează cele cinci cazuri de cumpărare existente în ordinea declarată și verifică eliberarea browserului pentru fiecare invocare. Catalogul are o selecție separată.
+
+Verifică acel cont independent chiar înaintea rulărilor. Pregătirea prin API păstrează datele într-un fișier ignorat și rezervă înregistrarea prin UI cazului cu un cont nou.
+
+<details>
+<summary><strong>Pregătește contul de test existent</strong></summary>
+
+```powershell
+npm run fixture:shop
+```
+
+</details>
+
+Dacă demo-ul respinge un cont verificat anterior, păstrează rularea eșuată și mută fișierul cu datele de acces într-un loc privat. Pregătește un cont nou înaintea următoarei perechi de rulări.
+
+Folosește un director nou pentru fiecare motor. Selectează Selenium cu aceeași zonă de afișare și cu un browser și driver compatibile.
+
+<details>
+<summary><strong>Califică și compară motoarele</strong></summary>
+
+```powershell
+$env:ATF_UI_ENGINE = "playwright"
+$env:ATF_UI_VIEWPORT_WIDTH = "1100"
+$env:ATF_UI_VIEWPORT_HEIGHT = "790"
+$env:ATF_UI_TIMEOUT_SECONDS = "45"
+npm run qualify:shop -- target/shop-qualification/playwright
+$env:ATF_UI_ENGINE = "selenium"
+npm run qualify:shop -- target/shop-qualification/selenium
+npm run qualify:compare -- "<playwright-run-directory>" "<selenium-run-directory>"
+```
+
+</details>
+
+Folosește directoarele de rulare afișate de script. Un director părinte poate conține încercări vechi și nu identifică o singură rulare nativă.
