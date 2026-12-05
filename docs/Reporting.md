@@ -20,7 +20,7 @@ Publicarea și inspecția raportului au un buget separat. Încărcarea motorului
 
 ## Validează publicația originală
 
-Puntea folosește auditorul J8 pentru a verifica scenariul, punctele de control, rândurile UI și API și capturile PNG încorporate. JAR-ul verifică în continuare contractul de randare.
+Puntea verifică în Extent, în fila Tests, numele scenariilor și punctelor de control, rândurile UI și API și capturile PNG încorporate. JAR-ul verifică și contractul de randare.
 
 Captura browserului păstrează răspunsul JSON original la navigare. Calificarea cere comparații finalizate și auditabile. Lipsa corpului răspunsului apare în diagnosticul capturii.
 

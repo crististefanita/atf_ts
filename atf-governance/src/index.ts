@@ -7,8 +7,8 @@ import { projectRoot } from '@atf-ts/core';
 export * from './extent-qualification.js';
 
 const ignored = new Set(['.git','node_modules','dist','target']);
-const bridgeLibs = ['atf-governance-kit-1.0.0-g12.jar','atf-core-1.0.0-c6.jar'];
-const kit = 'atf.api:atf-governance-kit:1.0.0-g12';
+const bridgeLibs = ['atf-governance-kit-1.0.0-g14.jar','atf-core-1.0.0-c6.jar'];
+const kit = 'atf.api:atf-governance-kit:1.0.0-g14';
 
 export interface Finding { rule: string; path: string; message: string; hint: string }
 export interface DocumentationAudit { coordinate: string; documents: number; findings: Finding[] }
@@ -48,10 +48,17 @@ function bridge(entry: string, input: unknown, owner: string): unknown {
 }
 
 export function auditTestChanges(base: string, receipts = '-', root = projectRoot(), owner = projectRoot()) {
-  const args = ['check', resolve(root), base, 'docs/feedback', 'docs/governance/ATF_Test_Changes_Baseline.md',
-    'config/test-change-paths.txt', receipts === '-' ? receipts : resolve(root, receipts)];
+  const result = runTestChangeCommand('check', base, receipts, [], root, owner);
+  return { exitCode: result.exitCode, output: [result.stdout.trim(), result.stderr.trim()].filter(Boolean).join('\n') };
+}
+
+export function runTestChangeCommand(action: string, base: string, receipts = '-', extra: readonly string[] = [],
+  root = projectRoot(), owner = projectRoot()) {
+  const args = action === 'node-reporter' ? [action] : [action, resolve(root), base, 'docs/feedback',
+    'docs/governance/ATF_Test_Changes_Baseline.md', 'config/test-change-paths.txt',
+    receipts === '-' ? receipts : resolve(root, receipts), ...extra];
   const result = spawnBridge('TestChangeAudit', owner, args);
-  return { exitCode: result.status ?? 1, output: [result.stdout.trim(), result.stderr.trim()].filter(Boolean).join('\n') };
+  return { exitCode: result.status ?? 1, stdout: result.stdout, stderr: result.stderr };
 }
 
 export function auditDocumentation(

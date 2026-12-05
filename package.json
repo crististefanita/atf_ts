@@ -1,5 +1,6 @@
 {
   "name": "atf-ts",
+  "description": "TypeScript web and API test automation framework with Playwright, Selenium, Extent reporting, and shared governance.",
   "version": "0.1.0",
   "private": true,
   "type": "module",

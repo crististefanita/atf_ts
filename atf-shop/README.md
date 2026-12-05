@@ -2,7 +2,7 @@
 
 ## Pe scurt
 
-O singură suită implementează verificarea catalogului și cinci intenții de cumpărare din J8. Scenariile folosesc același contract UI pe ambii furnizori.
+O singură suită acoperă verificarea catalogului și cinci scenarii de cumpărare. Scenariile folosesc același contract UI pe ambii furnizori.
 
 ## Limita operațională
 
