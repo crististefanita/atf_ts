@@ -71,11 +71,15 @@ export function auditEditions(englishRoot: string, romanianRoot: string): Findin
 }
 
 export function assertLibraryPins(root = projectRoot()): void {
+  type Publication = { jar: string; pom: string; jarSha256: string; pomSha256: string; sourceArchive?: string; sourceArchiveSha256?: string };
   const manifest = JSON.parse(readFileSync(join(root, 'lib', 'library-provenance.json'), 'utf8')) as {
-    libraries: Array<{ jar: string; pom: string; jarSha256: string; pomSha256: string; sourceArchive?: string; sourceArchiveSha256?: string }>
+    libraries: Publication[]
+  };
+  const governance = JSON.parse(readFileSync(join(root, 'lib', 'governance-provenance.json'), 'utf8')) as {
+    governance: Publication; lexicalCore: Publication
   };
   if (!Array.isArray(manifest.libraries) || manifest.libraries.length < 1) throw new Error('The publication manifest is empty.');
-  for (const library of manifest.libraries) for (const [file, hash] of [
+  for (const library of [...manifest.libraries, governance.governance, governance.lexicalCore]) for (const [file, hash] of [
     [library.jar, library.jarSha256], [library.pom, library.pomSha256], [library.sourceArchive, library.sourceArchiveSha256]
   ]) {
     if (!file && !hash) continue;
