@@ -109,6 +109,55 @@ testChanges:
 
 </details>
 
+## TS-006
+
+<details>
+<summary><strong>Verified RAG review controls</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-006-EN
+    status: VERIFIED
+    base: c0db25843ff5570307ef0446a94b24d5f7b288e7
+    expires: 2027-01-03
+    reason: Bind committed RAG sources and captured evidence to replay and retain the scenario contract in this project.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    allowDelete: true
+    evidenceSha256: d6b8b611e8735e2fb07bfab5125de550d73fa4cf060e1e5708ce2fc3d3c2f76a
+    paths:
+      - atf-governance/test/documents.test.ts
+      - atf-rag/package.json
+      - atf-rag/src/git-sources.ts
+      - atf-rag/src/index.ts
+      - atf-rag/test/retrieval.test.ts
+      - atf-rag/tsconfig.json
+      - atf-shop/test/parity.test.ts
+      - atf-shop/test/scenario-contract.test.ts
+      - config/test-change-paths.txt
+      - package-lock.json
+  - id: TS-006-RO
+    status: VERIFIED
+    base: d62a70c37897874d2e073fce9ef5408749cd221c
+    expires: 2027-01-03
+    reason: Bind committed RAG sources and captured evidence to replay and retain the scenario contract in this project.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    allowDelete: true
+    evidenceSha256: 20ff35d3ef53bc547cef989d3e58002f913a2b03ca2d1507ad2ae68e10f5f446
+    paths:
+      - atf-governance/test/documents.test.ts
+      - atf-rag/package.json
+      - atf-rag/src/git-sources.ts
+      - atf-rag/src/index.ts
+      - atf-rag/test/retrieval.test.ts
+      - atf-rag/tsconfig.json
+      - atf-shop/test/parity.test.ts
+      - atf-shop/test/scenario-contract.test.ts
+      - config/test-change-paths.txt
+      - package-lock.json
+```
+
+</details>
+
 ## References
 
 - [Shared library](ATF_Governance_Library.md)

@@ -1,17 +1,17 @@
 # Active feedback
 
-## Java to TypeScript migration
+## Framework verification
 
-The parity map records the exact Java and C# source revisions. Recheck both the native behavior and the paired guides when changing a contract.
+ATF_TS owns its scenario identities, runtime configuration and native checks. Recheck the behavior and both editions of the guide when a contract changes.
 
 | Review | Acceptance evidence | Status |
 | --- | --- | --- |
-| TS-001 | Native checks cover the mapped TypeScript modules and original libraries. | Verified locally |
+| TS-001 | Native checks cover the TypeScript modules and pinned libraries. | Verified locally |
 | TS-002 | Qualify the five existing Shop purchase cases on both engines. | 5/5 on each engine. Catalog keeps its earlier verification. |
 | TS-003 | Match original Extent reports to native outcomes and checkpoint evidence. | Verified for both engines at 1100 × 790. |
 | TS-004 | Register native Node proof in the shared test-change ledger. | Verified in both editions with one admitted and one rejected native run each. |
 | TS-005 | Use the published J0 Toolkit to measure Shop report files and preserve the native result. | Existing Playwright and Selenium reports reconciled, 5/5 cases each. |
-| TS-006 | Admit only tracked, captured RAG inputs. Refuse replay when their bytes change. | Open. The audit reproduced an untracked Markdown citation. |
+| TS-006 | Cite committed Git sources and bind replay to the captured evidence inventory. | Verified. Untracked sources stay out. Edited, removed and added evidence blocks replay. |
 | TS-007 | Apply the Extent timeout from queue entry and terminate the managed process tree on expiration. | Open. TypeScript currently starts the budget after the queue and stops the direct Java process. |
 | TS-008 | Link retained original reports from the catalog and map modules to native test selections. | Open. The repository has an index of checksums and verdicts. The original HTML and receipts stay in the qualification checkout. |
 
@@ -27,5 +27,5 @@ The parity map records the exact Java and C# source revisions. Recheck both the 
 
 - [Verified test-change receipts](../governance/ATF_Test_Changes_Baseline.md)
 
-- [Parity map](../../config/parity.json)
+- [RAG capture and replay](../RAG.md)
 - [Testing selection](Testing_Selection_Review.md)

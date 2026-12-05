@@ -7,6 +7,7 @@
 One Shop suite selects Playwright or Selenium from configuration. Expected values stay in the scenario, and the original Java Reporting JAR renders Extent.
 
 - **Execution:** TypeScript workspaces and the native Node runner.
+- **Ownership:** Shop contracts and verification live here. Shared reporting and governance artifacts are pinned in `lib/`.
 - **Verification:** Browser controls, independent comparisons and the six existing Shop scenarios.
 - **Navigation:** [Documentation map](docs/README.md) and [testing strategy](docs/testing/README.md).
 
@@ -24,6 +25,7 @@ One Shop suite selects Playwright or Selenium from configuration. Expected value
 | Java / Maven | 21 / 3.9+ | Build and host the published bridges |
 | Reporting / Governance Kit | [j31 / g14](lib/README.md) | Extent and shared governance |
 | LangGraph | [1.7.7](atf-rag/package.json) | Orchestrates source review |
+| Git | Committed checkout | Supplies immutable bytes for RAG citations |
 
 </details>
 
