@@ -1,14 +1,14 @@
 # atf-ui
 
-## At a glance
+## Pe scurt
 
-UiEngine describes browser mechanics. UiActions adds steps, bounded polling and explicit comparisons without importing either provider.
+UiEngine definește mecanica browserului. UiActions adaugă pași, așteptări limitate și comparații explicite, fără dependență de vreun furnizor.
 
-## Operational boundary
+## Limita operațională
 
-Selectors inspect the first match and report the full count. A read that outlives its budget retires the invocation and delays browser closure.
+Selectorii inspectează primul element și raportează numărul total. O citire care depășește timpul retrage invocarea și amână închiderea browserului.
 
-## Inspect the implementation
+## Consultă implementarea
 
-- [Module source](src/actions.ts)
-- [Project guide](../docs/architecture/Architecture.md)
+- [Sursa modulului](src/actions.ts)
+- [Ghidul proiectului](../docs/architecture/Architecture.md)

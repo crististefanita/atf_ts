@@ -1,12 +1,12 @@
-# Artifact map
+# Harta artefactelor
 
-## Find the run-specific output
+## Găsește ieșirea rulării
 
-The framework writes generated output under the configured report directory. Keep source declarations and generated evidence in separate locations.
+Framework-ul scrie ieșirile generate în directorul de rapoarte configurat. Păstrează declarațiile sursă separat de dovezile generate.
 
-The report path printed by the runner identifies the original Extent HTML for that run.
+Calea afișată de runner identifică HTML-ul Extent original pentru acea rulare.
 
-## References
+## Referințe
 
-- [Report catalog](reports/README.md)
-- [Reporting owner](../docs/Reporting.md)
+- [Catalogul rapoartelor](reports/README.md)
+- [Responsabilul raportării](../docs/Reporting.md)

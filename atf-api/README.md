@@ -1,14 +1,14 @@
 # atf-api
 
-## At a glance
+## Pe scurt
 
-The fetch client bounds the response body and the deadline. The passive journal only retains requests from the configured origin.
+Clientul fetch limitează dimensiunea corpului și timpul de citire. Jurnalul pasiv păstrează doar cererile de la originea configurată.
 
-## Operational boundary
+## Limita operațională
 
-The request marker separates earlier browser traffic from the current action. JSON secret fields are redacted before evidence is stored.
+Marcajul separă traficul mai vechi de acțiunea curentă. Câmpurile JSON sensibile sunt anonimizate înainte de păstrarea dovezii.
 
-## Inspect the implementation
+## Consultă implementarea
 
-- [Module source](src/traffic.ts)
-- [Project guide](../docs/Reporting.md)
+- [Sursa modulului](src/traffic.ts)
+- [Ghidul proiectului](../docs/Reporting.md)

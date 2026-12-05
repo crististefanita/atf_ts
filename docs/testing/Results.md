@@ -1,12 +1,12 @@
-# Interpret native results
+# Interpretarea rezultatelor native
 
-## Read verdict and evidence together
+## Citește verdictul împreună cu dovada
 
-Node records the test outcome. Extent displays actions, original browser exchanges, and comparisons with expected and observed values.
+Node înregistrează rezultatul testului. Extent afișează acțiunile, schimburile originale ale browserului și comparațiile dintre valorile așteptate și observate.
 
-PASS needs the relevant independent comparison. FAIL retains the primary cause, and SKIP carries its own reason.
+PASS cere comparația independentă relevantă. FAIL păstrează cauza principală, iar SKIP are un motiv propriu.
 
-## References
+## Referințe
 
-- [Reporting details](../Reporting.md)
-- [Artifact catalog](../../artifacts/reports/README.md)
+- [Detalii de raportare](../Reporting.md)
+- [Catalogul artefactelor](../../artifacts/reports/README.md)

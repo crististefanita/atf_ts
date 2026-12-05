@@ -1,19 +1,19 @@
-# Original Extent evidence
+# Dovezi Extent originale
 
-A typed TypeScript client sends audit events to the existing Java bridge. It verifies the loaded JAR fingerprint before opening the run.
+Un client TypeScript tipizat trimite evenimentele către puntea Java existentă. Verifică amprenta JAR-ului încărcat înainte de a deschide rularea.
 
-| Stage | Owner | What remains visible |
+| Etapă | Responsabil | Ce rămâne vizibil |
 | --- | --- | --- |
-| GIVEN | Node setup | Invocation and browser selection |
-| WHEN | UiActions and provider | Named actions and targets |
-| THEN | Scenario comparison | Expected, observed, verdict and eligible screenshot |
-| RESULT | Native runner and Java Reporting | Terminal outcome and audited Extent HTML |
+| GIVEN | Inițializare Node | Invocarea și browserul ales |
+| WHEN | UiActions și furnizorul | Acțiuni denumite și ținte |
+| THEN | Comparația scenariului | Așteptat, observat, verdict și captură eligibilă |
+| RESULT | Runner nativ și Reporting Java | Rezultatul terminal și HTML-ul Extent auditat |
 
-## Failure and retained reports
+## Eșec și rapoarte păstrate
 
-Browser setup failure remains terminal without an invented business step. The reporting library inspects its generated HTML before it accepts publication.
+Eșecul pregătirii browserului rămâne terminal, fără un pas de business inventat. Biblioteca inspectează HTML-ul generat înainte să accepte publicarea.
 
-- [Typed transport contract](../atf-reporting/src/index.ts)
-- [Artifact layout](../artifacts/reports/README.md)
+- [Contractul de transport tipizat](../atf-reporting/src/index.ts)
+- [Structura artefactelor](../artifacts/reports/README.md)
 
-The report publisher owns a separate render and inspection budget. A busy renderer does not shorten the browser observation window.
+Publicarea și inspecția raportului au un buget separat. Încărcarea motorului de randare nu reduce timpul alocat observațiilor din browser.

@@ -1,14 +1,14 @@
 # atf-shop-contracts
 
-## At a glance
+## Pe scurt
 
-Pure comparisons cover product identity, selected cart line and invoice correlation. Order values use safe integer cents.
+Comparațiile pure acoperă identitatea produsului, linia din coș și corelarea facturii. Valorile comenzii sunt exprimate exact în cenți.
 
-## Operational boundary
+## Limita operațională
 
-The expected total is calculated from the selected product price and configured quantity before payment or invoice observations.
+Totalul așteptat se calculează din prețul produsului selectat și cantitatea configurată înaintea observațiilor despre plată sau factură.
 
-## Inspect the implementation
+## Consultă implementarea
 
-- [Module source](src/index.ts)
-- [Project guide](../docs/PracticeShop.md)
+- [Sursa modulului](src/index.ts)
+- [Ghidul proiectului](../docs/PracticeShop.md)

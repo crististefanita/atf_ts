@@ -1,12 +1,12 @@
-# Test authoring and selection
+# Redactarea și selectarea testelor
 
-## Name the expectation
+## Numește așteptarea
 
-Write assertions against an independent expectation. Observe browser state once for each comparison. Use the same operation names for both adapters.
+Scrie aserțiuni față de o așteptare independentă. Observă starea browserului o singură dată pentru fiecare comparație. Folosește aceleași operații pe ambii adaptori.
 
-Use the default unit and integration checks for local work. Select browser components and Shop independently, depending on the contract under review.
+Folosește implicit testele unitare și de integrare pentru lucrul local. Selectează separat componentele browserului și Shop, după contractul revizuit.
 
-## References
+## Referințe
 
-- [Selection strategy](README.md)
-- [Comparison contract](../../atf-ui/src/actions.ts)
+- [Strategia de selecție](README.md)
+- [Contractul comparațiilor](../../atf-ui/src/actions.ts)

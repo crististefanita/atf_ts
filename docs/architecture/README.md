@@ -1,13 +1,13 @@
-# Architecture guides
+# Ghiduri de arhitectură
 
-## Read by question
+## Citește după întrebare
 
-Read ownership for module boundaries, configuration for startup and the authoring guide when changing an example.
+Consultă responsabilitățile pentru granițele modulelor, configurarea pentru pornire și ghidul de redactare când schimbi un exemplu.
 
-Production code and verification code sit under their owning workspace.
+Codul de producție și cel de verificare stau în modulul responsabil.
 
-## References
+## Referințe
 
-- [Architecture](Architecture.md)
-- [Configuration](Configuration.md)
-- [Best practices](BestPractices.md)
+- [Arhitectură](Architecture.md)
+- [Configurare](Configuration.md)
+- [Bune practici](BestPractices.md)

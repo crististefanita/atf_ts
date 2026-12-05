@@ -1,12 +1,12 @@
-# Testing selection review
+# Revizia selecției de teste
 
-## Match the check to its owner
+## Potrivește verificarea cu responsabilul
 
-Keep the default suite independent of the public Shop. An explicit browser component run exercises the two engines on the same local fixture.
+Păstrează suita implicită independentă de Shop-ul public. Rularea explicită de componentă verifică cele două motoare pe aceeași pagină locală.
 
-A Shop scenario name describes application intent. Provider selection changes the adapter, not the test identity.
+Numele scenariului Shop exprimă intenția testului. Selectarea furnizorului schimbă adaptorul, fără a schimba identitatea testului.
 
-## References
+## Referințe
 
-- [Testing strategy](../testing/README.md)
-- [Reference identities](../PracticeShop.md)
+- [Strategia de testare](../testing/README.md)
+- [Identități de referință](../PracticeShop.md)

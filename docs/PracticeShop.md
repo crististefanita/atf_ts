@@ -1,22 +1,22 @@
-# Practice Shop contract
+# Contractul Practice Shop
 
-The same scenario identity and independent expected values apply to both engines. Reusable framework packages do not know Shop selectors.
+Aceeași identitate de scenariu și aceleași valori așteptate se aplică ambelor motoare. Pachetele reutilizabile nu cunosc selectorii Shop.
 
-| Reference identity | Evidence | Business question |
+| Identitate de referință | Dovadă | Întrebare business |
 | --- | --- | --- |
-| CatalogUiIT | UI | Does the detail preserve catalog identity? |
-| ShopPurchaseUiIT | UI + API | Can the configured guest complete purchase? |
-| ShopUiOnlyPurchaseUiIT | UI | Can visible checkpoints prove the same purchase? |
-| ShopSingleFlowUiIT | UI | Can one consolidated validation explain the purchase? |
-| ShopNewAccountUiIT | UI + API | Can a newly registered customer purchase? |
-| ShopAuthenticatedUiIT | UI + API | Can an independent existing customer purchase? |
+| CatalogUiIT | UI | Detaliul păstrează identitatea din catalog? |
+| ShopPurchaseUiIT | UI + API | Poate vizitatorul configurat să cumpere? |
+| ShopUiOnlyPurchaseUiIT | UI | Pot punctele UI să demonstreze aceeași cumpărare? |
+| ShopSingleFlowUiIT | UI | Poate o validare consolidată explica achiziția? |
+| ShopNewAccountUiIT | UI + API | Poate cumpăra un client abia înregistrat? |
+| ShopAuthenticatedUiIT | UI + API | Poate cumpăra un client existent independent? |
 
-## Account fixture
+## Contul de test
 
-The existing-account case uses a project-local ignored fixture. Provisioning is explicit and refuses to overwrite an existing account file.
+Cazul cu un cont existent folosește un fișier local ignorat de Git. Pregătirea se face explicit și refuză suprascrierea contului existent.
 
 <details>
-<summary><strong>Execution recipe</strong></summary>
+<summary><strong>Comenzi de rulare</strong></summary>
 
 ```sh
 npm run fixture:shop
@@ -25,5 +25,5 @@ npm run test:shop
 
 </details>
 
-- [Scenario identities and setup](../atf-shop/src/index.ts)
-- [Independent expectations](../atf-shop-contracts/src/index.ts)
+- [Identități și pregătire](../atf-shop/src/index.ts)
+- [Așteptări independente](../atf-shop-contracts/src/index.ts)

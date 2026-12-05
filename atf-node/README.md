@@ -1,14 +1,14 @@
 # atf-node
 
-## At a glance
+## Pe scurt
 
-The invocation adapter connects the native runner to browser acquisition, preparation, body execution and cleanup.
+Adaptorul de invocare leagă runner-ul nativ de deschiderea browserului, pregătire, execuție și eliberare.
 
-## Operational boundary
+## Limita operațională
 
-Setup failure skips the business body and retains its original cause. The original report may reject an apparent native success.
+Eșecul pregătirii oprește corpul de test și păstrează cauza inițială. Raportul original poate respinge un succes nativ aparent.
 
-## Inspect the implementation
+## Consultă implementarea
 
-- [Module source](src/index.ts)
-- [Project guide](../docs/testing/README.md)
+- [Sursa modulului](src/index.ts)
+- [Ghidul proiectului](../docs/testing/README.md)

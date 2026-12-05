@@ -1,12 +1,12 @@
-# Governance publication
+# Publicația de guvernanță
 
-## Verify the published pair
+## Verifică perechea publicată
 
-Keep the Governance Kit and lexical Core JAR and POM files aligned with their recorded checksums. The Java bridge admits both loaded identities.
+Păstrează fișierele JAR și POM pentru Governance Kit și Core lexical sincronizate cu sumele înregistrate. Puntea Java admite ambele identități încărcate.
 
-The producer owns the shared implementation. The TypeScript consumer supplies the scope and translates findings into its verification workflow.
+Producătorul deține implementarea comună. Consumatorul TypeScript stabilește aria și folosește constatările în fluxul său de verificare.
 
-## References
+## Referințe
 
-- [Governance provenance](governance-provenance.json)
-- [Consumer rules](../docs/governance/Governance.md)
+- [Proveniența guvernanței](governance-provenance.json)
+- [Regulile consumatorului](../docs/governance/Governance.md)

@@ -1,12 +1,12 @@
-# Governing a change
+# Guvernanța unei schimbări
 
-## Checks and repair hints
+## Verificări și indicații de remediere
 
-Default checks inspect the module graph, exact library pins, local links, diagram structure and documentation. Failures name the violated contract.
+Verificările implicite inspectează modulele, publicațiile fixate, linkurile locale și structura diagramelor și a documentației. Eșecurile numesc contractul încălcat.
 
-Keep the same Markdown paths in both editions. Translate narrative and diagram labels. Preserve executable examples and link targets.
+Păstrează aceleași căi Markdown în ambele ediții. Tradu explicațiile și etichetele diagramelor. Păstrează exemplele executabile și destinațiile linkurilor.
 
-## References
+## Referințe
 
-- [Rule implementation](../../atf-governance/src/index.ts)
-- [Authoring rules](../architecture/BestPractices.md)
+- [Implementarea regulilor](../../atf-governance/src/index.ts)
+- [Reguli de redactare](../architecture/BestPractices.md)

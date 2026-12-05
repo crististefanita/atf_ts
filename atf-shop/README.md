@@ -1,14 +1,14 @@
 # atf-shop
 
-## At a glance
+## Pe scurt
 
-One suite implements the catalog check and five purchase intents from J8. The scenarios bind the same UI contract on both providers.
+O singură suită implementează verificarea catalogului și cinci intenții de cumpărare din J8. Scenariile folosesc același contract UI pe ambii furnizori.
 
-## Operational boundary
+## Limita operațională
 
-Account preparation remains scoped to the invocation. The existing account fixture is a local, ignored input and is provisioned explicitly.
+Pregătirea contului aparține invocării. Contul existent este o intrare locală, ignorată de Git și pregătită explicit.
 
-## Inspect the implementation
+## Consultă implementarea
 
-- [Module source](src/index.ts)
-- [Project guide](../docs/PracticeShop.md)
+- [Sursa modulului](src/index.ts)
+- [Ghidul proiectului](../docs/PracticeShop.md)

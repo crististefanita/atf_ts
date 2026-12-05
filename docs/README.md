@@ -1,14 +1,14 @@
-# Documentation map
+# Harta documentației
 
-## Find the owner
+## Găsește responsabilul
 
-| Question | Start here |
+| Întrebare | Punct de plecare |
 | --- | --- |
-| Who owns each boundary? | [Architecture](architecture/Architecture.md) |
-| How do I select a check? | [Testing](testing/README.md) |
-| What does an Extent verdict mean? | [Reporting](Reporting.md) |
-| How do we review a change? | [Governance](governance/Governance.md) |
+| Cine deține fiecare graniță? | [Arhitectură](architecture/Architecture.md) |
+| Cum aleg verificarea? | [Testare](testing/README.md) |
+| Ce înseamnă verdictul Extent? | [Raportare](Reporting.md) |
+| Cum revizuim o schimbare? | [Guvernanță](governance/Governance.md) |
 
-- [Shop contract](PracticeShop.md)
-- [Source retrieval](RAG.md)
-- [Active feedback](feedback/README.md)
+- [Contract Shop](PracticeShop.md)
+- [Regăsirea sursei](RAG.md)
+- [Feedback activ](feedback/README.md)

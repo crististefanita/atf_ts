@@ -1,12 +1,12 @@
-# Published libraries
+# Biblioteci publicate
 
-## Reuse the original publication
+## Reutilizează publicația originală
 
-The Reporting JAR j31, Governance Kit g12 and lexical Core c6 come from the pinned J8 baseline. The Windows and Unix build use the included Maven bridge definitions.
+JAR-ul Reporting j31, Governance Kit g12 și Core lexical c6 provin din baza J8 fixată. Compilarea pe Windows și Unix folosește definițiile Maven ale punților incluse.
 
-The original Java bridge sources are reused from the C# consumer. Node integrates them through a local process with no separate application service.
+Sursele originale ale punții Java sunt reutilizate din consumatorul C#. Node le integrează printr-un proces local, fără un serviciu de aplicație separat.
 
-## References
+## Referințe
 
-- [Reporting source pins](library-provenance.json)
-- [Governance library](README.Governance.md)
+- [Amprentele sursei Reporting](library-provenance.json)
+- [Biblioteca de guvernanță](README.Governance.md)

@@ -1,12 +1,12 @@
-# Extent report catalog
+# Catalogul rapoartelor Extent
 
-## Find the output
+## Găsește ieșirea
 
-Use the final report path emitted by the selected run. The report directory can be overridden without changing the source configuration.
+Folosește calea finală afișată de rularea selectată. Directorul de rapoarte se poate suprascrie fără modificarea configurării sursă.
 
-Historical Java and C# reports belong to their original projects. TypeScript results are qualified from the native Node invocation and its own Extent report.
+Rapoartele istorice Java și C# aparțin proiectelor originale. Rezultatele TypeScript se verifică prin invocarea nativă Node și propriul raport Extent.
 
-## References
+## Referințe
 
-- [Report contract](../../docs/Reporting.md)
-- [Result interpretation](../../docs/testing/Results.md)
+- [Contractul raportului](../../docs/Reporting.md)
+- [Interpretarea rezultatelor](../../docs/testing/Results.md)

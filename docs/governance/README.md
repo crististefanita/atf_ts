@@ -1,13 +1,13 @@
-# Governance index
+# Indexul de guvernanță
 
-## Read the right contract
+## Citește contractul potrivit
 
-Governance links the project rules to the current source, verified publications and language editions.
+Guvernanța leagă regulile proiectului de sursa curentă, publicațiile verificate și edițiile lingvistice.
 
-Reviewing a test change also requires an explicit baseline and an exact selection.
+Revizuirea unei schimbări de teste cere și o bază explicită, precum și selecția exactă.
 
-## References
+## Referințe
 
-- [Consumer rules](Governance.md)
-- [Published library](ATF_Governance_Library.md)
-- [Test changes baseline](ATF_Test_Changes_Baseline.md)
+- [Regulile consumatorului](Governance.md)
+- [Biblioteca publicată](ATF_Governance_Library.md)
+- [Registrul schimbărilor](ATF_Test_Changes_Baseline.md)

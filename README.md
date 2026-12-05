@@ -1,80 +1,80 @@
-# ATF TS — reusable browser automation
+# ATF TS — automatizare reutilizabilă în browser
 
 <a id="at-a-glance"></a>
 
-## At a glance
+## Pe scurt
 
-One Shop suite selects Playwright or Selenium from configuration. Expected values stay in the scenario, and the original Java Reporting JAR renders Extent.
+O singură suită Shop alege Playwright sau Selenium din configurare. Valorile așteptate rămân în scenariu, iar biblioteca Java originală Reporting generează Extent.
 
-- **Execution:** TypeScript workspaces and the native Node runner.
-- **Verification:** Browser controls, independent comparisons and the six existing Shop scenarios.
-- **Navigation:** [Documentation map](docs/README.md) and [testing strategy](docs/testing/README.md).
+- **Execuție:** module TypeScript și runner-ul nativ Node.
+- **Verificare:** controale de browser, comparații independente și cele șase scenarii Shop existente.
+- **Navigare:** [Harta documentației](docs/README.md) și [strategia de testare](docs/testing/README.md).
 
 <a id="technology-stack"></a>
 
 <details>
-<summary><strong>Technology stack — runtime, reporting and verification</strong></summary>
+<summary><strong>Tehnologii — execuție, raportare și verificare</strong></summary>
 
-| Technology | Selection | Role |
+| Tehnologie | Versiune | Rol |
 | --- | --- | --- |
-| Node.js / npm | 24 / 11 | Runtime and locked installation |
-| TypeScript | [5.9.3](package.json) | Strict compilation and declarations |
-| Playwright | [1.65.1](atf-playwright/package.json) | Chromium provider |
-| Selenium | [4.54.0](atf-selenium/package.json) | Chrome WebDriver provider |
-| Java / Maven | 21 / 3.9+ | Build and host the published bridges |
-| Reporting / Governance Kit | [j31 / g12](lib/README.md) | Extent and shared governance |
-| LangGraph | [1.7.7](atf-rag/package.json) | Orchestrates source review |
+| Node.js / npm | 24 / 11 | Execuție și instalare din lockfile |
+| TypeScript | [5.9.3](package.json) | Compilare strictă și declarații |
+| Playwright | [1.65.1](atf-playwright/package.json) | Furnizor Chromium |
+| Selenium | [4.54.0](atf-selenium/package.json) | Furnizor Chrome prin WebDriver |
+| Java / Maven | 21 / 3.9+ | Compilează și rulează punțile publicate |
+| Reporting / Governance Kit | [j31 / g12](lib/README.md) | Extent și guvernanță comună |
+| LangGraph | [1.7.7](atf-rag/package.json) | Coordonează revizia pe sursă |
 
 </details>
 
-## From case to verdict
+## De la caz la verdict
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Runner["Node runner"] -->|runs| Shop["Shop case"]
-    Shop -->|collects| UI["Observations"]
-    UI -->|feed| Compare["Comparison"]
-    Compare -->|supports| Native["Native verdict"]
-    Compare -->|explains| Extent["Extent HTML"]
+    Runner["Runner Node"] -->|rulează| Shop["Caz Shop"]
+    Shop -->|colectează| UI["Observații"]
+    UI -->|intră în| Compare["Comparație"]
+    Compare -->|susține| Native["Verdict nativ"]
+    Compare -->|explică| Extent["Extent HTML"]
 ```
 
 <details>
-<summary><strong>Legend — how to read the flow</strong></summary>
+<summary><strong>Legendă — cum citești fluxul</strong></summary>
 
-- The configured provider supplies UI state and the original browser exchanges.
-- The scenario owns expected values. Extent displays the same comparison and its context.
+- Furnizorul configurat oferă starea UI și schimburile originale ale browserului.
+- Scenariul deține valorile așteptate. Extent afișează comparația și contextul ei.
 
 </details>
 
 <details>
-<summary><strong>References — sources and contracts</strong></summary>
+<summary><strong>Referințe — surse și contracte</strong></summary>
 
-- [Architecture](docs/architecture/Architecture.md)
-- [Reporting contract](docs/Reporting.md)
+- [Arhitectură](docs/architecture/Architecture.md)
+- [Contractul de raportare](docs/Reporting.md)
 
 </details>
 
-## Module ownership
+## Responsabilitatea modulelor
 
-| Module | Responsibility |
+| Modul | Responsabilitate |
 | --- | --- |
-| [atf-core](atf-core/README.md) | Configuration, comparisons and observed values |
-| [atf-api](atf-api/README.md) | Bounded HTTP and passive traffic journal |
-| [atf-ui](atf-ui/README.md) | Neutral browser port and audited actions |
-| [atf-playwright](atf-playwright/README.md) | Chromium over Playwright |
-| [atf-selenium](atf-selenium/README.md) | Chrome over WebDriver and CDP |
-| [atf-reporting](atf-reporting/README.md) | Transport to the original Extent publisher |
-| [atf-node](atf-node/README.md) | Invocation and cleanup over node:test |
-| [atf-shop-contracts](atf-shop-contracts/README.md) | Independent price, invoice and API rules |
-| [atf-shop](atf-shop/README.md) | Shop pages, account and checkout flows |
-| [atf-rag](atf-rag/README.md) | Read-only retrieval and LangGraph review |
-| [atf-governance](atf-governance/README.md) | TypeScript checks and shared Markdown rules |
+| [atf-core](atf-core/README.md) | Configurare, comparații și valori observate |
+| [atf-api](atf-api/README.md) | Cereri HTTP temporizate și jurnal de trafic pasiv |
+| [atf-ui](atf-ui/README.md) | Interfață de browser neutră și acțiuni auditabile |
+| [atf-playwright](atf-playwright/README.md) | Chromium prin Playwright |
+| [atf-selenium](atf-selenium/README.md) | Chrome prin WebDriver și CDP |
+| [atf-reporting](atf-reporting/README.md) | Transport către biblioteca originală de publicare Extent |
+| [atf-node](atf-node/README.md) | Invocare și eliberare prin node:test |
+| [atf-shop-contracts](atf-shop-contracts/README.md) | Reguli independente pentru preț, factură și API |
+| [atf-shop](atf-shop/README.md) | Pagini Shop, cont și comenzi |
+| [atf-rag](atf-rag/README.md) | Regăsire în citire și revizie LangGraph |
+| [atf-governance](atf-governance/README.md) | Verificări TypeScript și reguli Markdown comune |
 
-## Build and verify
+## Compilare și verificare
 
 <details>
-<summary><strong>Execution recipe</strong></summary>
+<summary><strong>Comenzi de rulare</strong></summary>
 
 ```sh
 npm ci
@@ -84,4 +84,4 @@ npm test
 
 </details>
 
-[Configurations](docs/architecture/Configuration.md) records the exact overrides. [Porting review](docs/feedback/README.md) distinguishes verified behavior from open equivalence work.
+[Configurarea](docs/architecture/Configuration.md) documentează suprascrierile exacte. [Revizia conversiei](docs/feedback/README.md) arată ce a fost verificat și ce paritate mai rămâne de stabilit.

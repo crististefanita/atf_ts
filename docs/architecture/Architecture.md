@@ -1,76 +1,76 @@
-# Architecture and ownership
+# Arhitectură și responsabilități
 
-The runnable Shop scenarios compose the neutral browser contract, one provider and the Node lifecycle. Package manifests record dependency ownership.
+Scenariile executabile Shop compun contractul neutru de browser, un furnizor și ciclul Node. Manifestele modulelor consemnează dependențele.
 
 <a id="architecture-modules"></a>
 
-## Who owns the route?
+## Cine deține traseul?
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Checks["Shop checks"] -.->|compose| Scenario["Shop module"]
-    Checks -.->|select| Provider["UI providers"]
-    Checks -.->|call| Runner["Node adapter"]
-    Scenario -->|uses| Port["UI contract"]
-    Provider -->|implements| Port
-    Runner -->|publishes via| Report["Reporting"]
-    Port -->|reads| Api["HTTP evidence"]
+    Checks["Verificări Shop"] -.->|compun| Scenario["Modul Shop"]
+    Checks -.->|selectează| Provider["Adaptoare UI"]
+    Checks -.->|apelează| Runner["Adaptor Node"]
+    Scenario -->|folosește| Port["Contract UI"]
+    Provider -->|implementează| Port
+    Runner -->|publică prin| Report["Reporting"]
+    Port -->|citește| Api["Dovezi HTTP"]
 ```
 
 <details>
-<summary><strong>Legend — how to read the flow</strong></summary>
+<summary><strong>Legendă — cum citești fluxul</strong></summary>
 
-- Dashed arrows belong to test composition. The Shop module has no browser SDK dependency.
-- Solid arrows show production dependencies. Governance and retrieval have separate entry points.
+- Săgețile punctate arată compunerea testelor. Modulul Shop nu depinde de vreun SDK de browser.
+- Săgețile continue arată dependențele de producție. Guvernanța și regăsirea au puncte de intrare proprii.
 
 </details>
 
 <details>
-<summary><strong>References — sources and contracts</strong></summary>
+<summary><strong>Referințe — surse și contracte</strong></summary>
 
-- [Shop package](../../atf-shop/package.json)
-- [Node package](../../atf-node/package.json)
+- [Pachetul Shop](../../atf-shop/package.json)
+- [Pachetul Node](../../atf-node/package.json)
 
 </details>
 
 <a id="architecture-lifecycle"></a>
 
-## How is an invocation released?
+## Cum se încheie o invocare?
 
 ```mermaid
 %%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
 flowchart LR
-    Settings["Settings"] -->|admit| Setup["Browser setup"]
-    Setup -->|allows| Body["Scenario body"]
-    Setup -->|on failure| Cleanup["Cleanup"]
-    Body -->|always| Cleanup
-    Cleanup -->|reconciles| Verdict["Native and Extent"]
+    Settings["Setări"] -->|admit| Setup["Pregătire browser"]
+    Setup -->|permite| Body["Corp scenariu"]
+    Setup -->|la eșec| Cleanup["Eliberare"]
+    Body -->|întotdeauna| Cleanup
+    Cleanup -->|reconciliază| Verdict["Nativ și Extent"]
 ```
 
 <details>
-<summary><strong>Legend — how to read the flow</strong></summary>
+<summary><strong>Legendă — cum citești fluxul</strong></summary>
 
-- A setup failure blocks the business body and keeps its cause.
-- A timed-out read can delay browser closure. The controller retires that invocation.
+- Eșecul pregătirii oprește corpul de business și păstrează cauza.
+- O citire expirată poate amâna închiderea browserului. Controlerul retrage invocarea.
 
 </details>
 
 <details>
-<summary><strong>References — sources and contracts</strong></summary>
+<summary><strong>Referințe — surse și contracte</strong></summary>
 
-- [Runner lifecycle](../../atf-node/src/index.ts)
-- [Browser release](../../atf-ui/src/actions.ts)
+- [Ciclul runner-ului](../../atf-node/src/index.ts)
+- [Eliberarea browserului](../../atf-ui/src/actions.ts)
 
 </details>
 
-## Runtime and verification layout
+## Structura execuției și verificării
 
-Each workspace owns its manifest, TypeScript sources and compiled output. Shared production modules avoid test and shop dependencies.
+Fiecare modul deține manifestul, sursele TypeScript și ieșirea compilată. Modulele comune de producție evită dependențele de teste și Shop.
 
-| Path | Purpose |
+| Cale | Scop |
 | --- | --- |
-| atf-*/src | Typed runtime or governance API |
-| atf-*/test | Native checks selected by test level |
-| atf-*/dist | Generated JavaScript and declarations |
-| lib | Published Java artifacts and producer pins |
+| atf-*/src | API tipizat de execuție sau guvernanță |
+| atf-*/test | Verificări native selectate după nivel |
+| atf-*/dist | JavaScript și declarații generate |
+| lib | Artefacte Java publicate și versiuni fixate |

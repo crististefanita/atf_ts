@@ -1,14 +1,14 @@
 # atf-selenium
 
-## At a glance
+## Pe scurt
 
-Selenium owns Chrome and the WebDriver session. Performance logs identify requests and CDP retrieves their bounded JSON bodies.
+Selenium deține Chrome și sesiunea WebDriver. Jurnalul de performanță identifică cererile, iar CDP recuperează corpurile JSON în limitele stabilite.
 
-## Operational boundary
+## Limita operațională
 
-Use a matched Chrome and driver pair when overriding binaries. The provider sizes the browser to the configured content viewport.
+Folosește perechi compatibile Chrome și driver pentru executabile suprascrise. Furnizorul dimensionează browserul la zona de conținut configurată.
 
-## Inspect the implementation
+## Consultă implementarea
 
-- [Module source](src/index.ts)
-- [Project guide](../docs/architecture/Configuration.md)
+- [Sursa modulului](src/index.ts)
+- [Ghidul proiectului](../docs/architecture/Configuration.md)

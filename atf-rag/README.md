@@ -1,14 +1,14 @@
 # atf-rag
 
-## At a glance
+## Pe scurt
 
-Retrieval ranks bounded local excerpts and returns paths, source digests and line intervals. The LangGraph workflow carries a separate native verdict.
+Regăsirea clasează fragmente locale limitate și întoarce căi, sume de control și intervale de linii. Fluxul LangGraph păstrează separat verdictul nativ.
 
-## Operational boundary
+## Limita operațională
 
-Generated outputs, local account credentials and symbolic links stay outside retrieval. A citation never changes the native verdict.
+Fișierele generate, conturile locale și legăturile simbolice rămân în afara regăsirii. O referință nu schimbă verdictul nativ.
 
-## Inspect the implementation
+## Consultă implementarea
 
-- [Module source](src/index.ts)
-- [Project guide](../docs/RAG.md)
+- [Sursa modulului](src/index.ts)
+- [Ghidul proiectului](../docs/RAG.md)

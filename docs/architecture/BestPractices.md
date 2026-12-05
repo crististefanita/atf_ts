@@ -1,12 +1,12 @@
-# Documentation and code practices
+# Bune practici pentru documente și cod
 
-## Keep one decision visible
+## Păstrează vizibilă o singură decizie
 
-Keep each paragraph focused and concise. Use a table for comparisons, bullets for steps and a horizontal diagram for a flow.
+Păstrează paragrafele concentrate și concise. Folosește un tabel pentru comparații, liste pentru pași și o diagramă orizontală pentru fluxuri.
 
-Use English identifiers and comments. Keep expected values outside provider mechanics. Put execution recipes in closed disclosures.
+Folosește identificatori și comentarii în engleză. Separă valorile așteptate de mecanica furnizorului. Pune comenzile de execuție în secțiuni închise.
 
-## References
+## Referințe
 
-- [Diagram example](Architecture.md)
-- [Documentation checks](../governance/Governance.md)
+- [Exemplu de diagramă](Architecture.md)
+- [Verificările documentației](../governance/Governance.md)

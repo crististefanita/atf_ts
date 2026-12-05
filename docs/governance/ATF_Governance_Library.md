@@ -1,12 +1,12 @@
-# Published governance library
+# Biblioteca publicată de guvernanță
 
-## Shared rules and local policy
+## Reguli comune și politică locală
 
-The consumer validates the exact Governance Kit and lexical Core publications. The Java bridge delegates Markdown parsing, links and edition parity.
+Consumatorul validează publicațiile exacte Governance Kit și Core lexical. Puntea Java deleagă parsarea Markdown, linkurile și paritatea edițiilor.
 
-TypeScript-specific module ownership and the documentation authoring profile stay with this consumer.
+Responsabilitatea modulelor TypeScript și profilul de redactare rămân la consumator.
 
-## References
+## Referințe
 
-- [Artifact pins](../../lib/governance-provenance.json)
-- [Markdown wrapper](../../atf-governance/src/index.ts)
+- [Versiuni și sume fixate](../../lib/governance-provenance.json)
+- [Adaptorul Markdown](../../atf-governance/src/index.ts)

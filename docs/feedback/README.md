@@ -1,14 +1,14 @@
-# Active feedback
+# Feedback activ
 
-## Java to TypeScript migration
+## Conversia Java în TypeScript
 
-The parity map records the exact Java and C# source revisions. Recheck both the native behavior and the paired guides when changing a contract.
+Harta parității consemnează reviziile exacte Java și C#. Reverifică atât comportamentul nativ, cât și ghidurile pereche la schimbarea unui contract.
 
-| Review | Acceptance evidence | Status |
+| Revizie | Dovadă de acceptanță | Stare |
 | --- | --- | --- |
-| TS-001 | Native checks cover the mapped TypeScript modules and original libraries. | Verified locally |
-| TS-002 | All six deployed cases produce independent both-engine reports with native verification. | Awaiting full Shop qualification |
-| TS-003 | Map additional Java producer-specific receipt, artifact renderer and release guards to TypeScript native facts. | Open parity review |
+| TS-001 | Verificările native acoperă modulele TypeScript mapate și bibliotecile originale. | Verificat local |
+| TS-002 | Toate cele șase cazuri publicate produc rapoarte pe ambele motoare, cu verificare nativă. | Calificarea Shop completă rămâne deschisă |
+| TS-003 | Mapează verificările Java specifice pentru înregistrări, randare și publicare la rezultatele native TypeScript. | Revizie de paritate deschisă |
 
-- [Parity map](../../config/parity.json)
-- [Testing selection](Testing_Selection_Review.md)
+- [Harta parității](../../config/parity.json)
+- [Selecția testelor](Testing_Selection_Review.md)

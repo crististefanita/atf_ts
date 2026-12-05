@@ -1,14 +1,14 @@
 # atf-governance
 
-## At a glance
+## Pe scurt
 
-The Node wrapper supplies project paths to the published Markdown and test-change library. Package boundaries and input pins remain consumer policy.
+Adaptorul Node oferă căile proiectului bibliotecii publicate pentru Markdown și schimbări de teste. Granițele modulelor și versiunile sunt politici locale.
 
-## Operational boundary
+## Limita operațională
 
-Findings identify the path and explain how to repair it. The edition audit checks the same document paths and equivalent structure in EN and RO.
+Constatările indică fișierul și explică remedierea. Auditul verifică aceleași căi și structuri echivalente pentru documentele EN și RO.
 
-## Inspect the implementation
+## Consultă implementarea
 
-- [Module source](src/index.ts)
-- [Project guide](../docs/governance/Governance.md)
+- [Sursa modulului](src/index.ts)
+- [Ghidul proiectului](../docs/governance/Governance.md)

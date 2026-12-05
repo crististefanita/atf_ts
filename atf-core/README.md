@@ -1,14 +1,14 @@
 # atf-core
 
-## At a glance
+## Pe scurt
 
-Loads immutable project settings before any browser or report is opened. Provides the shared comparison, outcome and browser data contracts.
+Încarcă setările imuabile înainte de a deschide browserul sau raportul. Definește contractele comune pentru comparații, rezultate și datele browserului.
 
-## Operational boundary
+## Limita operațională
 
-A relative output stays inside the project. An explicit absolute directory may be supplied. Invalid switches and missing binaries fail during configuration.
+O ieșire relativă rămâne în proiect. Un director absolut poate fi selectat explicit. Opțiunile invalide și fișierele lipsă sunt respinse la configurare.
 
-## Inspect the implementation
+## Consultă implementarea
 
-- [Module source](src/configuration.ts)
-- [Project guide](../docs/architecture/Configuration.md)
+- [Sursa modulului](src/configuration.ts)
+- [Ghidul proiectului](../docs/architecture/Configuration.md)

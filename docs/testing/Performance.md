@@ -1,12 +1,12 @@
-# Execution budgets
+# Bugete de execuție
 
-## Measure the operation you own
+## Măsoară operația pe care o deții
 
-The UI observation budget and HTTP request deadline are independent. Capture durations from the actual step and compare engines using the same scope.
+Bugetul observației UI și limita cererii HTTP sunt independente. Capturează durata pasului real și compară motoarele pe aceeași selecție.
 
-A timed-out read can outlive the observation. The invocation releases the browser only when the pending operation exits.
+O citire expirată poate continua după încheierea observației. Invocarea eliberează browserul doar când operația rămasă se termină.
 
-## References
+## Referințe
 
-- [Timeout configuration](../architecture/Configuration.md)
-- [Read retirement](../../atf-ui/src/actions.ts)
+- [Configurarea timpilor](../architecture/Configuration.md)
+- [Retragerea citirii](../../atf-ui/src/actions.ts)

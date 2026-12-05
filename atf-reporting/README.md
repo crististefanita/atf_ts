@@ -1,14 +1,14 @@
 # atf-reporting
 
-## At a glance
+## Pe scurt
 
-The typed JSON-line client starts the Java bridge and verifies the active JAR digest. The published Reporting library owns Extent HTML.
+Clientul tipizat pe linii JSON pornește puntea Java și verifică suma JAR-ului activ. Biblioteca publicată Reporting deține formatul Extent HTML.
 
-## Operational boundary
+## Limita operațională
 
-The adapter publishes observed values, explicit outcomes and eligible screenshots. Failed comparisons stay failed if reporting also fails.
+Adaptorul publică valori observate, rezultate explicite și capturi eligibile. Comparațiile eșuate rămân eșuate dacă apare și o problemă de raportare.
 
-## Inspect the implementation
+## Consultă implementarea
 
-- [Module source](src/index.ts)
-- [Project guide](../docs/Reporting.md)
+- [Sursa modulului](src/index.ts)
+- [Ghidul proiectului](../docs/Reporting.md)

@@ -1,14 +1,14 @@
 # atf-playwright
 
-## At a glance
+## Pe scurt
 
-Playwright owns Chromium, its context and the page. It captures request and response events in the same browser invocation.
+Playwright deține Chromium, contextul și pagina. Captează evenimentele cererilor și răspunsurilor în aceeași invocare de browser.
 
-## Operational boundary
+## Limita operațională
 
-Install the browser selected by the SDK. The browser override is admitted only after the configured file has been validated.
+Instalează browserul selectat de SDK. Suprascrierea este acceptată după validarea fișierului configurat.
 
-## Inspect the implementation
+## Consultă implementarea
 
-- [Module source](src/index.ts)
-- [Project guide](../docs/architecture/Configuration.md)
+- [Sursa modulului](src/index.ts)
+- [Ghidul proiectului](../docs/architecture/Configuration.md)
