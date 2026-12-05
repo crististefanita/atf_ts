@@ -10,3 +10,7 @@ Historical Java and C# reports belong to their original projects. TypeScript res
 
 - [Report contract](../../docs/Reporting.md)
 - [Result interpretation](../../docs/testing/Results.md)
+
+## Shop qualification layout
+
+Keep the original HTML, audit and native receipt together under the owned engine run directory. Keep rejected attempts outside the accepted pair.

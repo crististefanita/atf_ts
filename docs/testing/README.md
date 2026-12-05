@@ -51,3 +51,40 @@ npm run test:shop
 </details>
 
 Set the environment using [configuration](../architecture/Configuration.md). [Results](Results.md) explains what makes a test result auditable.
+
+## Qualify the five Shop purchase cases
+
+The qualification runs the five existing purchase cases in their declared order and checks browser release for each invocation. The catalog has its own selection.
+
+Verify the independent account just before running the pair. API setup keeps credentials in an ignored file and leaves registration via the UI to the new-account case.
+
+<details>
+<summary><strong>Prepare the existing-account fixture</strong></summary>
+
+```powershell
+npm run fixture:shop
+```
+
+</details>
+
+If the demo rejects a previously verified fixture, preserve the failed run and move the stale credential file to a private location. Prepare a fresh fixture before starting a new pair.
+
+Use a fresh output directory for each engine. Select Selenium with the same viewport and a compatible browser and driver pair.
+
+<details>
+<summary><strong>Qualify and compare the engines</strong></summary>
+
+```powershell
+$env:ATF_UI_ENGINE = "playwright"
+$env:ATF_UI_VIEWPORT_WIDTH = "1100"
+$env:ATF_UI_VIEWPORT_HEIGHT = "790"
+$env:ATF_UI_TIMEOUT_SECONDS = "45"
+npm run qualify:shop -- target/shop-qualification/playwright
+$env:ATF_UI_ENGINE = "selenium"
+npm run qualify:shop -- target/shop-qualification/selenium
+npm run qualify:compare -- "<playwright-run-directory>" "<selenium-run-directory>"
+```
+
+</details>
+
+Pass the two child run directories printed by the tool. A parent directory may contain previous attempts and cannot identify one native run.

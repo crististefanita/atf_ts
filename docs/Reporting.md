@@ -17,3 +17,11 @@ Browser setup failure remains terminal without an invented business step. The re
 - [Artifact layout](../artifacts/reports/README.md)
 
 The report publisher owns a separate render and inspection budget. A busy renderer does not shorten the browser observation window.
+
+## Validate the original publication
+
+The bridge uses the J8 Tests-view auditor to verify the exact scenario, checkpoint, UI and API table rows and inline PNGs. The JAR still checks the published rendering contract.
+
+Browser capture keeps original JSON across navigation. Qualification requires completed, auditable comparisons. A missing body is recorded as a capture diagnostic.
+
+The pair check reads the original files again and compares case order and business expectations. It allows generated IDs in declared API routes and comparison rows, including lowercase cart IDs.
