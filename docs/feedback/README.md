@@ -15,6 +15,7 @@ ATF_TS deține identitățile scenariilor, configurarea de execuție și verific
 | TS-007 | Calculează termenul Extent de la intrarea în coadă și oprește arborele de procese la expirarea unei cereri active. | Verificat cu procese reale. O cerere expirată în coadă este eliminată. Expirarea unei cereri active sau a opririi eliberează arborele. |
 | TS-008 | Leagă rapoartele originale din catalog și asociază modulele cu selecțiile native de teste. | Verificat. HTML-urile, auditurile și recipisele originale corespund indexului acceptat. Matricea corespunde testelor native. |
 | TS-009 | Compilează strict și verifică promisiunile, tipurile și declarațiile din fiecare modul. | Verificat pe 40 de fișiere. Am clasificat 28 de înregistrări native de teste și am clarificat oprirea punții. ESLint a trecut de la 29 la 0 diagnostice. [Dovezi Extent](../../artifacts/reports/README.md#typescript-quality-reports) |
+| TS-010 | Revizuiește constatările Knip în raport cu punctele de intrare ale aplicației, testelor și instrumentelor. | Am eliminat o funcție fără apelanți și am păstrat cinci declarații locale modulului. Extensia `SkipInvocation` rămâne disponibilă. [Dovezi Extent](../../artifacts/reports/README.md#typescript-quality-reports) |
 
 Testul de componentă API confirmă că termenul întrerupe citirea corpului blocat după primirea antetelor. Cazul de control reușit are un buget separat pentru prima conexiune.
 

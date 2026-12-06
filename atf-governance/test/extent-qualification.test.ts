@@ -143,9 +143,21 @@ test('the public Shop catalog binds both original runs to the accepted index', a
 });
 
 test('quality publications retain the native baseline failure and the verified repair', () => {
-  const root = join(projectRoot(), 'artifacts', 'reports', 'quality');
-  for (const [run, lint] of [['01-baseline', 'FAIL'], ['02-verified', 'PASS']] as const) {
+  const reports = join(projectRoot(), 'artifacts', 'reports');
+  const root = join(reports, 'quality');
+  const catalog = readFileSync(join(reports, 'README.md'), 'utf8');
+  const runs = [
+    ['01-baseline', ['typescript', 'eslint'], ['PASS', 'FAIL']],
+    ['02-verified', ['typescript', 'eslint'], ['PASS', 'PASS']],
+    ['03-knip-baseline', ['knip'], ['FAIL']],
+    ['04-knip-verified', ['knip'], ['PASS']]
+  ] as const;
+  for (const [run, checks, outcomes] of runs) {
     const directory = join(root, run);
+    for (const file of ['extent-report.html', 'quality-receipt.json', 'publication.json']) {
+      assert.ok(catalog.includes('](quality/' + run + '/' + file + ')'),
+        'QUALITY-PUBLICATION: Link the original ' + file + ' from the catalog for ' + run + '.');
+    }
     const receiptBytes = readFileSync(join(directory, 'quality-receipt.json'));
     const reportBytes = readFileSync(join(directory, 'extent-report.html'));
     const publication = JSON.parse(readFileSync(join(directory, 'publication.json'), 'utf8')) as {
@@ -154,13 +166,14 @@ test('quality publications retain the native baseline failure and the verified r
     const receipt = JSON.parse(receiptBytes.toString('utf8')) as {
       checks: { id: string; exitCode: number; findings: unknown[] }[];
     };
-    assert.deepEqual(receipt.checks.map(check => check.id), ['typescript', 'eslint'],
-      'QUALITY-PUBLICATION: Retain the native compiler and lint checks.');
-    assert.deepEqual(publication.outcomes, ['PASS', lint],
+    assert.deepEqual(receipt.checks.map(check => check.id), checks,
+      'QUALITY-PUBLICATION: Retain the recorded analyzers in order.');
+    assert.deepEqual(publication.outcomes, outcomes,
       'QUALITY-PUBLICATION: Preserve the distinct baseline and repaired outcomes.');
     assert.deepEqual(receipt.checks.map(check => check.exitCode === 0 && !check.findings.length ? 'PASS' : 'FAIL'),
       publication.outcomes, 'QUALITY-PUBLICATION: Keep the exact native verdicts in Extent.');
-    assert.ok(publication.renderedComparisons >= 4, 'QUALITY-PUBLICATION: Retain both analyzers’ comparison rows.');
+    assert.ok(publication.renderedComparisons >= 2 * checks.length,
+      'QUALITY-PUBLICATION: Retain each analyzer’s exit code and diagnostic count.');
     assert.equal(publication.nativeSha256, createHash('sha256').update(receiptBytes).digest('hex'),
       'QUALITY-PUBLICATION: Restore the original native receipt.');
     assert.equal(publication.htmlSha256, createHash('sha256').update(reportBytes).digest('hex'),

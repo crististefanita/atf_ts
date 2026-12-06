@@ -20,10 +20,14 @@ Calificarea asociază invocarea nativă Node cu raportul Extent produs de aceea�
 | --- | --- | --- | --- |
 | Referință inițială · 29 de diagnostice lint | [Raport](quality/01-baseline/extent-report.html) | [Recipisă](quality/01-baseline/quality-receipt.json) | [Audit](quality/01-baseline/publication.json) |
 | După remedieri · 0 diagnostice | [Raport](quality/02-verified/extent-report.html) | [Recipisă](quality/02-verified/quality-receipt.json) | [Audit](quality/02-verified/publication.json) |
+| Analiza inițială Knip · 7 constatări | [Raport](quality/03-knip-baseline/extent-report.html) | [Recipisă](quality/03-knip-baseline/quality-receipt.json) | [Audit](quality/03-knip-baseline/publication.json) |
+| Knip după revizie · 0 diagnostice | [Raport](quality/04-knip-verified/extent-report.html) | [Recipisă](quality/04-knip-verified/quality-receipt.json) | [Audit](quality/04-knip-verified/publication.json) |
 
 Fișierele JSON leagă sursa verificată, diagnosticele, comparațiile afișate și HTML-ul original. Reverifică fiecare publicație cu [comanda de calitate](../../docs/governance/Governance.md#typescript-quality).
 
 Extent afișează până la 12 diagnostice per instrument. Recipisa nativă păstrează inventarul complet.
+
+Recipisele Knip păstrează rezultatul JSON original pentru exporturi, fișiere și dependențe, împreună cu comparațiile din Extent.
 
 ## Rapoarte Shop acceptate
 

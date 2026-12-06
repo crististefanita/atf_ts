@@ -23,11 +23,6 @@ export function redactJson(body: string | undefined): string {
   try { return JSON.stringify(scrub(JSON.parse(body) as unknown)); } catch { return ''; }
 }
 
-export function jsonRecord(body: string): Record<string, unknown> {
-  const value: unknown = body ? JSON.parse(body) : undefined;
-  return value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
-}
-
 export type HttpResult = Omit<NetworkExchange, 'sequence'> & { readonly data: unknown };
 export async function exchange(
   url: string, timeoutMs: number, request: RequestInit = {}, fetcher: typeof fetch = fetch

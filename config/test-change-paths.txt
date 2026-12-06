@@ -2,6 +2,7 @@ package-lock.json
 package.json
 .gitattributes
 eslint.config.mjs
+knip.jsonc
 artifacts/reports/shop-qualification-20261205.json
 scripts/quality.mjs
 tsconfig.base.json

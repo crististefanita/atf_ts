@@ -7,7 +7,7 @@ import { measureEvidence, type EvidenceFile } from './evidence-toolkit.js';
 type Engine = 'playwright' | 'selenium';
 type Outcome = 'PASS' | 'FAIL' | 'SKIP';
 export interface ExpectedCase { testClass: string; method: string; title: string; policy: string }
-export interface NativeCase { name: string; outcome: Outcome; durationMs: number }
+interface NativeCase { name: string; outcome: Outcome; durationMs: number }
 interface ReceiptOrigin {
   engine: Engine;
   runId: string;

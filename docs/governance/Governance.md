@@ -15,7 +15,7 @@ Păstrează aceleași căi Markdown în ambele ediții. Tradu explicațiile și 
 | TypeScript | Tipuri stricte și referințe între module | Verificare la compilare |
 | ESLint cu typescript-eslint | Tratarea promisiunilor, conversii inutile, declarații nefolosite și `any` explicit | Analiză pe baza tipurilor |
 | Oxlint sau Biome | Motoare alternative de analiză | Compară regulile și timpii pe aceleași fișiere |
-| Knip | Exporturi, fișiere și dependențe nefolosite | Evaluează pe baza punctelor de intrare ale modulelor |
+| Knip | Exporturi, fișiere și dependențe nefolosite | Analizează granițele modulelor private și punctele de intrare executabile |
 
 Profilul acoperă TypeScript din directoarele `src` și `test` ale fiecărui modul. Remediază diagnosticele după regulă și responsabil. Separă formatarea amplă de corecțiile de comportament.
 
@@ -25,6 +25,10 @@ Analiza folosește un singur program TypeScript comun. Compilarea păstrează re
 
 Runnerul păstrează revizia Git, amprentele surselor, versiunile instrumentelor, codurile de ieșire și diagnosticele. Biblioteca Reporting fixată redă rezultatele în Extent.
 
+Knip urmărește importurile modulelor, comenzile npm și numele testelor selectate de runnerul nativ. Verifică dacă o constatare are utilizări în codul executabil sau în documentație înainte de eliminare.
+
+Păstrează vizibile punctele de extensie deliberate. Un export precum `SkipInvocation` are marcajul `@public` deoarece invocările personalizate îl pot folosi direct.
+
 <details>
 <summary><strong>Rulează și verifică raportul de calitate</strong></summary>
 
@@ -32,8 +36,10 @@ Runnerul păstrează revizia Git, amprentele surselor, versiunile instrumentelor
 npm run build:bridges
 npm run build
 npm run lint
+npm run knip
 npm run quality -- target/quality-run
 npm run quality -- --verify target/quality-run
+npm run quality -- --knip target/knip-run
 ```
 
 Alege un director nou pentru fiecare rulare. O constatare face comanda de calitate să eșueze. Raportul Extent și fișierele JSON alăturate păstrează rezultatul nativ.

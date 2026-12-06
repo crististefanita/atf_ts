@@ -5,7 +5,7 @@ import type { UiActions } from '@atf-ts/ui';
 import { controls } from './controls.js';
 import type { Control } from './controls.js';
 
-export function controlName(control: Control): string { return control.toLowerCase().replaceAll('_', ' '); }
+function controlName(control: Control): string { return control.toLowerCase().replaceAll('_', ' '); }
 export function route(exchange: NetworkExchange, method: string, pathname: string): boolean {
   return exchange.method === method && new URL(exchange.url).pathname === pathname;
 }

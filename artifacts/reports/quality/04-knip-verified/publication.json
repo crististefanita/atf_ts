@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "outcomes": [
+    "PASS"
+  ],
+  "nativeSha256": "b53cafb47a5236d768b4053c483857a7f5a62ac24ac5d73be786782d1d8154bb",
+  "renderedComparisons": 5,
+  "htmlSha256": "de57841f4dd9cbb6199d88df6585849c1f7a4eedc029d4ea5f2fb38209f795cb",
+  "rendererSha256": "51ae7dc147990dedc67ed7b443acd51df1ff164ab6b56266d85ba386392a567f"
+}
