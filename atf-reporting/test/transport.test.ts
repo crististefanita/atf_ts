@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { projectRoot } from '@atf-ts/core';
+import { projectRoot, suppress, toError } from '@atf-ts/core';
 import { JavaReportTransport } from '../src/transport.js';
 
 const fixture = fileURLToPath(new URL('../../test/fixtures/bridge-process.mjs', import.meta.url));
@@ -39,23 +39,35 @@ async function isAlive(pid: number): Promise<boolean> {
 }
 
 async function ownedBridge(run: (transport: JavaReportTransport, root: string) => Promise<void>): Promise<void> {
-  const target = join(await realpath(projectRoot()), 'target');
+  const project = await realpath(projectRoot());
+  const target = join(project, 'target');
   await mkdir(target, { recursive: true });
   assert.equal(await realpath(target), target);
   const root = await mkdtemp(join(target, 'bridge-deadline-'));
-  const transport = new JavaReportTransport(root, 1_500, { executable: process.execPath, args: [fixture] });
+  const transport = new JavaReportTransport(project, 3_000, { executable: process.execPath, args: [fixture, root] });
+  let failure: Error | undefined;
+  const retain = (problem: unknown) => {
+    if (failure) suppress(failure, problem);
+    else failure = toError(problem);
+  };
   try {
-    await transport.send('hello');
+    const cwd = await eventually(() => readOptional(join(root, 'ready')));
+    assert.equal(cwd, project, 'Keep the fixture process working directory outside the disposable evidence.');
     await run(transport, root);
-  } finally {
-    try { await transport.dispose(); }
-    finally {
-      const pid = Number(await readOptional(join(root, 'descendant.pid')));
-      if (Number.isSafeInteger(pid) && pid > 0 && await isAlive(pid)) process.kill(pid, 'SIGKILL');
-      assert.equal(dirname(await realpath(root)), target);
-      await rm(root, { force: true, recursive: true });
+  } catch (problem) { retain(problem); }
+  try { await transport.dispose(); }
+  catch (problem) { retain(problem); }
+  try {
+    const pid = Number(await readOptional(join(root, 'descendant.pid')));
+    if (Number.isSafeInteger(pid) && pid > 0 && await isAlive(pid)) {
+      try { process.kill(pid, 'SIGKILL'); }
+      catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ESRCH') throw error; }
+      await eventually(async () => await isAlive(pid) ? undefined : true);
     }
-  }
+    assert.equal(dirname(await realpath(root)), target);
+    await rm(root, { force: true, recursive: true, maxRetries: process.platform === 'win32' ? 5 : 0, retryDelay: 50 });
+  } catch (problem) { retain(problem); }
+  if (failure) throw failure;
 }
 
 test('a queued deadline expires without sending the stale request or stopping the active render', () => ownedBridge(async (bridge, root) => {
@@ -67,7 +79,7 @@ test('a queued deadline expires without sending the stale request or stopping th
   await writeFile(join(root, 'release'), '');
   await render;
   await bridge.send('after-expiration');
-  assert.equal(await readFile(join(root, 'operations.txt'), 'utf8'), 'hello\nflush\nafter-expiration\n');
+  assert.equal(await readFile(join(root, 'operations.txt'), 'utf8'), 'flush\nafter-expiration\n');
 }));
 
 test('an active deadline rejects pending work and terminates the owned process tree', () => ownedBridge(async (bridge, root) => {
@@ -78,7 +90,7 @@ test('an active deadline rejects pending work and terminates the owned process t
   await Promise.all([active, queued]);
   await bridge.dispose();
   await eventually(async () => await isAlive(pid) ? undefined : true);
-  assert.equal(await readFile(join(root, 'operations.txt'), 'utf8'), 'hello\nhold\n');
+  assert.equal(await readFile(join(root, 'operations.txt'), 'utf8'), 'hold\n');
 }));
 
 test('concurrent disposal shares one bounded cleanup of a lingering process tree', () => ownedBridge(async (bridge, root) => {

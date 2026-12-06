@@ -16,6 +16,7 @@ ATF_TS deține identitățile scenariilor, configurarea de execuție și verific
 | TS-008 | Leagă rapoartele originale din catalog și asociază modulele cu selecțiile native de teste. | Verificat. HTML-urile, auditurile și recipisele originale corespund indexului acceptat. Matricea corespunde testelor native. |
 | TS-009 | Compilează strict și verifică promisiunile, tipurile și declarațiile din fiecare modul. | Verificat pe 40 de fișiere. Am clasificat 28 de înregistrări native de teste și am clarificat oprirea punții. ESLint a trecut de la 29 la 0 diagnostice. [Dovezi Extent](../../artifacts/reports/README.md#typescript-quality-reports) |
 | TS-010 | Revizuiește constatările Knip în raport cu punctele de intrare ale aplicației, testelor și instrumentelor. | Am eliminat o funcție fără apelanți și am păstrat cinci declarații locale modulului. Extensia `SkipInvocation` rămâne disponibilă. [Dovezi Extent](../../artifacts/reports/README.md#typescript-quality-reports) |
+| TS-011 | Repetă verificările de transport pe Windows și verifică directoarele de publicare fără timestamp. | Cinci din șase runde inițiale au reprodus eșecurile. După remediere, ambele ediții au trecut șase runde de transport și verificarea publicatorului. [Dovezi Extent](../../artifacts/reports/README.md#windows-extent-cleanup) |
 
 Testul de componentă API confirmă că termenul întrerupe citirea corpului blocat după primirea antetelor. Cazul de control reușit are un buget separat pentru prima conexiune.
 

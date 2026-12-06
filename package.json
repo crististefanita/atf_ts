@@ -32,8 +32,8 @@
     "qualify:shop": "npm run build && node scripts/qualify-shop.mjs",
     "qualify:compare": "node scripts/compare-shop.mjs",
     "fixture:shop": "npm run build && node scripts/provision-shop.mjs",
-    "lint": "eslint \"atf-*/{src,test}/**/*.ts\" --max-warnings=0",
-    "knip": "knip --no-progress --treat-config-hints-as-errors",
+    "lint": "eslint --config config/eslint.config.mjs \"atf-*/{src,test}/**/*.ts\" --max-warnings=0",
+    "knip": "knip --config config/knip.jsonc --no-progress --treat-config-hints-as-errors",
     "quality": "node scripts/quality.mjs"
   },
   "devDependencies": {

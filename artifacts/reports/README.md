@@ -33,12 +33,12 @@ Recipisele Knip păstrează rezultatul JSON original pentru exporturi, fișiere 
 
 | Motor | Extent original | Puncte de control și API | Verdict nativ Node |
 | --- | --- | --- | --- |
-| Playwright | [Deschide HTML](accepted/playwright-20261205-201700902-2c9838c5/extent-report.html) | [Audit](accepted/playwright-20261205-201700902-2c9838c5/audit.json) | [5/5 trecute](accepted/playwright-20261205-201700902-2c9838c5/native.json) |
-| Selenium | [Deschide HTML](accepted/selenium-20261205-200523784-47a1e7a0/extent-report.html) | [Audit](accepted/selenium-20261205-200523784-47a1e7a0/audit.json) | [5/5 trecute](accepted/selenium-20261205-200523784-47a1e7a0/native.json) |
+| Playwright | [Deschide HTML](accepted/playwright/extent-report.html) | [Audit](accepted/playwright/audit.json) | [5/5 trecute](accepted/playwright/native.json) |
+| Selenium | [Deschide HTML](accepted/selenium/extent-report.html) | [Audit](accepted/selenium/audit.json) | [5/5 trecute](accepted/selenium/native.json) |
 
 Deschide HTML-ul din copia de lucru sau descarcă-l din GitHub și deschide-l în browser. Fiecare raport arată 46 de puncte de control și 21 de schimburi API la 1100 × 790.
 
-[Indexul Shop acceptat](shop-qualification-20261205.json) leagă sursa, verdictele native și octeții exacți ai celor trei fișiere per motor. Păstrează originalele împreună, sub identificatorul rulării.
+Directorul motorului păstrează publicația originală. Indexul reține ID-ul fiecărei rulări, revizia sursei, verdictul nativ și amprentele fișierelor. [Indexul Shop acceptat](shop-qualification-20261205.json)
 
 <details>
 <summary><strong>Reverifică rapoartele originale</strong></summary>
@@ -46,12 +46,20 @@ Deschide HTML-ul din copia de lucru sau descarcă-l din GitHub și deschide-l î
 ```powershell
 npm run build
 npm run build:bridges
-$index = Get-Content artifacts/reports/shop-qualification-20261205.json -Raw | ConvertFrom-Json
-$playwrightRun = Join-Path artifacts/reports/accepted $index.runs[0].runId
-$seleniumRun = Join-Path artifacts/reports/accepted $index.runs[1].runId
-node scripts/compare-shop.mjs $playwrightRun $seleniumRun --json
+node scripts/compare-shop.mjs artifacts/reports/accepted/playwright artifacts/reports/accepted/selenium --json
 ```
 
 Compară JSON-ul cu indexul păstrat. Comanda reconciliază cazurile native și verifică rezultatele afișate. [Toolkitul fixat](../../lib/evidence-toolkit.json) măsoară fișierele.
 
 </details>
+
+<a id="windows-extent-cleanup"></a>
+
+## Curățarea Extent pe Windows
+
+| Ediție | HTML Extent | Rulări native | Publicare |
+| --- | --- | --- | --- |
+| EN | [Raport](quality/extent-cleanup-en/extent-report.html) | [Recipisă](quality/extent-cleanup-en/quality-receipt.json) | [Audit](quality/extent-cleanup-en/publication.json) |
+| RO | [Raport](quality/extent-cleanup-ro/extent-report.html) | [Recipisă](quality/extent-cleanup-ro/quality-receipt.json) | [Audit](quality/extent-cleanup-ro/publication.json) |
+
+Fiecare ediție consemnează șase runde consecutive de transport și o verificare a publicatorului. Recipisa leagă verdictele native și duratele de intrările verificate.

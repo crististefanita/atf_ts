@@ -20,8 +20,6 @@ import java.nio.file.Path;
 import java.security.DigestInputStream;
 import java.security.MessageDigest;
 import java.time.Instant;
-import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
@@ -31,7 +29,6 @@ import java.util.UUID;
 /** Consumer composition over the published renderer and an independent source evidence inventory. */
 public final class ReportRun implements AutoCloseable {
     public static final String FILE_NAME = "extent-report.html";
-    private static final DateTimeFormatter STAMP = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmssSSS").withZone(ZoneOffset.UTC);
     private final RunConfiguration configuration;
     private final UiExtentReportSession session;
     private final List<ReportCase> cases = new ArrayList<>();
@@ -41,8 +38,13 @@ public final class ReportRun implements AutoCloseable {
 
     public ReportRun(RunConfiguration configuration, String suiteName) {
         this.configuration = configuration;
-        Path directory = configuration.reportDirectory().resolve(configuration.engine().id() + '-'
-                + STAMP.format(started) + '-' + UUID.randomUUID().toString().substring(0,8));
+        Path directory = configuration.reportDirectory().resolve(configuration.engine().id() + '-' + UUID.randomUUID());
+        try {
+            Files.createDirectories(configuration.reportDirectory());
+            Files.createDirectory(directory);
+        } catch (IOException failure) {
+            throw new IllegalStateException("Cannot reserve a fresh Extent report directory", failure);
+        }
         var profile = ReportEvidenceProfile.forScreenshotPolicy(ReportScreenshotPolicy.EACH_CHECKPOINT);
         var environment = ReportEnvironmentSnapshot.builder()
                 .put(ReportEnvironmentField.ENVIRONMENT, "Configured web target")

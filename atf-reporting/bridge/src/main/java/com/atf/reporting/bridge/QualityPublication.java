@@ -43,7 +43,8 @@ public final class QualityPublication {
             validate(check);
             analyzers.add(check.path("id").asText());
         }
-        if (!List.of(List.of("typescript", "eslint"), List.of("typescript", "eslint", "knip"), List.of("knip")).contains(analyzers))
+        if (!List.of(List.of("typescript", "eslint"), List.of("typescript", "eslint", "knip"), List.of("knip"),
+                List.of("extent-cleanup")).contains(analyzers))
             throw new IllegalArgumentException("Restore the original analyzer inventory and order.");
         if (args[0].equals("render")) render(html, receipt);
         var violations = ReportArtifactInspector.inspect(html).violations().stream()
@@ -133,6 +134,15 @@ public final class QualityPublication {
             rows.add(category(check, "Unused exports and types", Set.of("exports", "types", "nsExports", "nsTypes",
                     "enumMembers", "namespaceMembers")));
             rows.add(category(check, "Unused dependencies", Set.of("dependencies", "devDependencies", "optionalPeerDependencies")));
+        }
+        if (check.path("id").asText().equals("extent-cleanup")) {
+            for (var trial : check.path("trials")) {
+                for (var test : trial.path("cases")) {
+                    var outcome = test.path("outcome").asText();
+                    rows.add(new AtfAssertion("Trial " + trial.path("iteration").asInt() + " · " + test.path("name").asText(),
+                            "PASS", outcome, outcome.equals("PASS")));
+                }
+            }
         }
         for (int i = 0; i < Math.min(findings, 12); i++) {
             var finding = check.path("findings").get(i);

@@ -40,9 +40,12 @@ npm run knip
 npm run quality -- target/quality-run
 npm run quality -- --verify target/quality-run
 npm run quality -- --knip target/knip-run
+npm run quality -- --cleanup target/extent-cleanup
 ```
 
 Alege un director nou pentru fiecare rulare. O constatare face comanda de calitate să eșueze. Raportul Extent și fișierele JSON alăturate păstrează rezultatul nativ.
+
+Calificarea compilează testele curente, rulează șase runde consecutive de transport și verifică publicatorul real și directorul cu UUID. Ambele ediții acceptate au fost calificate pe Windows.
 
 </details>
 
@@ -51,6 +54,9 @@ Alege un director nou pentru fiecare rulare. O constatare face comanda de calita
 - [Implementarea regulilor](../../atf-governance/src/index.ts)
 - [Reguli de redactare](../architecture/BestPractices.md)
 - [Catalogul rapoartelor de calitate](../../artifacts/reports/README.md#typescript-quality-reports)
+- [Configurația ESLint](../../config/eslint.config.mjs)
+- [Proiectul pentru lint](../../config/tsconfig.lint.json)
+- [Configurația Knip](../../config/knip.jsonc)
 - [Analiza cu informații de tip](https://typescript-eslint.io/getting-started/typed-linting/)
 - [Reguli Oxlint bazate pe tipuri](https://oxc.rs/docs/guide/usage/linter/type-aware.html)
 - [Regulile Biome](https://biomejs.dev/linter/rules/)

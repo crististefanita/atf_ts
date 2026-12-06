@@ -121,12 +121,12 @@ test('the public Shop catalog binds both original runs to the accepted index', a
   assert.deepEqual(index.runs.map(run => run.engine), ['playwright', 'selenium'],
     'SHOP-PUBLICATION: Retain both accepted engine runs in index order.');
   const accepted = join(reports, 'accepted');
-  assert.deepEqual(readdirSync(accepted).sort(), index.runs.map(run => run.runId).sort(),
-    'SHOP-PUBLICATION: Keep only the indexed run directories in the public collection.');
+  assert.deepEqual(readdirSync(accepted).sort(), index.runs.map(run => run.engine).sort(),
+    'SHOP-PUBLICATION: Keep one timestamp-free archive directory per indexed engine.');
   for (const { files, ...run } of index.runs) {
     assert.match(run.runId, new RegExp('^' + run.engine + '-[0-9]{8}-[0-9]{9}-[a-f0-9]{8}$'),
       'SHOP-PUBLICATION: Keep the original portable engine run ID.');
-    const directory = join(accepted, run.runId);
+    const directory = join(accepted, run.engine);
     assert.deepEqual(files.map(file => file.path), ['audit.json', 'extent-report.html', 'native.json'],
       'SHOP-PUBLICATION: List the HTML, audit and native receipt.');
     assert.deepEqual(await measureEvidence(directory), files,
@@ -136,7 +136,7 @@ test('the public Shop catalog binds both original runs to the accepted index', a
     assert.deepEqual({ engine, runId, sourceHead, exitCode, cases }, run,
       'SHOP-PUBLICATION: Keep the recorded source and native verdicts.');
     for (const { path } of files) {
-      assert.ok(catalog.includes('](accepted/' + run.runId + '/' + path + ')'),
+      assert.ok(catalog.includes('](accepted/' + run.engine + '/' + path + ')'),
         'SHOP-PUBLICATION: Link the original ' + path + ' from the catalog for ' + run.engine + '.');
     }
   }
@@ -150,7 +150,9 @@ test('quality publications retain the native baseline failure and the verified r
     ['01-baseline', ['typescript', 'eslint'], ['PASS', 'FAIL']],
     ['02-verified', ['typescript', 'eslint'], ['PASS', 'PASS']],
     ['03-knip-baseline', ['knip'], ['FAIL']],
-    ['04-knip-verified', ['knip'], ['PASS']]
+    ['04-knip-verified', ['knip'], ['PASS']],
+    ['extent-cleanup-en', ['extent-cleanup'], ['PASS']],
+    ['extent-cleanup-ro', ['extent-cleanup'], ['PASS']]
   ] as const;
   for (const [run, checks, outcomes] of runs) {
     const directory = join(root, run);
@@ -164,7 +166,8 @@ test('quality publications retain the native baseline failure and the verified r
       nativeSha256: string; htmlSha256: string; outcomes: string[]; renderedComparisons: number;
     };
     const receipt = JSON.parse(receiptBytes.toString('utf8')) as {
-      checks: { id: string; exitCode: number; findings: unknown[] }[];
+      checks: { id: string; exitCode: number; findings: unknown[]; platform?: string;
+        trials?: { iteration: number; exitCode: number; cases: { outcome: string }[] }[] }[];
     };
     assert.deepEqual(receipt.checks.map(check => check.id), checks,
       'QUALITY-PUBLICATION: Retain the recorded analyzers in order.');
@@ -178,5 +181,15 @@ test('quality publications retain the native baseline failure and the verified r
       'QUALITY-PUBLICATION: Restore the original native receipt.');
     assert.equal(publication.htmlSha256, createHash('sha256').update(reportBytes).digest('hex'),
       'QUALITY-PUBLICATION: Restore the original Extent HTML.');
+    for (const check of receipt.checks.filter(row => row.id === 'extent-cleanup')) {
+      const trials = check.trials ?? [];
+      assert.equal(check.platform, 'win32', 'EXTENT-CLEANUP: Qualify the retained evidence on Windows.');
+      assert.deepEqual(trials.map(trial => [trial.iteration, trial.cases.length]),
+        [[1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3], [1, 1]],
+        'EXTENT-CLEANUP: Retain six transport trials and one real publisher check.');
+      assert.ok(trials.every(trial => trial.exitCode === 0 && trial.cases.every(row => row.outcome === 'PASS')),
+        'EXTENT-CLEANUP: Publish only a complete passing run without retries between recorded trials.');
+      assert.equal(publication.renderedComparisons, 21, 'EXTENT-CLEANUP: Show all 19 outcomes plus the native summary.');
+    }
   }
 });

@@ -3,6 +3,9 @@ package.json
 .gitattributes
 eslint.config.mjs
 knip.jsonc
+config/eslint.config.mjs
+config/knip.jsonc
+config/tsconfig.lint.json
 artifacts/reports/shop-qualification-20261205.json
 scripts/quality.mjs
 tsconfig.base.json
@@ -24,6 +27,7 @@ atf-node/src/
 atf-node/test/
 atf-reporting/src/transport.ts
 atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/QualityPublication.java
+atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java
 atf-reporting/test/
 atf-shop/src/
 atf-shop/test/

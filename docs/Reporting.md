@@ -13,6 +13,8 @@ Un client TypeScript tipizat trimite evenimentele către puntea Java existentă.
 
 Eșecul pregătirii browserului rămâne terminal, fără un pas de business inventat. Biblioteca inspectează HTML-ul generat înainte să accepte publicarea.
 
+Rulările noi rezervă un director unic `<engine>-<uuid>` în destinația configurată. Rapoartele Shop acceptate folosesc directorul stabil al motorului, iar recipisele păstrează ID-urile istorice.
+
 - [Contractul de transport tipizat](../atf-reporting/src/index.ts)
 - [Structura artefactelor](../artifacts/reports/README.md)
 
@@ -26,6 +28,8 @@ Publicarea și inspecția raportului au un buget separat. Încărcarea motorului
 | Oprire | Puntea are la dispoziție termenul de oprire pentru a se închide normal. La nevoie, transportul oprește întregul arbore de procese. |
 
 `REPORT-DEADLINE` păstrează eșecul principal. `REPORT-TREE` semnalează o eliberare neconfirmată, pe care raportul o păstrează lângă eșecul principal.
+
+Testele pe Windows țin directoarele de lucru în afara dovezilor temporare. Curățarea confirmă oprirea descendenților și reîncearcă blocările tranzitorii. `taskkill` are un termen separat de 20 de secunde.
 
 ## Validează publicația originală
 

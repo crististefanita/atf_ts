@@ -8,6 +8,7 @@ import { createInterface } from 'node:readline';
 const jar = 'atf-reporting-1.0.0-j31.jar';
 const renderOperations = new Set(['flush', 'audit', 'close']);
 const terminationBudgetMs = 5_000;
+const windowsTreeBudgetMs = 20_000;
 type JsonObject = Record<string, unknown>;
 interface Reply { id: number; ok: boolean; data?: JsonObject; result?: JsonObject; error?: string }
 interface BridgeCommand { executable: string; args: readonly string[] }
@@ -164,7 +165,7 @@ async function terminateProcessTree(child: ChildProcessWithoutNullStreams): Prom
   const systemRoot = process.env.SystemRoot;
   const taskkill = systemRoot ? join(systemRoot, 'System32', 'taskkill.exe') : 'taskkill.exe';
   return new Promise((resolve, reject) => {
-    execFile(taskkill, ['/PID', String(pid), '/T', '/F'], { windowsHide: true, timeout: terminationBudgetMs }, error => {
+    execFile(taskkill, ['/PID', String(pid), '/T', '/F'], { windowsHide: true, timeout: windowsTreeBudgetMs }, error => {
       if (error) reject(error);
       else resolve();
     });
