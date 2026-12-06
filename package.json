@@ -31,10 +31,14 @@
     "audit:editions": "node scripts/audit-editions.mjs",
     "qualify:shop": "npm run build && node scripts/qualify-shop.mjs",
     "qualify:compare": "node scripts/compare-shop.mjs",
-    "fixture:shop": "npm run build && node scripts/provision-shop.mjs"
+    "fixture:shop": "npm run build && node scripts/provision-shop.mjs",
+    "lint": "eslint \"atf-*/{src,test}/**/*.ts\" --max-warnings=0",
+    "quality": "node scripts/quality.mjs"
   },
   "devDependencies": {
+    "@types/node": "24.10.1",
+    "eslint": "10.16.0",
     "typescript": "5.9.3",
-    "@types/node": "24.10.1"
+    "typescript-eslint": "8.74.0"
   }
 }

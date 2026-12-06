@@ -1,8 +1,11 @@
 package-lock.json
 package.json
 .gitattributes
+eslint.config.mjs
 artifacts/reports/shop-qualification-20261205.json
+scripts/quality.mjs
 tsconfig.base.json
+tsconfig.lint.json
 tsconfig.json
 config/test-change-paths.txt
 scripts/audit-changes.mjs
@@ -19,6 +22,7 @@ atf-governance/bridge/src/
 atf-node/src/
 atf-node/test/
 atf-reporting/src/transport.ts
+atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/QualityPublication.java
 atf-reporting/test/
 atf-shop/src/
 atf-shop/test/

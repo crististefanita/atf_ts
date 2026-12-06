@@ -12,6 +12,19 @@ Qualification pairs the native Node invocation with the Extent report produced b
 - [Result interpretation](../../docs/testing/Results.md)
 - [Module and selection matrix](../../docs/testing/README.md#test-coverage)
 
+<a id="typescript-quality-reports"></a>
+
+## TypeScript quality reports
+
+| Run | Extent HTML | Native checks | Publication proof |
+| --- | --- | --- | --- |
+| Baseline · 29 lint diagnostics | [Report](quality/01-baseline/extent-report.html) | [Receipt](quality/01-baseline/quality-receipt.json) | [Audit](quality/01-baseline/publication.json) |
+| After repairs · 0 diagnostics | [Report](quality/02-verified/extent-report.html) | [Receipt](quality/02-verified/quality-receipt.json) | [Audit](quality/02-verified/publication.json) |
+
+The JSON binds the reviewed source, tool diagnostics, rendered comparisons and original HTML. Recheck each publication with the [quality command](../../docs/governance/Governance.md#typescript-quality).
+
+Extent shows up to 12 diagnostics per tool. The native receipt retains the full inventory.
+
 ## Accepted Shop reports
 
 | Engine | Original Extent | Checkpoints and API | Native Node verdict |

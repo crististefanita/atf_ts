@@ -126,8 +126,8 @@ export class JavaReportTransport {
     this.#closing = true;
     if (this.#termination) return this.#termination;
     this.#child.stdin.end();
-    if (!await this.waitForClose(this.timeoutMs)) await this.stopBridge();
-    else await this.#termination;
+    if (!await this.waitForClose(this.timeoutMs)) return this.stopBridge();
+    return this.#termination;
   }
 
   private stopBridge(): Promise<void> {

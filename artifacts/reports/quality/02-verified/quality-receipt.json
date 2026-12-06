@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "sourceHead": "162fcc589a96db169a7bffe3756708a8a130ed55",
+  "node": "v24.22.3",
+  "inputsSha256": "ed3c633c5f5c59b99e4e7cbbab16cf6432c321fd1e79e421b418019d821195c2",
+  "inputs": [
+    {
+      "path": "atf-api/package.json",
+      "sha256": "2c825470d568a64b4d073f15df87402dde08c1efcee7cd02b6ab1987abee80fb"
+    },
+    {
+      "path": "atf-api/src/http.ts",
+      "sha256": "c406985f5a7fe59e4d0b4460901f9f58c761e210ab5445b6858c9a71ed00a2d3"
+    },
+    {
+      "path": "atf-api/src/index.ts",
+      "sha256": "4289693a23eecbb94b19dad00ae0a283429c761bb6cdc230f4e4707e3cd98038"
+    },
+    {
+      "path": "atf-api/src/traffic.ts",
+      "sha256": "a2ab982fdf5848ee2966820b0a17299567ee2188d33c33886cea9da3d66bc013"
+    },
+    {
+      "path": "atf-api/test/traffic.test.ts",
+      "sha256": "91a58c001080d070225ddf3d2c406b54fbe312644ff0c44f27252353cc42ed2e"
+    },
+    {
+      "path": "atf-api/tsconfig.json",
+      "sha256": "f2da805c9826858e5360c0aac2ebad017d8c9abb78afbfe28f537f5a869cb57b"
+    },
+    {
+      "path": "atf-core/package.json",
+      "sha256": "9662eeba7635356a78f5e42ba73812137109632ce562c96e336208d0f5a5b4c1"
+    },
+    {
+      "path": "atf-core/src/configuration.ts",
+      "sha256": "6065f7a4db7bae66cfc0624b5f96cd6c721906e2662539753f9e93147671d1dc"
+    },
+    {
+      "path": "atf-core/src/contracts.ts",
+      "sha256": "f63c0c8118bc9444df67cf0971975eb13fb0d1b2f22dd49d01accd3035ee6de6"
+    },
+    {
+      "path": "atf-core/src/index.ts",
+      "sha256": "3e1b08d7fc6005a6d49efef3ec2f9c57d8ef3b77c8058a5e7a88fd2e852cf5e4"
+    },
+    {
+      "path": "atf-core/test/configuration.test.ts",
+      "sha256": "3008a89a5399fc5b098f9c0fc932cd604b6bd9421349764cc846ebbc37ee3882"
+    },
+    {
+      "path": "atf-core/tsconfig.json",
+      "sha256": "e2e9e3a621bd3db369626891faca02fa97ab386324c9d7552e16f9c03c1d8482"
+    },
+    {
+      "path": "atf-governance/package.json",
+      "sha256": "28ef97b2484465bf907f4095a70f7c4ac0db45a8cae82c93ea0cb29447acb342"
+    },
+    {
+      "path": "atf-governance/src/evidence-toolkit.ts",
+      "sha256": "c5d774a1cbd3ae702136254403114439fdf25831d24133383f0b33230c0273c7"
+    },
+    {
+      "path": "atf-governance/src/extent-qualification.ts",
+      "sha256": "8cb81059090e758736a91213d60486d61dfded11c0dfc5f8c2c1ea96ba189d63"
+    },
+    {
+      "path": "atf-governance/src/index.ts",
+      "sha256": "6cc992aea3404d8a72d3b531dea93971576c66ce122c2113d761504b81b51636"
+    },
+    {
+      "path": "atf-governance/test/documents.test.ts",
+      "sha256": "c2fa624149efbaa58984f1d1187abbf1c6a9cc95eb30329a29458d19b46a0d6d"
+    },
+    {
+      "path": "atf-governance/test/extent-qualification.test.ts",
+      "sha256": "296a2a3d507bcf367ed4f5bd4fa900bf80cad5e70e75ad987bc7c05d90d5d9a5"
+    },
+    {
+      "path": "atf-governance/tsconfig.json",
+      "sha256": "f2da805c9826858e5360c0aac2ebad017d8c9abb78afbfe28f537f5a869cb57b"
+    },
+    {
+      "path": "atf-node/package.json",
+      "sha256": "88f17dcf8db5956e9415ccbfe29bfd124e4db11951200f587855728362221a6f"
+    },
+    {
+      "path": "atf-node/src/index.ts",
+      "sha256": "6fe5733ae0f22ee15607fa76b854987979c972db89c12a47f0af6c2871ddf185"
+    },
+    {
+      "path": "atf-node/test/provider.browser.ts",
+      "sha256": "530f8d422b0f463214aec8a5a450e018606d8dda56ac3dbbdac8bc5e11009d56"
+    },
+    {
+      "path": "atf-node/tsconfig.json",
+      "sha256": "2e25bb401179d377296eb96e63f5cfb3019a60b1b1fa9340b8e7a90592fe2acf"
+    },
+    {
+      "path": "atf-playwright/package.json",
+      "sha256": "69ff07847944aaa4f0ef6eb261d0dc795c5a60b8f0bbf9ceaa0a36ab6095cb91"
+    },
+    {
+      "path": "atf-playwright/src/index.ts",
+      "sha256": "071d014fe28c5d40d8de92a7e8939ac3b43a0cb7747d5e358c099169e369873f"
+    },
+    {
+      "path": "atf-playwright/tsconfig.json",
+      "sha256": "403925bd1d4f913672b15afccc68f88d710636d7ff1135edc7948f78a71c2c5f"
+    },
+    {
+      "path": "atf-rag/package.json",
+      "sha256": "aa358e648cb7c387b1468b19d7b2db683b304ff15de2e4952199b39e7708a192"
+    },
+    {
+      "path": "atf-rag/src/git-sources.ts",
+      "sha256": "db06549abaf835b6f183a8cc5a7198e3019457c2095ff18ef6da617576e93d7f"
+    },
+    {
+      "path": "atf-rag/src/index.ts",
+      "sha256": "64de525588de38f8b20ea25914441a8ef56f44fa6e430954751c372343ab0cd0"
+    },
+    {
+      "path": "atf-rag/test/retrieval.test.ts",
+      "sha256": "9382ab8a4fe1cfbd5367b32a392d47049302b1da2621fc5563ee7d4f8318e7dd"
+    },
+    {
+      "path": "atf-rag/tsconfig.json",
+      "sha256": "91c1962785308203a8863904203a360f38482154ddb19037f1b33982e683415c"
+    },
+    {
+      "path": "atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/QualityPublication.java",
+      "sha256": "13f9b25a22a2e475f93dcb31dff07506523089f5de4430b014d020758f835004"
+    },
+    {
+      "path": "atf-reporting/package.json",
+      "sha256": "69e123bf6482a8e3d94513a53f45e8ac68d23b05028e2d186ad82f9c66b7095f"
+    },
+    {
+      "path": "atf-reporting/src/index.ts",
+      "sha256": "637635f817a2a6121db1ebd0e527ca161e69218e8dfdd69b88a8fba7815eca95"
+    },
+    {
+      "path": "atf-reporting/src/transport.ts",
+      "sha256": "dd694181276adb71a09bcf9693f3c2d1d1f012ced737723ebbbc03c4c2f64ac1"
+    },
+    {
+      "path": "atf-reporting/test/publication.test.ts",
+      "sha256": "d6902aac6f031e331b915f8a6a09bcefa8362876eb381dddfe35c56a5fb1c574"
+    },
+    {
+      "path": "atf-reporting/test/transport.test.ts",
+      "sha256": "d7a07b32e00ca9f3786f6e19f2bdc2ab07f55285ebb13a4387a46246c56b1918"
+    },
+    {
+      "path": "atf-reporting/tsconfig.json",
+      "sha256": "f2da805c9826858e5360c0aac2ebad017d8c9abb78afbfe28f537f5a869cb57b"
+    },
+    {
+      "path": "atf-selenium/package.json",
+      "sha256": "0494b3d7841d98834c081fcd8f05282c040372ac55ceccb944d0def80b56db28"
+    },
+    {
+      "path": "atf-selenium/src/index.ts",
+      "sha256": "8f7b84377f6aecaa9e0ae8f37c9155100de54f27077711096c4653e4b65cb017"
+    },
+    {
+      "path": "atf-selenium/tsconfig.json",
+      "sha256": "403925bd1d4f913672b15afccc68f88d710636d7ff1135edc7948f78a71c2c5f"
+    },
+    {
+      "path": "atf-shop-contracts/package.json",
+      "sha256": "1272f1e5cd6b7e8013613963a586760372e4bcf7f66c295bda7f38a37e7f7120"
+    },
+    {
+      "path": "atf-shop-contracts/src/index.ts",
+      "sha256": "04ebafaeecc02912ae1dbebe029088c65cad91ac7cf3305e76b2ad3f10c1bc06"
+    },
+    {
+      "path": "atf-shop-contracts/test/contracts.test.ts",
+      "sha256": "bc4dbe2537777b2a55aacfb91fd51834aece2988474f6293551eaaf8e18364b8"
+    },
+    {
+      "path": "atf-shop-contracts/tsconfig.json",
+      "sha256": "f2da805c9826858e5360c0aac2ebad017d8c9abb78afbfe28f537f5a869cb57b"
+    },
+    {
+      "path": "atf-shop/package.json",
+      "sha256": "f149c4a6d1426fe29c1cb58db9e54530039f421e55004f4a8ca8c3898369c7ca"
+    },
+    {
+      "path": "atf-shop/src/account.ts",
+      "sha256": "f9dc636539027564b99a080d32eeeded7ef5a8b3db61308f582c3703dd79a195"
+    },
+    {
+      "path": "atf-shop/src/catalog.ts",
+      "sha256": "a6f54a9ddbdaaa1ee3f52da9f5d5fd14b6193a44580249293a90fd297ec1202b"
+    },
+    {
+      "path": "atf-shop/src/checkout.ts",
+      "sha256": "03b54c1718bc86733311a1b9960d1f8d1065d2f52d5ec617f2064906bda65297"
+    },
+    {
+      "path": "atf-shop/src/controls.ts",
+      "sha256": "14ee8764390b7e6b35a5f51fc7e45ffeaf5a875e746a74b5a9e6ef1f7e5f6b41"
+    },
+    {
+      "path": "atf-shop/src/evidence.ts",
+      "sha256": "baaa57a11c8852222274806d0d2b3b711bf140b8656d061457fb5616bba113fd"
+    },
+    {
+      "path": "atf-shop/src/fixture.ts",
+      "sha256": "34c2dae0bd807dcb2955e2410d52caa4bc8c16accb2a9859a09bb84a8e4faadf"
+    },
+    {
+      "path": "atf-shop/src/index.ts",
+      "sha256": "696ac676bafab22d2bc4c9b0dc5ba632fd9dca0c4e65240a4a7dae361a5be9f7"
+    },
+    {
+      "path": "atf-shop/src/settings.ts",
+      "sha256": "2235c6cb2c5aa9db1a0f5424509735596916b4cfe09a9088a92c86b5d73623e0"
+    },
+    {
+      "path": "atf-shop/test/scenario-contract.test.ts",
+      "sha256": "6e0d3df7bb54a3c1acde6bd78bcf60dcb8aa80f98de6a5a5d3f78bbeac6f36ef"
+    },
+    {
+      "path": "atf-shop/test/shop.e2e.ts",
+      "sha256": "5d479b1bb8b2df273529986e94333cfce9b22ca4de4750cdd5a3f70c4eb50f4e"
+    },
+    {
+      "path": "atf-shop/tsconfig.json",
+      "sha256": "829f3a70eb35ddefeb92d9b6b0c9444a191bd7d32fd0e50920aeb4dd884b6905"
+    },
+    {
+      "path": "atf-ui/package.json",
+      "sha256": "5bb1fb05c47557dd6b9914ffca4bef40ee934a4c763045e26bd9a11a22a33fbf"
+    },
+    {
+      "path": "atf-ui/src/actions.ts",
+      "sha256": "f39f071dbb21eb89ffb5459fa859b94d1bc67b18e633a831e31aaa6257b0c5dc"
+    },
+    {
+      "path": "atf-ui/src/engine.ts",
+      "sha256": "d125eccc32585378d5c88b696c7ea586d5b8daf60c123ee81ccaf60cb08f0b90"
+    },
+    {
+      "path": "atf-ui/src/index.ts",
+      "sha256": "5800ce0410e80c3e9493e1050f4572e7c123e56903cea4c94ea4efc2f22bdb12"
+    },
+    {
+      "path": "atf-ui/test/actions.test.ts",
+      "sha256": "fdba84c5bd69565d6e6ad8d66c9f0c7bb608993a667af9945c9c0b9c3162a74b"
+    },
+    {
+      "path": "atf-ui/tsconfig.json",
+      "sha256": "dbb9b94fd49e2db602a0dc5898efed21fc2fc332f4ac2c669a2e2ec6b1ff9c1f"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "sha256": "85c16c9e1de289844da0401dd2f97584172e87d87ca56fccf2a5071f9eda8e79"
+    },
+    {
+      "path": "lib/library-provenance.json",
+      "sha256": "fbfca25718f0880c1b0ad3ab4528a738e36a905b961e3c69bf4aef333185dafe"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "6b1df852c0ef9a0566386338e2fd384aa7439905613e09e2187cc58ec89ad3d9"
+    },
+    {
+      "path": "package.json",
+      "sha256": "308d1f6bdda078b0b762c81bf8c9befa50c6deed03962381218c7a74a38a2f70"
+    },
+    {
+      "path": "scripts/quality.mjs",
+      "sha256": "20d76d7357617b10b604f8c3128c0a26eaff893bf161a1129e50c4ce1ebd90ff"
+    },
+    {
+      "path": "tsconfig.base.json",
+      "sha256": "ff736ce945f6515413ceff15f0c6aeb981e2b9190be47103cf69346ef31d3be9"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "7e6aa9b3a0e7b8b8290d5cca5de4a416731536c3522890d7d2f0e68773897e03"
+    },
+    {
+      "path": "tsconfig.lint.json",
+      "sha256": "efad2dce9894637b36f48de7f0460e9bb6b055ff6ebb97ab78d38610f1d26854"
+    }
+  ],
+  "checks": [
+    {
+      "id": "typescript",
+      "title": "TypeScript strict build",
+      "version": "5.9.3",
+      "command": [
+        "node",
+        "node_modules/typescript/bin/tsc",
+        "-b",
+        "--pretty",
+        "false"
+      ],
+      "exitCode": 0,
+      "durationMs": 63439,
+      "findings": []
+    },
+    {
+      "id": "eslint",
+      "title": "ESLint typed rules",
+      "version": "10.16.0",
+      "rulePackVersion": "8.74.0",
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "atf-*/{src,test}/**/*.ts",
+        "--format=json",
+        "--max-warnings=0"
+      ],
+      "exitCode": 0,
+      "durationMs": 178401,
+      "files": 40,
+      "findings": []
+    }
+  ]
+}

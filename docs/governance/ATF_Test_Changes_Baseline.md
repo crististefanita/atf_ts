@@ -226,6 +226,55 @@ testChanges:
 
 </details>
 
+## TS-009
+
+<details>
+<summary><strong>Verified TypeScript quality controls</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-009-EN
+    status: VERIFIED
+    base: 162fcc589a96db169a7bffe3756708a8a130ed55
+    expires: 2027-01-03
+    reason: Bind the TypeScript quality profile, repaired paths and publication guard to the reviewed inputs.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 954dcb7d810a0d13540d15591735db6a45a9de9149095b03ba50c057cca2264b
+    paths:
+      - .gitattributes
+      - atf-api/test/traffic.test.ts
+      - atf-governance/test/extent-qualification.test.ts
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/QualityPublication.java
+      - atf-reporting/src/transport.ts
+      - config/test-change-paths.txt
+      - eslint.config.mjs
+      - package-lock.json
+      - package.json
+      - scripts/quality.mjs
+      - tsconfig.lint.json
+  - id: TS-009-RO
+    status: VERIFIED
+    base: d26d368873708f65e269ecb7b8a99079191f1be4
+    expires: 2027-01-03
+    reason: Bind the TypeScript quality profile, repaired paths and publication guard to the reviewed inputs.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 229dda04e3dfaa480e112641ad932667c008444a0036e05896b1e811cc761d64
+    paths:
+      - .gitattributes
+      - atf-api/test/traffic.test.ts
+      - atf-governance/test/extent-qualification.test.ts
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/QualityPublication.java
+      - atf-reporting/src/transport.ts
+      - config/test-change-paths.txt
+      - eslint.config.mjs
+      - package-lock.json
+      - package.json
+      - scripts/quality.mjs
+      - tsconfig.lint.json
+```
+
+</details>
+
 ## References
 
 - [Shared library](ATF_Governance_Library.md)
