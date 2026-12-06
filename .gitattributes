@@ -3,3 +3,4 @@
 *.png binary
 lib/*.pom binary !eol
 artifacts/reports/accepted/** binary !eol
+artifacts/reports/quality/** binary !eol

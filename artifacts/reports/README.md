@@ -12,6 +12,19 @@ Calificarea asociază invocarea nativă Node cu raportul Extent produs de aceea�
 - [Interpretarea rezultatelor](../../docs/testing/Results.md)
 - [Matricea modulelor și selecțiilor](../../docs/testing/README.md#test-coverage)
 
+<a id="typescript-quality-reports"></a>
+
+## Rapoarte de calitate TypeScript
+
+| Rulare | HTML Extent | Verificări native | Dovada publicării |
+| --- | --- | --- | --- |
+| Referință inițială · 29 de diagnostice lint | [Raport](quality/01-baseline/extent-report.html) | [Recipisă](quality/01-baseline/quality-receipt.json) | [Audit](quality/01-baseline/publication.json) |
+| După remedieri · 0 diagnostice | [Raport](quality/02-verified/extent-report.html) | [Recipisă](quality/02-verified/quality-receipt.json) | [Audit](quality/02-verified/publication.json) |
+
+Fișierele JSON leagă sursa verificată, diagnosticele, comparațiile afișate și HTML-ul original. Reverifică fiecare publicație cu [comanda de calitate](../../docs/governance/Governance.md#typescript-quality).
+
+Extent afișează până la 12 diagnostice per instrument. Recipisa nativă păstrează inventarul complet.
+
 ## Rapoarte Shop acceptate
 
 | Motor | Extent original | Puncte de control și API | Verdict nativ Node |

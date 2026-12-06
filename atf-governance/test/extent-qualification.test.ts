@@ -141,3 +141,29 @@ test('the public Shop catalog binds both original runs to the accepted index', a
     }
   }
 });
+
+test('quality publications retain the native baseline failure and the verified repair', () => {
+  const root = join(projectRoot(), 'artifacts', 'reports', 'quality');
+  for (const [run, lint] of [['01-baseline', 'FAIL'], ['02-verified', 'PASS']] as const) {
+    const directory = join(root, run);
+    const receiptBytes = readFileSync(join(directory, 'quality-receipt.json'));
+    const reportBytes = readFileSync(join(directory, 'extent-report.html'));
+    const publication = JSON.parse(readFileSync(join(directory, 'publication.json'), 'utf8')) as {
+      nativeSha256: string; htmlSha256: string; outcomes: string[]; renderedComparisons: number;
+    };
+    const receipt = JSON.parse(receiptBytes.toString('utf8')) as {
+      checks: { id: string; exitCode: number; findings: unknown[] }[];
+    };
+    assert.deepEqual(receipt.checks.map(check => check.id), ['typescript', 'eslint'],
+      'QUALITY-PUBLICATION: Retain the native compiler and lint checks.');
+    assert.deepEqual(publication.outcomes, ['PASS', lint],
+      'QUALITY-PUBLICATION: Preserve the distinct baseline and repaired outcomes.');
+    assert.deepEqual(receipt.checks.map(check => check.exitCode === 0 && !check.findings.length ? 'PASS' : 'FAIL'),
+      publication.outcomes, 'QUALITY-PUBLICATION: Keep the exact native verdicts in Extent.');
+    assert.ok(publication.renderedComparisons >= 4, 'QUALITY-PUBLICATION: Retain both analyzers’ comparison rows.');
+    assert.equal(publication.nativeSha256, createHash('sha256').update(receiptBytes).digest('hex'),
+      'QUALITY-PUBLICATION: Restore the original native receipt.');
+    assert.equal(publication.htmlSha256, createHash('sha256').update(reportBytes).digest('hex'),
+      'QUALITY-PUBLICATION: Restore the original Extent HTML.');
+  }
+});

@@ -24,8 +24,10 @@ test('observes network exchanges from the configured origin and redacts private 
 test('applies the same deadline to response body reading and rejects invalid timeouts', async () => {
   const server = createServer((request,response) => {
     response.writeHead(200, {'content-type':'application/json'});
-    if (request.url === '/slow') response.write('{"pending":');
-    else response.end('{"value":2,"token":"synthetic-private"}');
+    if (request.url === '/slow') {
+      response.flushHeaders();
+      response.write('{"pending":');
+    } else response.end('{"value":2,"token":"synthetic-private"}');
   });
   server.listen(0,'127.0.0.1');
   await once(server,'listening');
@@ -33,9 +35,16 @@ test('applies the same deadline to response body reading and rejects invalid tim
     const address = server.address();
     assert.ok(address && typeof address !== 'string');
     const base = 'http://127.0.0.1:' + address.port;
-    const ok = await exchange(base,1000);
+    const ok = await exchange(base,10_000);
     assert.deepEqual(JSON.parse(ok.responseJson),{value:2,token:'[redacted]'});
-    await assert.rejects(exchange(base + '/slow',80), /abort|timeout/i);
+    let receivedHeaders = false;
+    const observeHeaders: typeof fetch = async (input, init) => {
+      const response = await fetch(input, init);
+      receivedHeaders = true;
+      return response;
+    };
+    await assert.rejects(exchange(base + '/slow',3_000,{},observeHeaders), /abort|timeout/i);
+    assert.ok(receivedHeaders, 'The same deadline must abort during response body reading.');
     await assert.rejects(exchange(base,-1), /positive integer/);
   } finally { server.closeAllConnections(); server.close(); }
 });

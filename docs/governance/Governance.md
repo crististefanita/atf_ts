@@ -6,7 +6,46 @@ Verificările implicite inspectează modulele, publicațiile fixate, linkurile l
 
 Păstrează aceleași căi Markdown în ambele ediții. Tradu explicațiile și etichetele diagramelor. Păstrează exemplele executabile și destinațiile linkurilor.
 
+<a id="typescript-quality"></a>
+
+## Calitatea codului TypeScript
+
+| Instrument | Ce verifică | Utilizare |
+| --- | --- | --- |
+| TypeScript | Tipuri stricte și referințe între module | Verificare la compilare |
+| ESLint cu typescript-eslint | Tratarea promisiunilor, conversii inutile, declarații nefolosite și `any` explicit | Analiză pe baza tipurilor |
+| Oxlint sau Biome | Motoare alternative de analiză | Compară regulile și timpii pe aceleași fișiere |
+| Knip | Exporturi, fișiere și dependențe nefolosite | Evaluează pe baza punctelor de intrare ale modulelor |
+
+Profilul acoperă TypeScript din directoarele `src` și `test` ale fiecărui modul. Remediază diagnosticele după regulă și responsabil. Separă formatarea amplă de corecțiile de comportament.
+
+În fișierele de test, runnerul nativ gestionează înregistrările `node:test`. Celelalte apeluri care întorc promisiuni cer tratare explicită.
+
+Analiza folosește un singur program TypeScript comun. Compilarea păstrează referințele între module și verificarea declarațiilor din dependențe.
+
+Runnerul păstrează revizia Git, amprentele surselor, versiunile instrumentelor, codurile de ieșire și diagnosticele. Biblioteca Reporting fixată redă rezultatele în Extent.
+
+<details>
+<summary><strong>Rulează și verifică raportul de calitate</strong></summary>
+
+```powershell
+npm run build:bridges
+npm run build
+npm run lint
+npm run quality -- target/quality-run
+npm run quality -- --verify target/quality-run
+```
+
+Alege un director nou pentru fiecare rulare. O constatare face comanda de calitate să eșueze. Raportul Extent și fișierele JSON alăturate păstrează rezultatul nativ.
+
+</details>
+
 ## Referințe
 
 - [Implementarea regulilor](../../atf-governance/src/index.ts)
 - [Reguli de redactare](../architecture/BestPractices.md)
+- [Catalogul rapoartelor de calitate](../../artifacts/reports/README.md#typescript-quality-reports)
+- [Analiza cu informații de tip](https://typescript-eslint.io/getting-started/typed-linting/)
+- [Reguli Oxlint bazate pe tipuri](https://oxc.rs/docs/guide/usage/linter/type-aware.html)
+- [Regulile Biome](https://biomejs.dev/linter/rules/)
+- [Analiza modulelor cu Knip](https://knip.dev/explanations/how-knip-works)
