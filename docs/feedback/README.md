@@ -13,13 +13,13 @@ ATF_TS owns its scenario identities, runtime configuration and native checks. Re
 | TS-005 | Use the published J0 Toolkit to measure Shop report files and preserve the native result. | Existing Playwright and Selenium reports reconciled, 5/5 cases each. |
 | TS-006 | Cite committed Git sources and bind replay to the captured evidence inventory. | Verified. Untracked sources stay out. Edited, removed and added evidence blocks replay. |
 | TS-007 | Apply the Extent timeout from queue entry and terminate the managed process tree after active expiration. | Verified with real child processes. An expired queued item is never sent. Active and shutdown deadlines release the tree. |
-| TS-008 | Link retained originals from the catalog and map modules to native test selections. | The matrix is verified against native test files. The original HTML and receipts stay in the qualification checkout. |
+| TS-008 | Link retained originals from the catalog and map modules to native test selections. | Verified. Both original HTML reports, audits and receipts match the accepted index. The matrix matches native test files. |
 
 ## Shop qualification evidence
 
 - The purchase pair ran on `f639c42` and passed the comparison verifier at `a4a6189`.
 - Each report contains 46 checkpoints and 21 API exchanges. Browser release was confirmed for all five invocations.
-- The original reports and receipts are under `target/shop-qualification-20261205/attempt-2` in the qualification checkout.
+- The [report catalog](../../artifacts/reports/README.md) links the exact original HTML, audit and native receipt for each engine.
 - The [accepted report index](../../artifacts/reports/shop-qualification-20261205.json) records the source revision, original case verdicts, and three measured files per engine.
 - The first Selenium attempt recorded a registration timeout and a login failure. Direct API verification returned HTTP 401 for the original account before replacement.
 

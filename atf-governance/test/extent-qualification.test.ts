@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { projectRoot } from '@atf-ts/core';
@@ -107,3 +107,37 @@ test('refuses a modified loader before executing it', () => fixture(async root =
   writeFileSync(join(root, loader), "throw new Error('Untrusted loader ran');");
   await assert.rejects(measureEvidence(root, root), /GOV-TOOLS-PIN: restore the exact J0 evidence Toolkit file/);
 }));
+
+test('the public Shop catalog binds both original runs to the accepted index', async () => {
+  const reports = join(projectRoot(), 'artifacts', 'reports');
+  const catalog = readFileSync(join(reports, 'README.md'), 'utf8');
+  const index = JSON.parse(readFileSync(join(reports, 'shop-qualification-20261205.json'), 'utf8')) as {
+    schemaVersion: number;
+    runs: (Pick<NativeReceipt, 'engine' | 'runId' | 'sourceHead' | 'exitCode' | 'cases'> & {
+      files: Awaited<ReturnType<typeof measureEvidence>>;
+    })[];
+  };
+  assert.equal(index.schemaVersion, 1, 'SHOP-PUBLICATION: Keep the accepted evidence index format.');
+  assert.deepEqual(index.runs.map(run => run.engine), ['playwright', 'selenium'],
+    'SHOP-PUBLICATION: Retain both accepted engine runs in index order.');
+  const accepted = join(reports, 'accepted');
+  assert.deepEqual(readdirSync(accepted).sort(), index.runs.map(run => run.runId).sort(),
+    'SHOP-PUBLICATION: Keep only the indexed run directories in the public collection.');
+  for (const { files, ...run } of index.runs) {
+    assert.match(run.runId, new RegExp('^' + run.engine + '-[0-9]{8}-[0-9]{9}-[a-f0-9]{8}$'),
+      'SHOP-PUBLICATION: Keep the original portable engine run ID.');
+    const directory = join(accepted, run.runId);
+    assert.deepEqual(files.map(file => file.path), ['audit.json', 'extent-report.html', 'native.json'],
+      'SHOP-PUBLICATION: List the HTML, audit and native receipt.');
+    assert.deepEqual(await measureEvidence(directory), files,
+      'SHOP-PUBLICATION: Restore the exact original bytes for ' + run.runId + '.');
+    const { engine, runId, sourceHead, exitCode, cases } = JSON.parse(
+      readFileSync(join(directory, 'native.json'), 'utf8')) as NativeReceipt;
+    assert.deepEqual({ engine, runId, sourceHead, exitCode, cases }, run,
+      'SHOP-PUBLICATION: Keep the recorded source and native verdicts.');
+    for (const { path } of files) {
+      assert.ok(catalog.includes('](accepted/' + run.runId + '/' + path + ')'),
+        'SHOP-PUBLICATION: Link the original ' + path + ' from the catalog for ' + run.engine + '.');
+    }
+  }
+});

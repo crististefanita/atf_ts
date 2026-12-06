@@ -12,29 +12,29 @@ Qualification pairs the native Node invocation with the Extent report produced b
 - [Result interpretation](../../docs/testing/Results.md)
 - [Module and selection matrix](../../docs/testing/README.md#test-coverage)
 
-## Shop qualification layout
+## Accepted Shop reports
 
-Keep the original HTML, audit and native receipt together under the owned engine run directory. Keep rejected attempts outside the accepted pair.
+| Engine | Original Extent | Checkpoints and API | Native Node verdict |
+| --- | --- | --- | --- |
+| Playwright | [Open HTML](accepted/playwright-20261205-201700902-2c9838c5/extent-report.html) | [Audit](accepted/playwright-20261205-201700902-2c9838c5/audit.json) | [5/5 passed](accepted/playwright-20261205-201700902-2c9838c5/native.json) |
+| Selenium | [Open HTML](accepted/selenium-20261205-200523784-47a1e7a0/extent-report.html) | [Audit](accepted/selenium-20261205-200523784-47a1e7a0/audit.json) | [5/5 passed](accepted/selenium-20261205-200523784-47a1e7a0/native.json) |
 
-| Retained file | Purpose |
-| --- | --- |
-| `extent-report.html` | Read the original rendered steps and screenshots. |
-| `audit.json` | Reconcile checkpoints, API exchanges and browser release. |
-| `native.json` | Read the native cases, verdicts and file bindings. |
+Open the HTML from a checkout or download it from GitHub and open it in a browser. Each report shows 46 checkpoints and 21 API exchanges at 1100 × 790.
 
-The [accepted Shop index](shop-qualification-20261205.json) contains the original verdicts and the file inventories for both engines.
-
-Find the directories by engine and run ID under `target/shop-qualification-20261205/attempt-2` in the qualification checkout.
-
-New native receipts retain the full report file inventory. The verifier still reads schema 1 receipts and checks their original HTML and audit digests.
+The [accepted Shop index](shop-qualification-20261205.json) binds the source, native verdicts and exact bytes of all three files per engine. Keep these originals together under their run ID.
 
 <details>
 <summary><strong>Recheck the original reports</strong></summary>
 
 ```powershell
+npm run build
+npm run build:bridges
+$index = Get-Content artifacts/reports/shop-qualification-20261205.json -Raw | ConvertFrom-Json
+$playwrightRun = Join-Path artifacts/reports/accepted $index.runs[0].runId
+$seleniumRun = Join-Path artifacts/reports/accepted $index.runs[1].runId
 node scripts/compare-shop.mjs $playwrightRun $seleniumRun --json
 ```
 
-Set each variable to the completed directory for that engine. Compare the JSON with the retained index. The command reads the existing files and uses the pinned [J0 Toolkit](../../lib/evidence-toolkit.json) for the measurements.
+Compare the JSON with the retained index. The command reconciles the native cases and checks the rendered results. The [pinned Toolkit](../../lib/evidence-toolkit.json) supplies file measurements.
 
 </details>

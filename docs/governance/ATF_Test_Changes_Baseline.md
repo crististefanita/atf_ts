@@ -195,6 +195,37 @@ testChanges:
 
 </details>
 
+## TS-008
+
+<details>
+<summary><strong>Verified publication controls</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-008-EN
+    status: VERIFIED
+    base: 193d06df2660f9bfa86f3476ad4db9f0d02274d4
+    expires: 2027-01-03
+    reason: Bind the original Shop evidence bytes and catalog verification to the reviewed publication paths.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 85cca026b5b50ba914b3b12017995d6befda0e52ff1de39b5f1ddb24a96d5a2f
+    paths:
+      - atf-governance/test/extent-qualification.test.ts
+      - config/test-change-paths.txt
+  - id: TS-008-RO
+    status: VERIFIED
+    base: 1bc43e71e55eef2251342b08b399dd3af21ebaee
+    expires: 2027-01-03
+    reason: Bind the original Shop evidence bytes and catalog verification to the reviewed publication paths.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 621fb61740236862b58d4e7a7dcc6e72575e1d65323cf5eb2736b1a5cd76478c
+    paths:
+      - atf-governance/test/extent-qualification.test.ts
+      - config/test-change-paths.txt
+```
+
+</details>
+
 ## References
 
 - [Shared library](ATF_Governance_Library.md)
