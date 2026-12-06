@@ -1,4 +1,8 @@
-# Testing strategy
+<a id="testing-strategy"></a>
+
+# Verification inventory
+
+The [test strategy](ATF_TestingStrategy.md) owns test levels and evidence. This page maps them to the existing selections.
 
 Choose the smallest check that can fail for the behavior you expect. The public Shop suite is a separate, explicit selection.
 

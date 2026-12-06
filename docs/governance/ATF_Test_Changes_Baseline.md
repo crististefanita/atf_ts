@@ -475,3 +475,32 @@ testChanges:
 ```
 
 </details>
+
+<details>
+<summary><strong>Testing strategy receipts</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-CANONICAL-TEST-STRATEGY-EN
+    status: VERIFIED
+    base: eb78cf61ab9e6d32c7ad0104045fed4ada693f44
+    expires: 2027-01-03
+    reason: Require the canonical testing strategy and its visible route in the native Node documentation review.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 90865b90971b7e0175255d1b9202f1e9cfb815865942228455c39d40a0475ea1
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-governance/test/documents.test.ts
+  - id: TS-CANONICAL-TEST-STRATEGY-RO
+    status: VERIFIED
+    base: 1138fbb9b77ca22e289cb1f882a1c8f185a52924
+    expires: 2027-01-03
+    reason: Require the canonical testing strategy and its visible route in the native Node documentation review.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 8688490d441cc2ba92dbcc181eef62f6f004d56f51adb00b662556d091d4b965
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DocumentationProfile.java
+      - atf-governance/test/documents.test.ts
+```
+
+</details>

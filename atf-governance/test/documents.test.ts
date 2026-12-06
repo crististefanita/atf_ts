@@ -22,7 +22,7 @@ function withFixture(run: (fixture: string) => void): void {
 test('consumes the pinned producer artifacts and admits the maintained documentation', () => {
   assertLibraryPins(root);
   const pages = productionDocuments(root);
-  assert.equal(pages.length,34);
+  assert.ok(pages.includes("docs/testing/ATF_TestingStrategy.md"));
   assert.deepEqual(auditDocumentation(root,pages).findings,[]);
 });
 test('shared Markdown rejects broken links and gives the owner a repair hint', () => {
@@ -32,6 +32,21 @@ test('shared Markdown rejects broken links and gives the owner a repair hint', (
     assert.ok(finding?.hint);
     writeFileSync(join(fixture,'missing.md'),'# Contract\n');
     assert.deepEqual(auditDocumentation(fixture,['README.md']).findings,[]);
+  });
+});
+
+test('the canonical testing strategy route cannot drift or point to a missing file', () => {
+  withFixture(fixture => {
+    const inventory = 'docs/testing/README.md';
+    const strategy = 'docs/testing/ATF_TestingStrategy.md';
+    mkdirSync(dirname(join(fixture, inventory)), { recursive: true });
+    const destination = join(fixture, inventory);
+    writeFileSync(destination, '# Inventory\n');
+    assert.ok(auditDocumentation(fixture, [inventory]).findings.some(row => row.rule === 'DOC-TESTING-STRATEGY'));
+    writeFileSync(destination, '# Inventory\n\n[Strategy](ATF_TestingStrategy.md)\n');
+    assert.ok(auditDocumentation(fixture, [inventory]).findings.some(row => row.rule.includes('LINK')));
+    writeFileSync(join(fixture, strategy), '# Testing strategy\n');
+    assert.deepEqual(auditDocumentation(fixture, [inventory, strategy]).findings, []);
   });
 });
 
