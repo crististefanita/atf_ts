@@ -1,10 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pauseCapturedReview, resumeCapturedReview, retrieve, reviewCaptured, type ReviewCheckpoint } from '../src/index.js';
+import { pauseCapturedReview, resumeCapturedReview, retrieve, reviewCaptured, type CapturedVerifier, type ReviewCheckpoint, type VerifierIdentity } from '../src/index.js';
 
 const root = fileURLToPath(new URL('../../../',import.meta.url));
 
@@ -98,4 +99,52 @@ test('refuses to publish a verdict if evidence changes inside the native check',
     await writeFile(join(directory, 'native.json'), '{"outcome":"FAIL"}\n');
     return { verdict: 'PASS', findings: [] };
   }), /RAG-INPUT-CHANGED/);
+}));
+
+test('pins the native verifier before execution and rechecks it before returning the verdict', () => fixture(async ({ source, evidence }) => {
+  const folder = join(source, 'test-verifier');
+  await mkdir(folder);
+  const original = join(folder, 'node-original');
+  const alternate = join(folder, 'node-alternative');
+  const contents = 'owned verifier fixture';
+  await writeFile(original, contents);
+  await writeFile(alternate, contents);
+  let current = original;
+  let calls = 0;
+  let driftDuringVerification = false;
+  const verifier: CapturedVerifier = {
+    async identify(): Promise<VerifierIdentity> {
+      return {
+        executables: { node: { path: current, sha256: createHash('sha256').update(await readFile(current)).digest('hex') } },
+        inputsSha256: 'a'.repeat(64)
+      };
+    },
+    async verify(directory, identity) {
+      assert.equal(directory, evidence);
+      assert.equal(identity.executables.node?.path, original);
+      calls += 1;
+      if (driftDuringVerification) await writeFile(original, contents + ' changed during verification');
+      return { verdict: 'PASS', findings: [] };
+    }
+  };
+
+  const { checkpoint, citations } = await pauseCapturedReview(source, 'quartz', evidence, verifier);
+  const saved = JSON.parse(JSON.stringify(checkpoint)) as ReviewCheckpoint;
+  assert.equal(saved.version, 2);
+  current = alternate;
+  await assert.rejects(resumeCapturedReview(source, evidence, saved, verifier), /RAG-VERIFIER-CHANGED/);
+  current = original;
+  await writeFile(original, contents + ' changed bytes');
+  await assert.rejects(resumeCapturedReview(source, evidence, saved, verifier), /RAG-VERIFIER-CHANGED/);
+  assert.equal(calls, 0);
+
+  await writeFile(original, contents);
+  assert.deepEqual(await resumeCapturedReview(source, evidence, saved, verifier), {
+    citations, native: { verdict: 'PASS', findings: [] }
+  });
+  const legacy = await pauseCapturedReview(source, 'quartz', evidence);
+  await assert.rejects(resumeCapturedReview(source, evidence, legacy.checkpoint, verifier), /RAG-CHECKPOINT/);
+  driftDuringVerification = true;
+  await assert.rejects(resumeCapturedReview(source, evidence, saved, verifier), /RAG-VERIFIER-CHANGED/);
+  assert.equal(calls, 2);
 }));

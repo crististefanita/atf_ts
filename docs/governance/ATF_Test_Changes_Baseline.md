@@ -440,3 +440,38 @@ testChanges:
 
 - [Biblioteca comună](ATF_Governance_Library.md)
 - [Responsabilul feedbackului](../feedback/README.md)
+
+## TS-013
+
+<details>
+<summary><strong>Recipise native verificate pentru verificatorul Shop fixat</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-013-EN
+    status: VERIFIED
+    base: adf074c983bbc853ef1123206632a0cc146ef308
+    expires: 2027-01-03
+    reason: Bind the native Shop review to the verifier identity and verify changes before or during replay.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 73e1bf5a2eb2d8f0a39ef3bd90b2d05af4e9ec79c56ea829a5a739ad744a683d
+    paths:
+      - atf-rag/src/index.ts
+      - atf-rag/test/retrieval.test.ts
+      - atf-reporting/src/transport.ts
+      - scripts/compare-shop.mjs
+  - id: TS-013-RO
+    status: VERIFIED
+    base: 40a6dddbe3789d9ae5ab8eccf76e7ed3c009cbbb
+    expires: 2027-01-03
+    reason: Bind the native Shop review to the verifier identity and verify changes before or during replay.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: ba6ff4d167a972aa788edc5f17c2660f31c82b4c8b7dede16531e28a53857862
+    paths:
+      - atf-rag/src/index.ts
+      - atf-rag/test/retrieval.test.ts
+      - atf-reporting/src/transport.ts
+      - scripts/compare-shop.mjs
+```
+
+</details>

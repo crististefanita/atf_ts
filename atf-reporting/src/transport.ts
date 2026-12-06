@@ -1,7 +1,7 @@
 import { execFile, spawn, spawnSync } from 'node:child_process';
 import type { ChildProcessWithoutNullStreams } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { accessSync, constants, existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { delimiter, join } from 'node:path';
 import { createInterface } from 'node:readline';
 
@@ -172,8 +172,8 @@ async function terminateProcessTree(child: ChildProcessWithoutNullStreams): Prom
   });
 }
 
-export function inspectPublishedExtent(root: string, directory: string): readonly string[] {
-  const result = spawnSync(javaCommand(), ['-cp', classpath(root), 'com.atf.reporting.bridge.PublishedEvidenceAudit', directory], {
+export function inspectPublishedExtent(root: string, directory: string, executable = javaCommand()): readonly string[] {
+  const result = spawnSync(executable, ['-cp', classpath(root), 'com.atf.reporting.bridge.PublishedEvidenceAudit', directory], {
     cwd: root, encoding: 'utf8', windowsHide: true, timeout: 120_000
   });
   if (result.error) throw result.error;
@@ -185,12 +185,33 @@ export function inspectPublishedExtent(root: string, directory: string): readonl
 }
 
 function classpath(root: string): string {
+  return publicationVerifierPaths(root).join(delimiter);
+}
+
+export function publicationVerifierPaths(root: string): readonly string[] {
   const target = join(root, 'atf-reporting', 'bridge', 'target');
   const bridge = join(target, 'classes');
   const dependencies = join(target, 'lib');
   if (!existsSync(bridge) || !existsSync(dependencies)) throw new Error('Build the Java reporting bridge with npm run build:bridges.');
   return [bridge, join(root, 'lib', jar), ...readdirSync(dependencies).filter(name => name.endsWith('.jar') && name !== jar).sort()
-    .map(name => join(dependencies, name))].join(delimiter);
+    .map(name => join(dependencies, name))];
+}
+
+export function resolvePublicationVerifier(): string {
+  if (process.env.JAVA_HOME) return realpathSync(javaCommand());
+  const name = process.platform === 'win32' ? 'java.exe' : 'java';
+  for (const directory of (process.env.PATH ?? '').split(delimiter).filter(Boolean)) {
+    const candidate = join(directory, name);
+    try {
+      accessSync(candidate, constants.X_OK);
+      if (statSync(candidate).isFile()) return realpathSync(candidate);
+    } catch (problem) {
+      if (!['ENOENT', 'ENOTDIR', 'EACCES', 'EPERM'].includes((problem as NodeJS.ErrnoException).code ?? '')) {
+        throw problem;
+      }
+    }
+  }
+  throw new Error('Set JAVA_HOME or PATH to the Java executable for the Extent verifier.');
 }
 
 function javaCommand(): string {

@@ -20,6 +20,7 @@ flowchart LR
 
 - Git furnizează octeții exacți ai sursei. Referințele arată calea, amprenta și intervalul de linii.
 - Starea salvată leagă sursa și dovezile păstrate. Responsabilul verificării furnizează verdictul nativ.
+- Comanda Shop leagă runtime-urile Node și Java de dovezi înainte de verificarea nativă.
 
 </details>
 
@@ -42,6 +43,28 @@ flowchart LR
 | Reluare | Reverifică revizia, referințele și dovezile înaintea verificării native. Verifică-le din nou înainte de a returna verdictul. |
 
 Folosește un director cu dovezi complete și păstrează-l imuabil pe durata reviziei. La `RAG-INPUT-CHANGED`, inspectează intrările schimbate și salvează o stare nouă.
+
+<details>
+<summary><strong>Pune pe pauză și reia revizia Shop acceptată</strong></summary>
+
+Comanda de comparație verifică recipisele, auditurile și fișierele HTML originale pentru ambele motoare. Folosește același checkout și un fișier de stare extern.
+
+```powershell
+npm ci
+npm run build
+npm run build:bridges
+$root = (Resolve-Path '<existing-directory-outside-the-checkout>').Path
+$checkpoint = Join-Path $root 'shop-review.json'
+$pair = @('artifacts/reports/accepted/playwright', 'artifacts/reports/accepted/selenium')
+npm run qualify:compare -- @pair --pause $checkpoint 'checkout invoice'
+npm run qualify:compare -- @pair --resume $checkpoint
+```
+
+</details>
+
+Un checkpoint în versiunea 2 fixează calea rezolvată și SHA-256 pentru Node și Java. Fixează și rezultatele compilate, comanda de comparație, lockfile-ul, catalogul și classpath-ul Extent.
+
+La `RAG-VERIFIER-CHANGED`, restaurează executabilele și intrările înregistrate sau capturează o revizie nouă. Un checkpoint de callback în versiunea 1 cere o captură nouă pentru comanda Shop.
 
 <details>
 <summary><strong>Salvează și reia o revizie</strong></summary>

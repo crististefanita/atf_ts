@@ -41,7 +41,15 @@ export async function retrieve(root: string, query: string, limit = 8): Promise<
 
 export interface NativeVerdict { readonly verdict: 'PASS' | 'BLOCKED'; readonly findings: readonly string[] }
 interface ReviewResult { citations: readonly Citation[]; native: NativeVerdict }
-export interface ReviewCheckpoint { readonly version: 1; readonly payload: string; readonly sha256: string }
+export interface ReviewCheckpoint { readonly version: 1 | 2; readonly payload: string; readonly sha256: string }
+export interface VerifierIdentity {
+  readonly executables: Readonly<Record<string, { readonly path: string; readonly sha256: string }>>;
+  readonly inputsSha256: string;
+}
+export interface CapturedVerifier {
+  identify(): Promise<VerifierIdentity>;
+  verify(directory: string, identity: VerifierIdentity): Promise<NativeVerdict>;
+}
 
 const state = Annotation.Root({
   citations: Annotation<readonly Citation[]>(),
@@ -70,50 +78,63 @@ async function reviewGraph(cite: () => Promise<readonly Citation[]>, verify: () 
   return { citations: result.citations, native: result.native };
 }
 
-async function captureReview(root: string, question: string, evidenceDirectory: string) {
+async function captureReview(root: string, question: string, evidenceDirectory: string,
+  verifier?: Pick<CapturedVerifier, 'identify'>) {
   validateQuery(question, 8);
   const source = await gitSnapshot(root);
-  const [citations, evidence] = await Promise.all([
-    rank(source, question, 8), measureEvidence(evidenceDirectory, toolkitRoot)
+  const [citations, evidence, identity] = await Promise.all([
+    rank(source, question, 8), measureEvidence(evidenceDirectory, toolkitRoot), verifier?.identify()
   ]);
   if ((await gitSnapshot(root)).commit !== source.commit) {
     throw new Error('RAG-INPUT-CHANGED: The source commit moved during capture. Capture a new review.');
   }
-  const payload = JSON.stringify({ question, sourceHead: source.commit, citationsSha256: digest(JSON.stringify(citations)), evidence });
+  const payload = JSON.stringify({
+    question, sourceHead: source.commit, citationsSha256: digest(JSON.stringify(citations)), evidence, verifier: identity
+  });
   if (Buffer.byteLength(payload) > checkpointLimit) throw new Error('RAG-EVIDENCE: Narrow the captured evidence inventory.');
-  return { citations, evidence, payload };
+  return { citations, evidence, identity, payload };
 }
 
-export async function pauseCapturedReview(root: string, question: string, evidenceDirectory: string):
-Promise<{ checkpoint: ReviewCheckpoint; citations: readonly Citation[] }> {
-  const { citations, evidence, payload } = await captureReview(root, question, evidenceDirectory);
+export async function pauseCapturedReview(root: string, question: string, evidenceDirectory: string,
+  verifier?: Pick<CapturedVerifier, 'identify'>): Promise<{ checkpoint: ReviewCheckpoint; citations: readonly Citation[] }> {
+  const { citations, evidence, payload } = await captureReview(root, question, evidenceDirectory, verifier);
   if (!evidence.length) throw new Error('RAG-EVIDENCE: Supply an owned directory with captured native evidence.');
-  return { checkpoint: { version: 1, payload, sha256: digest(payload) }, citations };
+  return { checkpoint: { version: verifier ? 2 : 1, payload, sha256: digest(payload) }, citations };
 }
 
 export async function resumeCapturedReview(root: string, evidenceDirectory: string, checkpoint: ReviewCheckpoint,
-  verify: (evidenceDirectory: string) => Promise<NativeVerdict>): Promise<ReviewResult> {
-  if (checkpoint?.version !== 1 || typeof checkpoint.payload !== 'string'
+  verify: CapturedVerifier | ((evidenceDirectory: string) => Promise<NativeVerdict>)): Promise<ReviewResult> {
+  const verifier = typeof verify === 'function' ? undefined : verify;
+  if (checkpoint?.version !== (verifier ? 2 : 1) || typeof checkpoint.payload !== 'string'
     || Buffer.byteLength(checkpoint.payload) > checkpointLimit || checkpoint.sha256 !== digest(checkpoint.payload)) {
     throw new Error('RAG-CHECKPOINT: Restore the original captured review checkpoint.');
   }
   const { payload } = checkpoint;
   const directory = resolve(evidenceDirectory);
-  let question: unknown;
+  let saved: { question?: unknown; verifier?: unknown } | null;
   try {
-    question = (JSON.parse(payload) as { question?: unknown } | null)?.question;
+    saved = JSON.parse(payload) as typeof saved;
   } catch (error) {
     throw new Error('RAG-CHECKPOINT: Restore the original captured review checkpoint.', { cause: error });
   }
+  const question = saved?.question;
   if (typeof question !== 'string') throw new Error('RAG-CHECKPOINT: Restore the original captured question.');
   const exactCapture = async () => {
-    const captured = await captureReview(root, question, directory);
+    const captured = await captureReview(root, question, directory, verifier);
+    if (verifier && JSON.stringify(captured.identity) !== JSON.stringify(saved?.verifier)) {
+      throw new Error('RAG-VERIFIER-CHANGED: Restore the recorded executables and verifier inputs or capture a new review.');
+    }
     if (captured.payload !== payload) {
       throw new Error('RAG-INPUT-CHANGED: The committed source, citations or evidence differ. Capture a new review.');
     }
-    return captured.citations;
+    return captured;
   };
-  const result = await reviewGraph(exactCapture, () => verify(directory));
+  const captured = await exactCapture();
+  const result = await reviewGraph(() => Promise.resolve(captured.citations), () => {
+    if (typeof verify === 'function') return verify(directory);
+    if (!captured.identity) throw new Error('RAG-CHECKPOINT: Capture a new review with the native verifier.');
+    return verify.verify(directory, captured.identity);
+  });
   await exactCapture();
   return result;
 }
