@@ -22,12 +22,16 @@ test('observes network exchanges from the configured origin and redacts private 
 });
 
 test('applies the same deadline to response body reading and rejects invalid timeouts', async () => {
+  const paths: string[] = [];
   const server = createServer((request,response) => {
+    paths.push(request.url ?? '');
     response.writeHead(200, {'content-type':'application/json'});
     if (request.url === '/slow') {
       response.flushHeaders();
       response.write('{"pending":');
-    } else response.end('{"value":2,"token":"synthetic-private"}');
+    } else if (request.url === '/max') response.end(JSON.stringify('a'.repeat(65_534)));
+    else if (request.url === '/oversize') response.end(JSON.stringify('a'.repeat(65_535)));
+    else response.end('{"value":2,"token":"synthetic-private"}');
   });
   server.listen(0,'127.0.0.1');
   await once(server,'listening');
@@ -45,6 +49,29 @@ test('applies the same deadline to response body reading and rejects invalid tim
     };
     await assert.rejects(exchange(base + '/slow',3_000,{},observeHeaders), /abort|timeout/i);
     assert.ok(receivedHeaders, 'The same deadline must abort during response body reading.');
-    await assert.rejects(exchange(base,-1), /positive integer/);
+    const maximum = await exchange(base + '/max',10_000);
+    assert.equal(Buffer.byteLength(maximum.responseJson),65_536);
+    await assert.rejects(exchange(base + '/oversize',10_000), /64 KiB observation budget/);
+    for (const timeout of [-1, 0, 1.5, 2_147_483_648])
+      await assert.rejects(exchange(base,timeout), /positive integer in milliseconds/);
+    await assert.rejects(exchange('http:127.0.0.1:' + address.port,10_000), /API URL requires an absolute HTTP/);
+    const reason = new Error('Already cancelled');
+    await assert.rejects(exchange(base,10_000,{signal: AbortSignal.abort(reason)}), error => error === reason);
+    assert.deepEqual(paths,['/','/slow','/max','/oversize'], 'Each admitted request executes once.');
   } finally { server.closeAllConnections(); server.close(); }
+});
+
+test('keeps the size rejection when an owned stream delays cancellation', { timeout: 5_000 }, async () => {
+  let cancellations = 0;
+  const body = new ReadableStream<Uint8Array>({
+    start(controller) { controller.enqueue(new Uint8Array(65_537)); },
+    cancel() {
+      cancellations++;
+      return new Promise<void>(() => undefined);
+    }
+  });
+  const fetcher: typeof fetch = () => Promise.resolve(new Response(body));
+  await assert.rejects(exchange('https://example.test',1_000,{},fetcher), /64 KiB observation budget/);
+  assert.equal(cancellations,1);
+  assert.equal(body.locked,false);
 });

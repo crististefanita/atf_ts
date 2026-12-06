@@ -10,5 +10,7 @@ The request marker separates earlier browser traffic from the current action. JS
 
 ## Inspect the implementation
 
+- The [HTTP client](src/http.ts) enforces absolute addresses, a millisecond deadline and a 64 KiB body limit.
+- The deadline includes body reads. Stream cancellation cannot delay an oversize refusal.
 - [Module source](src/traffic.ts)
 - [Project guide](../docs/Reporting.md)

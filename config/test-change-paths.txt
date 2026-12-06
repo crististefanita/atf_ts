@@ -37,3 +37,9 @@ atf-rag/package.json
 atf-rag/tsconfig.json
 atf-rag/src/
 atf-rag/test/
+atf-api/src/http.ts
+atf-core/src/configuration.ts
+atf-governance/bridge/cli/pom.xml
+atf-governance/bridge/pom.xml
+atf-reporting/bridge/pom.xml
+scripts/build-bridges.mjs

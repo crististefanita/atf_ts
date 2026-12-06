@@ -15,4 +15,10 @@ test('rejects invalid overrides before allocation and admits relative paths from
     ['app.base.url','https://user:password@localhost'], ['reports.directory','../escaped']
   ] as const) assert.throws(() => configurationFrom(root, { ...defaults, [key]: value }), new RegExp(key.replaceAll('.', '\\.')));
   assert.throws(() => loadConfiguration(root, { ATF_UI_TYPO: '1' }), /Unknown UI setting/);
+  for (const value of ['https:localhost', 'https:///localhost', 'https://@localhost', 'https://localhost/a b',
+    'https://localhost/a%zz', 'https://localhost/\u0001x', 'https://localhost\\wrong']) {
+    assert.throws(() => loadConfiguration(root, { ATF_APP_BASE_URL: value }), /app\.base\.url requires an absolute HTTP/);
+  }
+  const repaired = loadConfiguration(root, { ATF_APP_BASE_URL: 'http://127.0.0.1:8080/a%20b' });
+  assert.equal(repaired.baseUrl, 'http://127.0.0.1:8080/a%20b');
 });

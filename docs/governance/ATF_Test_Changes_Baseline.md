@@ -391,6 +391,51 @@ testChanges:
 
 </details>
 
+## TS-012
+
+<details>
+<summary><strong>Verified bridge build and API controls</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-012-EN
+    status: VERIFIED
+    base: e8f8538f347150210fd376b006a7913d2ff7d9f0
+    expires: 2027-01-03
+    reason: Verify the offline bridge bootstrap and refuse invalid configuration or API input before sending a request.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 087fe43d4f092230d0ac5cf704292b1e0084645b9675db6d5a9ebcf8097382db
+    paths:
+      - atf-api/src/http.ts
+      - atf-api/test/traffic.test.ts
+      - atf-core/src/configuration.ts
+      - atf-core/test/configuration.test.ts
+      - atf-governance/bridge/cli/pom.xml
+      - atf-governance/bridge/pom.xml
+      - atf-reporting/bridge/pom.xml
+      - config/test-change-paths.txt
+      - scripts/build-bridges.mjs
+  - id: TS-012-RO
+    status: VERIFIED
+    base: 757c9bd77ddc586d2cfc316871b3d9ba48268c43
+    expires: 2027-01-03
+    reason: Verify the offline bridge bootstrap and refuse invalid configuration or API input before sending a request.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 85afcab77759bb42a179b2a3d2af73cb95ea73eed6ff3b8e2581f0d02e00ebf4
+    paths:
+      - atf-api/src/http.ts
+      - atf-api/test/traffic.test.ts
+      - atf-core/src/configuration.ts
+      - atf-core/test/configuration.test.ts
+      - atf-governance/bridge/cli/pom.xml
+      - atf-governance/bridge/pom.xml
+      - atf-reporting/bridge/pom.xml
+      - config/test-change-paths.txt
+      - scripts/build-bridges.mjs
+```
+
+</details>
+
 ## References
 
 - [Shared library](ATF_Governance_Library.md)

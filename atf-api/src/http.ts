@@ -3,6 +3,7 @@ import type { NetworkExchange } from '@atf-ts/core';
 
 const secret = /password|passphrase|authorization|cookie|secret|token|api[-_]?key|email|address|postal.?code|phone|first.?name|last.?name/i;
 const maximum = 65_536;
+const maxTimeoutMs = 2_147_483_647;
 
 export function publicUrl(raw: string): string {
   const url = httpUrl(raw, 'Network URL');
@@ -28,10 +29,12 @@ export async function exchange(
   url: string, timeoutMs: number, request: RequestInit = {}, fetcher: typeof fetch = fetch
 ): Promise<HttpResult> {
   httpUrl(url, 'API URL');
-  if (!Number.isSafeInteger(timeoutMs) || timeoutMs <= 0) throw new Error('API timeout must be a positive integer in milliseconds.');
+  if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > maxTimeoutMs)
+    throw new Error('API timeout must be a positive integer in milliseconds up to ' + maxTimeoutMs + '.');
   const started = process.hrtime.bigint();
   const deadline = AbortSignal.timeout(timeoutMs);
   const signal = request.signal ? AbortSignal.any([request.signal, deadline]) : deadline;
+  signal.throwIfAborted();
   const response = await fetcher(url, { ...request, redirect: 'error', signal });
   const reader = response.body?.getReader();
   const chunks: Uint8Array[] = [];
@@ -45,7 +48,11 @@ export async function exchange(
         if (length > maximum) throw new Error('API response exceeds the 64 KiB observation budget.');
         chunks.push(value);
       }
-    } finally { await reader.cancel().catch(() => undefined); }
+    } finally {
+      // A stream cancellation may wait for its producer. Keep the original result or rejection bounded.
+      void reader.cancel().catch(() => undefined);
+      reader.releaseLock();
+    }
   }
   const raw = Buffer.concat(chunks).toString('utf8');
   const type = response.headers.get('content-type') ?? '';

@@ -15,11 +15,16 @@ Project properties are read once before opening a run. Approved environment keys
 | app.base.url | ATF_APP_BASE_URL | Configured Shop demo |
 | reports.directory | ATF_REPORTS_DIRECTORY | target/atf-reports |
 
+`app.base.url` requires an absolute HTTP(S) address with an explicit host. The parser rejects credentials, control characters and invalid `%` escapes.
+
 ## Portability
 
 - Relative binaries and output resolve from the project root.
 - An explicit absolute output directory is supported.
 - Pass Chrome and a matching driver together when using overrides.
+
+- The bridge build uses the checkout root and installs pinned JAR/POM pairs into the selected Maven cache.
+- An offline build requires cached Maven plugins and external dependencies.
 
 <details>
 <summary><strong>Execution recipe</strong></summary>
@@ -27,6 +32,7 @@ Project properties are read once before opening a run. Approved environment keys
 ```sh
 npm exec playwright install chromium
 npm run test:browsers
+npm run build:bridges -- --offline
 ```
 
 </details>
