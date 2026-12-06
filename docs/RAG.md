@@ -20,6 +20,7 @@ flowchart LR
 
 - Git supplies the exact source bytes. Citations show the path, digest and line range.
 - The checkpoint binds the source and retained evidence. The owner supplies the native verdict.
+- The Shop command binds its Node and Java runtimes to the evidence before the native check.
 
 </details>
 
@@ -42,6 +43,28 @@ flowchart LR
 | Resume | Recheck the commit, citations and evidence before running the native check. Recheck them again before returning its verdict. |
 
 Supply a completed evidence directory and keep it immutable throughout the review. On `RAG-INPUT-CHANGED`, inspect the changed inputs and capture a fresh checkpoint.
+
+<details>
+<summary><strong>Pause and resume the accepted Shop review</strong></summary>
+
+The comparison command owns the check of both original Shop receipts, audits and HTML files. Use the same checkout and an external checkpoint file.
+
+```powershell
+npm ci
+npm run build
+npm run build:bridges
+$root = (Resolve-Path '<existing-directory-outside-the-checkout>').Path
+$checkpoint = Join-Path $root 'shop-review.json'
+$pair = @('artifacts/reports/accepted/playwright', 'artifacts/reports/accepted/selenium')
+npm run qualify:compare -- @pair --pause $checkpoint 'checkout invoice'
+npm run qualify:compare -- @pair --resume $checkpoint
+```
+
+</details>
+
+A version 2 checkpoint pins the resolved Node and Java executables by path and SHA-256. It also pins the included module outputs, comparison entry, lockfile, catalog and Extent classpath.
+
+On `RAG-VERIFIER-CHANGED`, restore the recorded executables and verifier inputs or pause a new review. A version 1 callback checkpoint needs a fresh capture for the bound Shop command.
 
 <details>
 <summary><strong>Save and resume a review</strong></summary>
