@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "engine": "selenium",
+  "runId": "selenium-20261205-200523784-47a1e7a0",
+  "sourceHead": "f639c42238ebde334695e1306d164ec0799b153f",
+  "exitCode": 0,
+  "cases": [
+    {
+      "name": "configuredGuestCanCompletePurchase",
+      "outcome": "PASS",
+      "durationMs": 33937.4404
+    },
+    {
+      "name": "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+      "outcome": "PASS",
+      "durationMs": 85166.4491
+    },
+    {
+      "name": "configuredGuestCompletesOneUiOnlyFlow",
+      "outcome": "PASS",
+      "durationMs": 108831.8353
+    },
+    {
+      "name": "newAccountCanCompletePurchase",
+      "outcome": "PASS",
+      "durationMs": 257321.638
+    },
+    {
+      "name": "existingAccountCanCompletePurchase",
+      "outcome": "PASS",
+      "durationMs": 144997.8274
+    }
+  ],
+  "htmlSha256": "2312a5be6112ecd6c92936cc90c5cb843d1a002b603609521a723230de5ecdfa",
+  "auditSha256": "d55d838066cbc892f3ca77451aa7f9d4b1520a6f7a26f8d7cbfbca429dd5c729"
+}

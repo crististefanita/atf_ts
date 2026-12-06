@@ -2,3 +2,4 @@
 *.jar binary
 *.png binary
 lib/*.pom binary !eol
+artifacts/reports/accepted/** binary !eol
