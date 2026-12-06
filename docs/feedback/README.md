@@ -17,6 +17,7 @@ ATF_TS deține identitățile scenariilor, configurarea de execuție și verific
 | TS-009 | Compilează strict și verifică promisiunile, tipurile și declarațiile din fiecare modul. | Verificat pe 40 de fișiere. Am clasificat 28 de înregistrări native de teste și am clarificat oprirea punții. ESLint a trecut de la 29 la 0 diagnostice. [Dovezi Extent](../../artifacts/reports/README.md#typescript-quality-reports) |
 | TS-010 | Revizuiește constatările Knip în raport cu punctele de intrare ale aplicației, testelor și instrumentelor. | Am eliminat o funcție fără apelanți și am păstrat cinci declarații locale modulului. Extensia `SkipInvocation` rămâne disponibilă. [Dovezi Extent](../../artifacts/reports/README.md#typescript-quality-reports) |
 | TS-011 | Repetă verificările de transport pe Windows și verifică directoarele de publicare fără timestamp. | Cinci din șase runde inițiale au reprodus eșecurile. După remediere, ambele ediții au trecut șase runde de transport și verificarea publicatorului. [Dovezi Extent](../../artifacts/reports/README.md#windows-extent-cleanup) |
+| TS-012 | Construiește punțile Java offline și verifică strict configurația HTTP și limitele răspunsului. | Ambele ediții au trecut build-ul offline, cazurile-limită API și verificările native de admitere și refuz. [Controale verificate](../governance/ATF_Test_Changes_Baseline.md#ts-012) |
 
 Testul de componentă API confirmă că termenul întrerupe citirea corpului blocat după primirea antetelor. Cazul de control reușit are un buget separat pentru prima conexiune.
 

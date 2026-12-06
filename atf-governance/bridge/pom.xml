@@ -21,7 +21,6 @@
         <inherited>false</inherited>
         <configuration>
           <generatePom>false</generatePom>
-          <localRepositoryPath>${project.build.directory}/published-governance</localRepositoryPath>
         </configuration>
         <executions>
           <execution>

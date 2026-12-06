@@ -15,11 +15,16 @@ Proprietățile proiectului sunt citite o singură dată înaintea rulării. Var
 | app.base.url | ATF_APP_BASE_URL | Demo Shop configurat |
 | reports.directory | ATF_REPORTS_DIRECTORY | target/atf-reports |
 
+Adresa `app.base.url` trebuie să fie HTTP(S) absolută, cu gazdă explicită. Parserul respinge credențialele, caracterele de control și secvențele `%` invalide.
+
 ## Portabilitate
 
 - Executabilele și ieșirile relative se rezolvă de la rădăcina proiectului.
 - Poți selecta explicit un director absolut pentru ieșire.
 - Configurează Chrome și un driver compatibil când suprascrii executabilele.
+
+- Scriptul de build folosește rădăcina copiei de lucru și instalează perechile JAR/POM fixate în cache-ul Maven selectat.
+- Build-ul offline cere ca pluginurile Maven și dependențele externe să fie deja în cache.
 
 <details>
 <summary><strong>Comenzi de rulare</strong></summary>
@@ -27,6 +32,7 @@ Proprietățile proiectului sunt citite o singură dată înaintea rulării. Var
 ```sh
 npm exec playwright install chromium
 npm run test:browsers
+npm run build:bridges -- --offline
 ```
 
 </details>

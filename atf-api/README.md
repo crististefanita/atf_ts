@@ -10,5 +10,7 @@ Marcajul separă traficul mai vechi de acțiunea curentă. Câmpurile JSON sensi
 
 ## Consultă implementarea
 
+- [Clientul HTTP](src/http.ts) impune adresa absolută, termenul în milisecunde și limita de 64 KiB.
+- Bugetul include citirea corpului. Anularea fluxului nu întârzie refuzul pentru un corp supradimensionat.
 - [Sursa modulului](src/traffic.ts)
 - [Ghidul proiectului](../docs/Reporting.md)

@@ -53,9 +53,10 @@ export function projectRoot(start = process.env.ATF_PROJECT_ROOT?.trim() || proc
 }
 
 export function httpUrl(value: string, key: string): URL {
-  const url = new URL(value);
-  if (!['http:', 'https:'].includes(url.protocol) || !url.hostname || url.username || url.password)
-    throw new Error(key + ' requires an HTTP(S) URL without embedded credentials.');
+  const authority = /^https?:\/\/([^/?#]+)/i.exec(value)?.[1];
+  const url = URL.parse(value);
+  if (!authority || authority.includes('@') || /[\p{Cc}\s\\]/u.test(value) || /%(?![\da-f]{2})/i.test(value) || !url?.hostname)
+    throw new Error(key + ' requires an absolute HTTP(S) URL without embedded credentials or invalid characters.');
   return url;
 }
 
