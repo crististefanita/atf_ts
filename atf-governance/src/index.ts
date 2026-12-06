@@ -9,8 +9,8 @@ export { measureEvidence } from './evidence-toolkit.js';
 export * from './extent-qualification.js';
 
 const ignored = new Set(['.git','node_modules','dist','target']);
-const bridgeLibs = ['atf-governance-kit-1.0.0-g14.jar','atf-core-1.0.0-c6.jar'];
-const kit = 'atf.api:atf-governance-kit:1.0.0-g14';
+const bridgeLibs = ['atf-governance-kit-1.0.0-g19.jar','atf-core-1.0.0-c6.jar'];
+const kit = 'atf.api:atf-governance-kit:1.0.0-g19';
 
 export interface Finding { rule: string; path: string; message: string; hint: string }
 export interface DocumentationAudit { coordinate: string; documents: number; findings: Finding[] }

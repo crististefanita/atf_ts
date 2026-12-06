@@ -13,6 +13,6 @@ TypeScript-specific module ownership and the documentation authoring profile sta
 
 ## Native proof compatibility
 
-Governance Kit g14 accepts native `node:test` results alongside Surefire and TRX. The pinned JAR supplies the Node reporter and validates the selected case, run stamp, verdict, and rejection details.
+Governance Kit g19 accepts native `node:test` results alongside Surefire and TRX. The pinned JAR supplies the Node reporter and validates the selected case, run stamp, verdict, and rejection details.
 
 See the [test-change baseline](ATF_Test_Changes_Baseline.md) for the proof workflow. The Shop report audit covers application execution separately.
