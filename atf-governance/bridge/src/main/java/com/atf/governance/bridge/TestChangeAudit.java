@@ -9,6 +9,7 @@ public final class TestChangeAudit {
 
     public static void main(String[] args) throws Exception {
         GovernancePublication.verify(TestChangeCli.class, new ObjectMapper());
-        TestChangeCli.main(args);
+        int status = TestChangeCli.run(args, System.out, System.err);
+        if (status != 0) System.exit(status);
     }
 }

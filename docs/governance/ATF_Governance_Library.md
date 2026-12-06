@@ -13,6 +13,6 @@ Responsabilitatea modulelor TypeScript și profilul de redactare rămân la cons
 
 ## Compatibilitatea dovezilor native
 
-Governance Kit g14 acceptă rezultate native `node:test` alături de Surefire și TRX. JAR-ul fixat furnizează raportorul Node și validează testul selectat, amprenta rulării, verdictul și detaliile respingerii.
+Governance Kit g19 acceptă rezultate native `node:test` alături de Surefire și TRX. JAR-ul fixat furnizează raportorul Node și validează testul selectat, amprenta rulării, verdictul și detaliile respingerii.
 
 Consultă [registrul schimbărilor de teste](ATF_Test_Changes_Baseline.md) pentru fluxul de calificare. Auditul rapoartelor Shop acoperă separat execuția aplicației.

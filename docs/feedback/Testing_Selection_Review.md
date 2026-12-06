@@ -10,3 +10,23 @@ Numele scenariului Shop exprimă intenția testului. Selectarea furnizorului sch
 
 - [Strategia de testare](../testing/README.md)
 - [Identități de referință](../PracticeShop.md)
+
+<details>
+<summary><strong>Controlul publicării Governance Kit</strong></summary>
+```yaml
+testChanges:
+  - id: TS-GOVERNANCE-KIT-G19
+    status: ACTIVE
+    base: acde48799b8ec1d5f6023c7e3a51117c615f1c9c
+    expires: 2027-01-03
+    reason: Selectează perechea calificată de producător și păstrează guvernanța locală și admiterea binarelor.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-governance/bridge/pom.xml
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/GovernancePublication.java
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/TestChangeAudit.java
+      - atf-governance/src/index.ts
+
+```
+
+</details>
