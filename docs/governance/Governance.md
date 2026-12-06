@@ -40,9 +40,12 @@ npm run knip
 npm run quality -- target/quality-run
 npm run quality -- --verify target/quality-run
 npm run quality -- --knip target/knip-run
+npm run quality -- --cleanup target/extent-cleanup
 ```
 
 Choose a fresh output directory for each run. A recorded finding fails the quality command. The Extent report and its adjacent JSON keep the native outcome.
+
+Cleanup qualification builds the current tests, runs six transport trials in sequence, and checks the real publisher and its UUID directory. Both accepted editions were qualified on Windows.
 
 </details>
 
@@ -51,6 +54,9 @@ Choose a fresh output directory for each run. A recorded finding fails the quali
 - [Rule implementation](../../atf-governance/src/index.ts)
 - [Authoring rules](../architecture/BestPractices.md)
 - [Quality report catalog](../../artifacts/reports/README.md#typescript-quality-reports)
+- [ESLint configuration](../../config/eslint.config.mjs)
+- [Lint project](../../config/tsconfig.lint.json)
+- [Knip configuration](../../config/knip.jsonc)
 - [Typed linting](https://typescript-eslint.io/getting-started/typed-linting/)
 - [Oxlint typed rules](https://oxc.rs/docs/guide/usage/linter/type-aware.html)
 - [Biome rules](https://biomejs.dev/linter/rules/)

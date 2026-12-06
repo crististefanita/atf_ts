@@ -42,7 +42,8 @@ function exactOrder(actual: readonly unknown[], expected: readonly unknown[]): b
   return JSON.stringify(actual) === JSON.stringify(expected);
 }
 
-export async function inspectQualification(directory: string, expected: readonly ExpectedCase[]): Promise<QualifiedEvidence> {
+export async function inspectQualification(directory: string, expected: readonly ExpectedCase[],
+  expectedRunId = basename(directory)): Promise<QualifiedEvidence> {
   const files = await measureEvidence(directory);
   const sha256 = (name: string) => files.find(file => file.path === name)?.sha256;
   const receiptPath = join(directory, 'native.json');
@@ -55,7 +56,7 @@ export async function inspectQualification(directory: string, expected: readonly
   const findings: Finding[] = [];
 
   if (![1, 2].includes(receipt.schemaVersion) || audit.schemaVersion !== 2
-    || receipt.runId !== basename(directory) || receipt.runId !== audit.runId
+    || receipt.runId !== expectedRunId || receipt.runId !== audit.runId
     || !['playwright', 'selenium'].includes(receipt.engine) || receipt.engine !== audit.engine
     || !/^[a-f0-9]{40,64}$/.test(receipt.sourceHead)
     || digest(rawReceipt) !== sha256('native.json') || digest(rawAudit) !== sha256('audit.json')

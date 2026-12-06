@@ -1,9 +1,9 @@
 {
-  "extends": "./tsconfig.base.json",
+  "extends": "../tsconfig.base.json",
   "compilerOptions": {
     "composite": false,
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["atf-*/src/**/*.ts", "atf-*/test/**/*.ts"]
+  "include": ["../atf-*/src/**/*.ts", "../atf-*/test/**/*.ts"]
 }

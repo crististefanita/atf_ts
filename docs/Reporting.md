@@ -13,6 +13,8 @@ A typed TypeScript client sends audit events to the existing Java bridge. It ver
 
 Browser setup failure remains terminal without an invented business step. The reporting library inspects its generated HTML before it accepts publication.
 
+New runs reserve a unique `<engine>-<uuid>` directory inside the configured output. Accepted Shop reports use the stable engine directory, with historical IDs preserved in their original receipts.
+
 - [Typed transport contract](../atf-reporting/src/index.ts)
 - [Artifact layout](../artifacts/reports/README.md)
 
@@ -26,6 +28,8 @@ The report publisher owns a separate render and inspection budget. A busy render
 | Shutdown | Disposal allows the bridge to exit within its shutdown budget, then terminates the owned process tree if necessary. |
 
 `REPORT-DEADLINE` preserves the primary failure. `REPORT-TREE` identifies an unconfirmed cleanup, which the report keeps with the primary failure.
+
+Windows transport tests keep process working directories outside disposable evidence. Cleanup confirms descendant termination and retries transient file locks. Windows gives `taskkill` a separate 20-second budget.
 
 ## Validate the original publication
 

@@ -3,15 +3,26 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { delimiter, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pattern = 'atf-*/{src,test}/**/*.ts';
-const inputPath = /^(?:atf-[a-z-]+\/(?:src|test)\/.+\.(?:ts|mjs)|(?:atf-[a-z-]+\/)?(?:tsconfig(?:\.base|\.lint)?\.json|package(?:-lock)?\.json|\.gitignore)|[^/]+\.config\.mjs|knip\.jsonc|scripts\/.+\.mjs|lib\/library-provenance\.json|atf-reporting\/bridge\/.+\/QualityPublication\.java)$/;
+const inputPath = /^(?:atf-[a-z-]+\/(?:src|test)\/.+\.(?:ts|mjs)|(?:atf-[a-z-]+\/)?(?:tsconfig(?:\.base)?\.json|package(?:-lock)?\.json|\.gitignore)|config\/(?:eslint\.config\.mjs|knip\.jsonc|tsconfig\.lint\.json|atf\.properties)|scripts\/.+\.mjs|lib\/library-provenance\.json|atf-reporting\/bridge\/.+\/[^/]+\.java)$/;
 const sourcePath = /^atf-[a-z-]+\/(?:src|test)\/.+\.ts$/;
 const compiler = 'node_modules/typescript/bin/tsc';
 const linter = 'node_modules/eslint/bin/eslint.js';
 const knip = 'node_modules/knip/bin/knip.js';
+const cleanupChecks = [
+  { file: 'atf-reporting/dist/test/transport.test.js', repetitions: 6, names: [
+    'a queued deadline expires without sending the stale request or stopping the active render',
+    'an active deadline rejects pending work and terminates the owned process tree',
+    'concurrent disposal shares one bounded cleanup of a lingering process tree'
+  ] },
+  { file: 'atf-reporting/dist/test/publication.test.js', repetitions: 1,
+    names: ['retains the original renderer and keeps a setup failure terminal'] }
+];
+const cleanupPlan = cleanupChecks.flatMap(({ file, repetitions, names }) =>
+  Array.from({ length: repetitions }, (_, index) => ({ file, names, iteration: index + 1 })));
 const digest = value => createHash('sha256').update(value).digest('hex');
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 const captureOptions = { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 600_000, maxBuffer: 8 * 1024 * 1024 };
@@ -61,7 +72,7 @@ function compile() {
 }
 
 function lint(inputs) {
-  const args = [linter, pattern, '--format=json', '--max-warnings=0'];
+  const args = [linter, '--config', 'config/eslint.config.mjs', pattern, '--format=json', '--max-warnings=0'];
   const { stdout, stderr, ...native } = runNode(args);
   if (native.exitCode > 1) throw new Error('QUALITY-LINT: ' + diagnosticText(stderr || stdout));
   const results = JSON.parse(stdout);
@@ -97,7 +108,7 @@ function knipFindings(report) {
 }
 
 function scanUnused() {
-  const args = [knip, '--no-progress', '--treat-config-hints-as-errors', '--reporter', 'json', '--reporter', 'symbols'];
+  const args = [knip, '--config', 'config/knip.jsonc', '--no-progress', '--treat-config-hints-as-errors', '--reporter', 'json', '--reporter', 'symbols'];
   const { stdout, stderr, ...native } = runNode(args);
   const details = stdout.split(/\r?\n/);
   const index = details.findIndex(line => line.startsWith('{"issues":'));
@@ -127,6 +138,43 @@ function reporting(mode, directory) {
   return audit;
 }
 
+function cleanupFindings(trials) {
+  assert.deepEqual(trials.map(({ file, iteration }) => ({ file, iteration })),
+    cleanupPlan.map(({ file, iteration }) => ({ file, iteration })), 'QUALITY-CLEANUP: Restore the original native trial plan.');
+  return trials.flatMap(({ cases, exitCode, file, iteration }, index) => {
+    assert.deepEqual(cases.map(row => row.name), cleanupPlan[index].names,
+      'QUALITY-CLEANUP: Retain every original test outcome in runner order.');
+    assert.ok(cases.every(row => ['PASS', 'FAIL', 'SKIP'].includes(row.outcome) && Number.isFinite(row.durationMs)
+      && row.durationMs >= 0), 'QUALITY-CLEANUP: Restore native trial verdicts and durations.');
+    assert.equal(exitCode === 0, cases.every(row => row.outcome !== 'FAIL'),
+      'QUALITY-CLEANUP: Retain the native test process verdict.');
+    return cases.filter(row => row.outcome !== 'PASS').map(row => ({
+      location: file, rule: 'trial-' + iteration, message: row.name + ' · ' + row.outcome
+    }));
+  });
+}
+
+function qualifyCleanup() {
+  const build = compile();
+  assert.equal(build.exitCode, 0, 'QUALITY-CLEANUP: Build the current test sources before collecting native evidence.');
+  assert.deepEqual(build.findings, [], 'QUALITY-CLEANUP: Resolve compiler diagnostics before collecting native evidence.');
+  const reporter = 'scripts/shop-native-reporter.mjs';
+  const reporterOption = '--test-reporter=./' + reporter;
+  const command = ['node', '--test', '--test-concurrency=1', '--test-reporter=spec', '--test-reporter-destination=stderr',
+    reporterOption, '--test-reporter-destination=stdout'];
+  const resolvedReporter = '--test-reporter=' + pathToFileURL(join(root, reporter)).href;
+  const trials = cleanupPlan.map(({ file, iteration }) => {
+    const args = [...command.slice(1).map(option => option === reporterOption ? resolvedReporter : option), file];
+    const { stdout, stderr, exitCode, durationMs } = runNode(args);
+    const { cases } = JSON.parse(stdout);
+    return { file, iteration, exitCode, durationMs, cases, diagnostic: diagnosticText(stderr) };
+  });
+  const findings = cleanupFindings(trials);
+  return { id: 'extent-cleanup', title: 'Extent cleanup and report directories', version: process.version,
+    platform: process.platform, build, command, exitCode: trials.some(trial => trial.exitCode !== 0) ? 1 : 0,
+    durationMs: trials.reduce((total, trial) => total + trial.durationMs, 0), findings, trials };
+}
+
 const args = process.argv.slice(2);
 if (args.length === 2 && args[0] === '--verify') {
   const directory = resolve(root, args[1]);
@@ -136,17 +184,25 @@ if (args.length === 2 && args[0] === '--verify') {
     'QUALITY-SOURCE: Restore the recorded source inventory.');
   for (const check of receipt.checks.filter(check => check.id === 'knip'))
     assert.deepEqual(check.findings, knipFindings(check.nativeReport), 'QUALITY-KNIP: Restore the native findings.');
+  for (const check of receipt.checks.filter(check => check.id === 'extent-cleanup')) {
+    assert.deepEqual([check.build.id, check.build.exitCode, check.build.findings], ['typescript', 0, []],
+      'QUALITY-CLEANUP: Restore the successful test build before the native trials.');
+    assert.deepEqual(check.findings, cleanupFindings(check.trials), 'QUALITY-CLEANUP: Restore the native trial outcomes.');
+    assert.equal(check.exitCode, check.trials.some(trial => trial.exitCode !== 0) ? 1 : 0,
+      'QUALITY-CLEANUP: Restore the aggregate native exit code.');
+  }
   const current = reporting('inspect', directory);
   assert.deepEqual(current, readJson(join(directory, 'publication.json')),
     'QUALITY-REPORT: Restore the exact native receipt and Extent report from the same run.');
   console.log('Quality publication verified: ' + portable(directory));
-} else if ((args.length === 1 && !args[0].startsWith('-')) || (args.length === 2 && args[0] === '--knip')) {
+} else if ((args.length === 1 && !args[0].startsWith('-')) || (args.length === 2 && ['--knip', '--cleanup'].includes(args[0]))) {
   const directory = resolve(root, args.at(-1));
   portable(directory);
   if (existsSync(directory)) throw new Error('QUALITY-REPORT: Choose a fresh output directory.');
   const inputs = captureInputs();
   const sourceHead = execFileSync('git', ['rev-parse', 'HEAD'], captureOptions).trim();
-  const checks = args[0] === '--knip' ? [scanUnused()] : [compile(), lint(inputs), scanUnused()];
+  const checks = args[0] === '--knip' ? [scanUnused()]
+    : args[0] === '--cleanup' ? [qualifyCleanup()] : [compile(), lint(inputs), scanUnused()];
   assert.deepEqual(captureInputs(), inputs, 'QUALITY-SOURCE: Source files changed during analysis. Start a fresh run.');
   assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], captureOptions).trim(), sourceHead,
     'QUALITY-SOURCE: Git HEAD changed during analysis. Start a fresh run.');
@@ -160,5 +216,5 @@ if (args.length === 2 && args[0] === '--verify') {
   for (const check of checks) console.log(check.title + ': ' + check.exitCode + ' exit, ' + check.findings.length + ' diagnostics');
   if (checks.some(check => check.exitCode !== 0 || check.findings.length)) process.exitCode = 1;
 } else {
-  throw new Error('Use npm run quality -- [--knip] <new-project-directory> or npm run quality -- --verify <existing-directory>.');
+  throw new Error('Use npm run quality -- [--knip|--cleanup] <new-project-directory> or npm run quality -- --verify <existing-directory>.');
 }

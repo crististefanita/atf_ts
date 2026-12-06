@@ -33,12 +33,12 @@ The Knip receipts retain the original JSON reporter output for exports, files an
 
 | Engine | Original Extent | Checkpoints and API | Native Node verdict |
 | --- | --- | --- | --- |
-| Playwright | [Open HTML](accepted/playwright-20261205-201700902-2c9838c5/extent-report.html) | [Audit](accepted/playwright-20261205-201700902-2c9838c5/audit.json) | [5/5 passed](accepted/playwright-20261205-201700902-2c9838c5/native.json) |
-| Selenium | [Open HTML](accepted/selenium-20261205-200523784-47a1e7a0/extent-report.html) | [Audit](accepted/selenium-20261205-200523784-47a1e7a0/audit.json) | [5/5 passed](accepted/selenium-20261205-200523784-47a1e7a0/native.json) |
+| Playwright | [Open HTML](accepted/playwright/extent-report.html) | [Audit](accepted/playwright/audit.json) | [5/5 passed](accepted/playwright/native.json) |
+| Selenium | [Open HTML](accepted/selenium/extent-report.html) | [Audit](accepted/selenium/audit.json) | [5/5 passed](accepted/selenium/native.json) |
 
 Open the HTML from a checkout or download it from GitHub and open it in a browser. Each report shows 46 checkpoints and 21 API exchanges at 1100 × 790.
 
-The [accepted Shop index](shop-qualification-20261205.json) binds the source, native verdicts and exact bytes of all three files per engine. Keep these originals together under their run ID.
+The engine directory holds the original publication. The accepted index retains each run ID, source revision, native verdict and exact file fingerprints. [Accepted Shop index](shop-qualification-20261205.json)
 
 <details>
 <summary><strong>Recheck the original reports</strong></summary>
@@ -46,12 +46,20 @@ The [accepted Shop index](shop-qualification-20261205.json) binds the source, na
 ```powershell
 npm run build
 npm run build:bridges
-$index = Get-Content artifacts/reports/shop-qualification-20261205.json -Raw | ConvertFrom-Json
-$playwrightRun = Join-Path artifacts/reports/accepted $index.runs[0].runId
-$seleniumRun = Join-Path artifacts/reports/accepted $index.runs[1].runId
-node scripts/compare-shop.mjs $playwrightRun $seleniumRun --json
+node scripts/compare-shop.mjs artifacts/reports/accepted/playwright artifacts/reports/accepted/selenium --json
 ```
 
 Compare the JSON with the retained index. The command reconciles the native cases and checks the rendered results. The [pinned Toolkit](../../lib/evidence-toolkit.json) supplies file measurements.
 
 </details>
+
+<a id="windows-extent-cleanup"></a>
+
+## Windows Extent cleanup
+
+| Edition | Extent HTML | Native trials | Publication |
+| --- | --- | --- | --- |
+| EN | [Report](quality/extent-cleanup-en/extent-report.html) | [Receipt](quality/extent-cleanup-en/quality-receipt.json) | [Audit](quality/extent-cleanup-en/publication.json) |
+| RO | [Report](quality/extent-cleanup-ro/extent-report.html) | [Receipt](quality/extent-cleanup-ro/quality-receipt.json) | [Audit](quality/extent-cleanup-ro/publication.json) |
+
+Each edition records six consecutive transport trials and one publisher check. The receipt binds native outcomes and durations to the reviewed inputs.

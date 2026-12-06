@@ -326,6 +326,71 @@ testChanges:
 
 </details>
 
+## TS-011
+
+<details>
+<summary><strong>Verified Extent cleanup and directory controls</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-011-EN
+    status: VERIFIED
+    base: a3675b16aa48e898251eda303f505ea7b86f0917
+    expires: 2027-01-03
+    allowDelete: true
+    reason: Bind the Windows lifecycle trials and report paths. Allow the three root configuration removals in the reviewed relocation into config.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 9b914fff6bee78e46aa5b3f7d470165899b1a3fbb06423d4a69e3c661157697a
+    paths:
+      - atf-governance/src/extent-qualification.ts
+      - atf-governance/test/extent-qualification.test.ts
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/QualityPublication.java
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java
+      - atf-reporting/src/transport.ts
+      - atf-reporting/test/fixtures/bridge-process.mjs
+      - atf-reporting/test/publication.test.ts
+      - atf-reporting/test/transport.test.ts
+      - config/eslint.config.mjs
+      - config/knip.jsonc
+      - config/test-change-paths.txt
+      - config/tsconfig.lint.json
+      - eslint.config.mjs
+      - knip.jsonc
+      - package.json
+      - scripts/compare-shop.mjs
+      - scripts/quality.mjs
+      - tsconfig.lint.json
+  - id: TS-011-RO
+    status: VERIFIED
+    base: f44f1961d544f36bd233dfe6b7c963dff3a9829f
+    expires: 2027-01-03
+    allowDelete: true
+    reason: Bind the Windows lifecycle trials and report paths. Allow the three root configuration removals in the reviewed relocation into config.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 9e33b33890484928de6cbf816926b805416bda4573a1f7015c9818de555fe77e
+    paths:
+      - atf-governance/src/extent-qualification.ts
+      - atf-governance/test/extent-qualification.test.ts
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/QualityPublication.java
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java
+      - atf-reporting/src/transport.ts
+      - atf-reporting/test/fixtures/bridge-process.mjs
+      - atf-reporting/test/publication.test.ts
+      - atf-reporting/test/transport.test.ts
+      - config/eslint.config.mjs
+      - config/knip.jsonc
+      - config/test-change-paths.txt
+      - config/tsconfig.lint.json
+      - eslint.config.mjs
+      - knip.jsonc
+      - package.json
+      - scripts/compare-shop.mjs
+      - scripts/quality.mjs
+      - tsconfig.lint.json
+```
+
+</details>
+
 ## References
 
 - [Shared library](ATF_Governance_Library.md)

@@ -1,10 +1,10 @@
 {
-  "$schema": "./node_modules/knip/schema-jsonc.json",
+  "$schema": "../node_modules/knip/schema-jsonc.json",
   "workspaces": {
     ".": {
       // These modules are loaded by a Node reporter argument or the review command.
       "entry": ["scripts/audit-changes.mjs", "scripts/shop-native-reporter.mjs", "scripts/test-change.proof.mjs"],
-      "project": ["scripts/**/*.mjs", "*.config.mjs"],
+      "project": ["scripts/**/*.mjs", "config/*.config.mjs"],
       // Maven is provisioned with the Java toolchain and invoked by build-bridges.
       "ignoreBinaries": ["mvn"]
     },
