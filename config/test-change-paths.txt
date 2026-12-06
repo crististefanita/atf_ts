@@ -1,5 +1,7 @@
 package-lock.json
 package.json
+.gitattributes
+artifacts/reports/shop-qualification-20261205.json
 tsconfig.base.json
 tsconfig.json
 config/test-change-paths.txt

@@ -12,29 +12,29 @@ Calificarea asociază invocarea nativă Node cu raportul Extent produs de aceea�
 - [Interpretarea rezultatelor](../../docs/testing/Results.md)
 - [Matricea modulelor și selecțiilor](../../docs/testing/README.md#test-coverage)
 
-## Structura calificării Shop
+## Rapoarte Shop acceptate
 
-Păstrează HTML-ul original, auditul și rezultatul nativ împreună în directorul rulării motorului. Ține încercările respinse în afara perechii acceptate.
+| Motor | Extent original | Puncte de control și API | Verdict nativ Node |
+| --- | --- | --- | --- |
+| Playwright | [Deschide HTML](accepted/playwright-20261205-201700902-2c9838c5/extent-report.html) | [Audit](accepted/playwright-20261205-201700902-2c9838c5/audit.json) | [5/5 trecute](accepted/playwright-20261205-201700902-2c9838c5/native.json) |
+| Selenium | [Deschide HTML](accepted/selenium-20261205-200523784-47a1e7a0/extent-report.html) | [Audit](accepted/selenium-20261205-200523784-47a1e7a0/audit.json) | [5/5 trecute](accepted/selenium-20261205-200523784-47a1e7a0/native.json) |
 
-| Fișier păstrat | Rol |
-| --- | --- |
-| `extent-report.html` | Citești pașii și capturile din raportul original. |
-| `audit.json` | Reconcilezi punctele de control, schimburile API și eliberarea browserului. |
-| `native.json` | Citești cazurile native, verdictele și asocierile fișierelor. |
+Deschide HTML-ul din copia de lucru sau descarcă-l din GitHub și deschide-l în browser. Fiecare raport arată 46 de puncte de control și 21 de schimburi API la 1100 × 790.
 
-[Indexul Shop acceptat](shop-qualification-20261205.json) conține verdictele originale și inventarul fișierelor pentru ambele motoare.
-
-Găsești directoarele după motor și identificatorul rulării în `target/shop-qualification-20261205/attempt-2` din copia de calificare.
-
-Recipisele native noi păstrează inventarul complet al fișierelor raportului. Verificatorul citește în continuare recipisele schema 1 și verifică amprentele originale ale HTML-ului și auditului.
+[Indexul Shop acceptat](shop-qualification-20261205.json) leagă sursa, verdictele native și octeții exacți ai celor trei fișiere per motor. Păstrează originalele împreună, sub identificatorul rulării.
 
 <details>
 <summary><strong>Reverifică rapoartele originale</strong></summary>
 
 ```powershell
+npm run build
+npm run build:bridges
+$index = Get-Content artifacts/reports/shop-qualification-20261205.json -Raw | ConvertFrom-Json
+$playwrightRun = Join-Path artifacts/reports/accepted $index.runs[0].runId
+$seleniumRun = Join-Path artifacts/reports/accepted $index.runs[1].runId
 node scripts/compare-shop.mjs $playwrightRun $seleniumRun --json
 ```
 
-Setează fiecare variabilă la directorul final al motorului. Compară JSON-ul cu indexul păstrat. Comanda citește fișierele existente și le măsoară cu [Toolkitul J0](../../lib/evidence-toolkit.json) fixat.
+Compară JSON-ul cu indexul păstrat. Comanda reconciliază cazurile native și verifică rezultatele afișate. [Toolkitul fixat](../../lib/evidence-toolkit.json) măsoară fișierele.
 
 </details>

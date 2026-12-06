@@ -13,13 +13,13 @@ ATF_TS deține identitățile scenariilor, configurarea de execuție și verific
 | TS-005 | Folosește Toolkitul publicat de J0 pentru a măsura fișierele rapoartelor Shop și a păstra verdictul nativ. | Rapoartele Playwright și Selenium existente au fost reconciliate, cu 5/5 cazuri pe fiecare motor. |
 | TS-006 | Citează surse din commitul Git și leagă reluarea de inventarul capturat al dovezilor. | Verificat. Sursele neurmărite sunt excluse. Editarea, ștergerea sau adăugarea unei dovezi blochează reluarea. |
 | TS-007 | Calculează termenul Extent de la intrarea în coadă și oprește arborele de procese la expirarea unei cereri active. | Verificat cu procese reale. O cerere expirată în coadă este eliminată. Expirarea unei cereri active sau a opririi eliberează arborele. |
-| TS-008 | Leagă rapoartele originale din catalog și asociază modulele cu selecțiile native de teste. | Matricea este verificată față de fișierele testelor native. HTML-urile și recipisele originale rămân în copia de calificare. |
+| TS-008 | Leagă rapoartele originale din catalog și asociază modulele cu selecțiile native de teste. | Verificat. HTML-urile, auditurile și recipisele originale corespund indexului acceptat. Matricea corespunde testelor native. |
 
 ## Dovezile calificării Shop
 
 - Cazurile de cumpărare au rulat pe `f639c42` și au trecut verificatorul de comparație la `a4a6189`.
 - Fiecare raport conține 46 de puncte de control și 21 de schimburi API. Eliberarea browserului a fost confirmată pentru toate cele cinci invocări.
-- Rapoartele și dovezile originale se află în `target/shop-qualification-20261205/attempt-2` din copia de calificare.
+- [Catalogul de rapoarte](../../artifacts/reports/README.md) leagă HTML-ul, auditul și recipisa nativă originale ale fiecărui motor.
 - [Indexul rapoartelor acceptate](../../artifacts/reports/shop-qualification-20261205.json) consemnează revizia sursei, verdictele originale și trei fișiere măsurate per motor.
 - Prima încercare Selenium a înregistrat o expirare la înregistrare și un eșec la autentificare. Verificarea directă prin API a primit HTTP 401 pentru contul inițial înainte de înlocuire.
 
