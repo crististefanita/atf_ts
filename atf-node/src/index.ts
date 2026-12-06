@@ -8,6 +8,10 @@ import type { UiProvider } from '@atf-ts/ui';
 
 export const providers = Object.freeze({ playwright: openPlaywright, selenium: openSelenium });
 
+/**
+ * Records an intentional skip from a custom browser invocation.
+ * @public
+ */
 export class SkipInvocation extends Error {}
 export interface BrowserCase extends CaseIdentity {
   readonly prepare?: (ui: UiActions) => Promise<void>;

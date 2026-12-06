@@ -7,10 +7,11 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pattern = 'atf-*/{src,test}/**/*.ts';
-const inputPath = /^(?:atf-[a-z-]+\/(?:src|test)\/.+\.ts|(?:atf-[a-z-]+\/)?(?:tsconfig(?:\.base|\.lint)?\.json|package(?:-lock)?\.json)|eslint\.config\.mjs|scripts\/quality\.mjs|lib\/library-provenance\.json|atf-reporting\/bridge\/.+\/QualityPublication\.java)$/;
+const inputPath = /^(?:atf-[a-z-]+\/(?:src|test)\/.+\.(?:ts|mjs)|(?:atf-[a-z-]+\/)?(?:tsconfig(?:\.base|\.lint)?\.json|package(?:-lock)?\.json|\.gitignore)|[^/]+\.config\.mjs|knip\.jsonc|scripts\/.+\.mjs|lib\/library-provenance\.json|atf-reporting\/bridge\/.+\/QualityPublication\.java)$/;
 const sourcePath = /^atf-[a-z-]+\/(?:src|test)\/.+\.ts$/;
 const compiler = 'node_modules/typescript/bin/tsc';
 const linter = 'node_modules/eslint/bin/eslint.js';
+const knip = 'node_modules/knip/bin/knip.js';
 const digest = value => createHash('sha256').update(value).digest('hex');
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 const captureOptions = { cwd: root, encoding: 'utf8', windowsHide: true, timeout: 600_000, maxBuffer: 8 * 1024 * 1024 };
@@ -24,10 +25,12 @@ function portable(path) {
 
 function captureInputs() {
   const listed = execFileSync('git', ['ls-files', '-c', '-o', '--exclude-standard', '-z'], captureOptions);
-  return [...new Set(listed.split('\0').filter(path => inputPath.test(path)))].sort().map(path => {
+  return [...new Set(listed.split('\0').filter(path => inputPath.test(path)))].sort().flatMap(path => {
     const file = join(root, path);
-    if (!lstatSync(file).isFile()) throw new Error('QUALITY-SOURCE: Restore an ordinary input file at ' + path);
-    return { path, sha256: digest(readFileSync(file)) };
+    const stat = lstatSync(file, { throwIfNoEntry: false });
+    if (!stat) return [];
+    if (!stat.isFile()) throw new Error('QUALITY-SOURCE: Restore an ordinary input file at ' + path);
+    return [{ path, sha256: digest(readFileSync(file)) }];
   });
 }
 
@@ -74,6 +77,39 @@ function lint(inputs) {
     command: ['node', ...args], ...native, files: files.length, findings };
 }
 
+function knipFindings(report) {
+  assert.ok(Array.isArray(report.issues), 'QUALITY-KNIP: Restore the native JSON issue list.');
+  return report.issues.flatMap(({ file, owners, ...categories }) => {
+    assert.equal(file, portable(resolve(root, file)), 'QUALITY-KNIP: Keep issue paths relative to the project.');
+    return Object.entries(categories).flatMap(([rule, occurrences]) => occurrences.map(occurrence => {
+      const symbols = Array.isArray(occurrence) ? occurrence : [occurrence];
+      assert.ok(symbols.length && symbols.every(symbol => typeof symbol.name === 'string'),
+        'QUALITY-KNIP: Restore the native names for ' + rule + '.');
+      const first = symbols[0];
+      return {
+        location: first.line ? file + ':' + first.line + ':' + (first.col ?? 1) : file,
+        rule,
+        message: symbols.map(symbol => symbol.namespace ? symbol.namespace + '.' + symbol.name : symbol.name)
+          .join(rule === 'cycles' ? ' → ' : ', ')
+      };
+    }));
+  });
+}
+
+function scanUnused() {
+  const args = [knip, '--no-progress', '--treat-config-hints-as-errors', '--reporter', 'json', '--reporter', 'symbols'];
+  const { stdout, stderr, ...native } = runNode(args);
+  const details = stdout.split(/\r?\n/);
+  const index = details.findIndex(line => line.startsWith('{"issues":'));
+  if (native.exitCode > 1 || index < 0) throw new Error('QUALITY-KNIP: ' + diagnosticText(stderr || stdout));
+  const [json] = details.splice(index, 1);
+  const nativeReport = JSON.parse(json);
+  const findings = knipFindings(nativeReport);
+  const diagnostics = diagnosticText([...details, stderr].join('\n'));
+  return { id: 'knip', title: 'Knip workspace analysis', version: readJson(join(root, 'node_modules/knip/package.json')).version,
+    command: ['node', ...args], ...native, findings, nativeReport, diagnostics };
+}
+
 function reporting(mode, directory) {
   const pinned = readJson(join(root, 'lib/library-provenance.json')).libraries
     .find(library => library.coordinate.startsWith('atf.api:atf-reporting:'));
@@ -98,17 +134,19 @@ if (args.length === 2 && args[0] === '--verify') {
   const receipt = readJson(join(directory, 'quality-receipt.json'));
   assert.equal(digest(JSON.stringify(receipt.inputs)), receipt.inputsSha256,
     'QUALITY-SOURCE: Restore the recorded source inventory.');
+  for (const check of receipt.checks.filter(check => check.id === 'knip'))
+    assert.deepEqual(check.findings, knipFindings(check.nativeReport), 'QUALITY-KNIP: Restore the native findings.');
   const current = reporting('inspect', directory);
   assert.deepEqual(current, readJson(join(directory, 'publication.json')),
     'QUALITY-REPORT: Restore the exact native receipt and Extent report from the same run.');
   console.log('Quality publication verified: ' + portable(directory));
-} else if (args.length === 1 && !args[0].startsWith('-')) {
-  const directory = resolve(root, args[0]);
+} else if ((args.length === 1 && !args[0].startsWith('-')) || (args.length === 2 && args[0] === '--knip')) {
+  const directory = resolve(root, args.at(-1));
   portable(directory);
   if (existsSync(directory)) throw new Error('QUALITY-REPORT: Choose a fresh output directory.');
   const inputs = captureInputs();
   const sourceHead = execFileSync('git', ['rev-parse', 'HEAD'], captureOptions).trim();
-  const checks = [compile(), lint(inputs)];
+  const checks = args[0] === '--knip' ? [scanUnused()] : [compile(), lint(inputs), scanUnused()];
   assert.deepEqual(captureInputs(), inputs, 'QUALITY-SOURCE: Source files changed during analysis. Start a fresh run.');
   assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], captureOptions).trim(), sourceHead,
     'QUALITY-SOURCE: Git HEAD changed during analysis. Start a fresh run.');
@@ -122,5 +160,5 @@ if (args.length === 2 && args[0] === '--verify') {
   for (const check of checks) console.log(check.title + ': ' + check.exitCode + ' exit, ' + check.findings.length + ' diagnostics');
   if (checks.some(check => check.exitCode !== 0 || check.findings.length)) process.exitCode = 1;
 } else {
-  throw new Error('Use npm run quality -- <new-project-directory> or npm run quality -- --verify <existing-directory>.');
+  throw new Error('Use npm run quality -- [--knip] <new-project-directory> or npm run quality -- --verify <existing-directory>.');
 }

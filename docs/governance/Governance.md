@@ -15,7 +15,7 @@ Keep the same Markdown paths in both editions. Translate narrative and diagram l
 | TypeScript | Strict types and project references | Compile gate |
 | ESLint with typescript-eslint | Promise handling, unnecessary casts, unused bindings and explicit `any` | Typed lint gate |
 | Oxlint or Biome | Alternative lint engines | Compare rule coverage and timings on the same files |
-| Knip | Unused exports, files and dependencies | Evaluate against workspace entry points |
+| Knip | Unused exports, files and dependencies | Scan private workspace boundaries and executable entry points |
 
 The lint profile covers TypeScript in every workspace `src` and `test` directory. Resolve diagnostics by rule and owner. Keep broad formatting changes separate from behavior fixes.
 
@@ -25,6 +25,10 @@ Lint uses one shared TypeScript program. The build retains workspace project ref
 
 The quality runner records the Git revision, source fingerprints, tool versions, exit codes and diagnostics. The pinned Reporting JAR renders those outcomes into Extent.
 
+Knip follows workspace imports, npm commands and the test names selected by the native runner. Check a finding against runtime or documentation callers before removing it.
+
+Keep deliberate extension points visible. An export such as `SkipInvocation` carries `@public` because custom invocations can call it directly.
+
 <details>
 <summary><strong>Run and verify the quality report</strong></summary>
 
@@ -32,8 +36,10 @@ The quality runner records the Git revision, source fingerprints, tool versions,
 npm run build:bridges
 npm run build
 npm run lint
+npm run knip
 npm run quality -- target/quality-run
 npm run quality -- --verify target/quality-run
+npm run quality -- --knip target/knip-run
 ```
 
 Choose a fresh output directory for each run. A recorded finding fails the quality command. The Extent report and its adjacent JSON keep the native outcome.

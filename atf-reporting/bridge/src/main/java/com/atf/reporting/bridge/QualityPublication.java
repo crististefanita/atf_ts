@@ -18,6 +18,8 @@ import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.StreamSupport;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Element;
 
@@ -34,18 +36,22 @@ public final class QualityPublication {
         var json = new ObjectMapper();
         var receipt = json.readTree(nativeReceipt.toFile());
         var checks = receipt.path("checks");
-        if (receipt.path("schemaVersion").asInt() != 1 || !checks.isArray()
-                || checks.size() != 2 || !checks.get(0).path("id").asText().equals("typescript")
-                || !checks.get(1).path("id").asText().equals("eslint"))
-            throw new IllegalArgumentException("Restore the original TypeScript and ESLint check inventory.");
-        for (var check : checks) validate(check);
+        if (receipt.path("schemaVersion").asInt() != 1 || !checks.isArray())
+            throw new IllegalArgumentException("Restore the original analyzer receipt.");
+        var analyzers = new ArrayList<String>();
+        for (var check : checks) {
+            validate(check);
+            analyzers.add(check.path("id").asText());
+        }
+        if (!List.of(List.of("typescript", "eslint"), List.of("typescript", "eslint", "knip"), List.of("knip")).contains(analyzers))
+            throw new IllegalArgumentException("Restore the original analyzer inventory and order.");
         if (args[0].equals("render")) render(html, receipt);
         var violations = ReportArtifactInspector.inspect(html).violations().stream()
                 .filter(issue -> !issue.equals("request response evidence split")).toList();
         if (!violations.isEmpty()) throw new IllegalStateException("Quality Extent contract failed: " + violations);
         var document = Jsoup.parse(Files.readString(html));
         var cases = document.select("#test-view .test-item > .test-contents > .mt-4 > .accordion > .card");
-        if (cases.size() != checks.size()) throw new IllegalStateException("Restore the two analyzer cases.");
+        if (cases.size() != checks.size()) throw new IllegalStateException("Restore the recorded analyzer cases.");
         var outcomes = new ArrayList<String>();
         int comparisons = 0;
         for (int i = 0; i < checks.size(); i++) {
@@ -122,12 +128,24 @@ public final class QualityPublication {
         var rows = new ArrayList<>(List.of(
                 new AtfAssertion("Native exit code", "0", Integer.toString(exitCode), exitCode == 0),
                 new AtfAssertion("Diagnostics", "0", Integer.toString(findings), findings == 0)));
+        if (check.path("id").asText().equals("knip")) {
+            rows.add(category(check, "Unused files", Set.of("files")));
+            rows.add(category(check, "Unused exports and types", Set.of("exports", "types", "nsExports", "nsTypes",
+                    "enumMembers", "namespaceMembers")));
+            rows.add(category(check, "Unused dependencies", Set.of("dependencies", "devDependencies", "optionalPeerDependencies")));
+        }
         for (int i = 0; i < Math.min(findings, 12); i++) {
             var finding = check.path("findings").get(i);
             rows.add(new AtfAssertion(finding.path("location").asText() + " · " + finding.path("rule").asText(),
                     "No diagnostic", finding.path("message").asText(), false));
         }
         return rows;
+    }
+
+    private static AtfAssertion category(JsonNode check, String name, Set<String> rules) {
+        var count = StreamSupport.stream(check.path("findings").spliterator(), false)
+                .filter(finding -> rules.contains(finding.path("rule").asText())).count();
+        return new AtfAssertion(name, "0", Long.toString(count), count == 0);
     }
 
     private static String sha256(Path path) throws Exception {

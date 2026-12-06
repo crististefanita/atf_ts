@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/knip/schema-jsonc.json",
+  "workspaces": {
+    ".": {
+      // These modules are loaded by a Node reporter argument or the review command.
+      "entry": ["scripts/audit-changes.mjs", "scripts/shop-native-reporter.mjs", "scripts/test-change.proof.mjs"],
+      "project": ["scripts/**/*.mjs", "*.config.mjs"],
+      // Maven is provisioned with the Java toolchain and invoked by build-bridges.
+      "ignoreBinaries": ["mvn"]
+    },
+    "atf-*": {
+      // The test runner discovers these names in the compiled workspace.
+      "entry": ["test/*.{test,browser,e2e}.ts"],
+      "project": ["{src,test}/**/*.{ts,mjs}"],
+      "includeEntryExports": true
+    },
+    "atf-reporting": {
+      "entry": ["test/*.test.ts", "test/fixtures/bridge-process.mjs"],
+      "project": ["{src,test}/**/*.{ts,mjs}"],
+      "includeEntryExports": true
+    }
+  }
+}

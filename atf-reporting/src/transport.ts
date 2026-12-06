@@ -192,7 +192,7 @@ function classpath(root: string): string {
     .map(name => join(dependencies, name))].join(delimiter);
 }
 
-export function javaCommand(): string {
+function javaCommand(): string {
   return process.env.JAVA_HOME
     ? join(process.env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java') : 'java';
 }

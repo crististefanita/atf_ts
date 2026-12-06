@@ -275,6 +275,57 @@ testChanges:
 
 </details>
 
+## TS-010
+
+<details>
+<summary><strong>Verified Knip publication controls</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-010-EN
+    status: VERIFIED
+    base: c5bc6a9adbbb1c156d749d97bdfc751a84feddf8
+    expires: 2027-01-03
+    reason: Bind the Knip profile, confirmed cleanup and retained reports to the reviewed inputs.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 1489a8b127610e8eacb5609dc64314be6c8d6eb4b8875bb3d7b4da9d1a30b2e2
+    paths:
+      - atf-governance/src/extent-qualification.ts
+      - atf-governance/test/extent-qualification.test.ts
+      - atf-node/src/index.ts
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/QualityPublication.java
+      - atf-reporting/src/transport.ts
+      - atf-shop/src/evidence.ts
+      - atf-shop/src/settings.ts
+      - config/test-change-paths.txt
+      - knip.jsonc
+      - package-lock.json
+      - package.json
+      - scripts/quality.mjs
+  - id: TS-010-RO
+    status: VERIFIED
+    base: 523d9b09d62f09930cb0700fa0801db00c94df31
+    expires: 2027-01-03
+    reason: Bind the Knip profile, confirmed cleanup and retained reports to the reviewed inputs.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 3d0e6e9f43291acbf943e67f11d1a4d789fe2900122d6330856f68b28ca9a1fd
+    paths:
+      - atf-governance/src/extent-qualification.ts
+      - atf-governance/test/extent-qualification.test.ts
+      - atf-node/src/index.ts
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/QualityPublication.java
+      - atf-reporting/src/transport.ts
+      - atf-shop/src/evidence.ts
+      - atf-shop/src/settings.ts
+      - config/test-change-paths.txt
+      - knip.jsonc
+      - package-lock.json
+      - package.json
+      - scripts/quality.mjs
+```
+
+</details>
+
 ## References
 
 - [Shared library](ATF_Governance_Library.md)

@@ -2,9 +2,9 @@ import { randomUUID } from 'node:crypto';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { httpUrl, readProperties } from '@atf-ts/core';
 
-export interface Guest { email: string; firstName: string; lastName: string }
+interface Guest { email: string; firstName: string; lastName: string }
 export interface Credentials extends Guest { password: string }
-export interface Billing { country: string; postalCode: string; houseNumber: string; street: string; city: string; state: string }
+interface Billing { country: string; postalCode: string; houseNumber: string; street: string; city: string; state: string }
 export interface ShopSettings { api: string; product: string; quantity: number; payment: string; guest: Guest; billing: Billing; accountFile: string }
 
 export function shopSettings(root: string): ShopSettings {

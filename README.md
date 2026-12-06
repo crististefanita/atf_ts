@@ -21,6 +21,7 @@ One Shop suite selects Playwright or Selenium from configuration. Expected value
 | Node.js / npm | ≥24.22.3, <25 / 11 | Runtime and locked installation |
 | TypeScript | [5.9.3](package.json) | Strict compilation and declarations |
 | ESLint / typescript-eslint | [Pinned versions](package.json) | Type-aware source and test checks |
+| Knip | [Pinned version](package.json) | Unused exports, files and dependencies |
 | Playwright | [1.65.1](atf-playwright/package.json) | Chromium provider |
 | Selenium | [4.54.0](atf-selenium/package.json) | Chrome WebDriver provider |
 | Java / Maven | 21 / 3.9+ | Build and host the published bridges |

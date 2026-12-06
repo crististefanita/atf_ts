@@ -15,6 +15,7 @@ ATF_TS owns its scenario identities, runtime configuration and native checks. Re
 | TS-007 | Apply the Extent timeout from queue entry and terminate the managed process tree after active expiration. | Verified with real child processes. An expired queued item is never sent. Active and shutdown deadlines release the tree. |
 | TS-008 | Link retained originals from the catalog and map modules to native test selections. | Verified. Both original HTML reports, audits and receipts match the accepted index. The matrix matches native test files. |
 | TS-009 | Compile strictly and check promises, types and bindings in each workspace. | Verified on 40 files. Classified 28 native test registrations and clarified bridge shutdown. ESLint moved from 29 to 0 diagnostics. [Extent evidence](../../artifacts/reports/README.md#typescript-quality-reports) |
+| TS-010 | Review Knip findings against runtime, test and tooling entry points. | Removed one dead helper and made five declarations module-local. Retained the `SkipInvocation` extension. [Extent evidence](../../artifacts/reports/README.md#typescript-quality-reports) |
 
 The API component test now proves that the deadline aborts a blocked response body after the headers arrive. A separate budget allows a cold connection in the successful control case.
 
