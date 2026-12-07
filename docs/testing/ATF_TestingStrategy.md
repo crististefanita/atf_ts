@@ -15,6 +15,8 @@ ATF TypeScript verifies the same Practice Shop identities with Playwright and Se
 
 Use the [module and execution map](README.md#test-coverage) for the selection. The local fixture checks the browser contract. Public Shop acceptance requires the explicit Shop selection.
 
+See the [testing guide](ATF_TestingGuide.md) for the matrix and commands.
+
 ## Interpret and retain evidence
 
 Compare `UI_ONLY` observations or correlated `UI_API` exchanges to independent expectations. Pair the original Extent HTML and audit with the native result from the same qualification.

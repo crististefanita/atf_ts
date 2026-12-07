@@ -4,6 +4,8 @@
 
 The [test strategy](ATF_TestingStrategy.md) owns test levels and evidence. This page maps them to the existing selections.
 
+Use the [testing guide](ATF_TestingGuide.md) to choose a level and an executable selection.
+
 Choose the smallest check that can fail for the behavior you expect. The public Shop suite is a separate, explicit selection.
 
 | Check level | What it proves | Selection |
