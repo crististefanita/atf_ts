@@ -4,6 +4,8 @@
 
 [Strategia de testare](ATF_TestingStrategy.md) stabilește nivelurile și dovezile. Această pagină le leagă de selecțiile existente.
 
+Folosește [ghidul de testare](ATF_TestingGuide.md) pentru a alege nivelul și selecția executabilă.
+
 Alege verificarea cea mai restrânsă care poate eșua pentru comportamentul urmărit. Suita Shop publică este o selecție separată și explicită.
 
 | Nivel | Ce demonstrează | Selecție |

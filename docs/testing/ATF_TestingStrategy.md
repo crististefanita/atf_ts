@@ -15,6 +15,8 @@ ATF TypeScript verifică aceleași cazuri Practice Shop cu Playwright și Seleni
 
 Folosește [harta modulelor și a execuției](README.md#test-coverage) pentru selecție. Fixture-ul local verifică relația cu browserul. Acceptarea Shop-ului public cere selecția Shop explicită.
 
+Vezi [ghidul de testare](ATF_TestingGuide.md) pentru matrice și comenzi.
+
 ## Interpretează și păstrează dovezile
 
 Compară observațiile `UI_ONLY` sau schimburile corelate `UI_API` cu așteptările independente. Leagă HTML-ul Extent original și auditul de rezultatul nativ din aceeași calificare.
