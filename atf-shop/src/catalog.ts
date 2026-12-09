@@ -34,6 +34,8 @@ export async function prepareProduct(evidence: ShopEvidence, base: string, setti
   home.push(compare('Navigation display', 'flex', (await ui.observe(by.NAVIGATION)).display));
   home.push(compare('Banner visibility', 'visible', (await ui.observe(by.BANNER)).visibility));
   await evidence.checkpoint('Catalog home structure', home);
+  await evidence.ready('CATEGORIES');
+  await evidence.ready('BRANDS');
   const filters = await evidence.controls(['SORT','PRICE_RANGE','SEARCH','SEARCH_RESET','SEARCH_SUBMIT','CATEGORIES','BRANDS','ECO']);
   const ranges = (await ui.observe(by.PRICE_RANGE)).count;
   filters.push(matches('Price range controls', 'at least two', ranges, ranges >= 2),
