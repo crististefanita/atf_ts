@@ -49,7 +49,11 @@ The pair check reads the original files again and compares case order and busine
 
 `qualify:shop` pins the owner files to a Git commit before the fresh TypeScript build. It checks the compiled JavaScript and reporting bridge before and after the Node selection. [Owner profile](../config/execution-owners.json)
 
-The version 3 native receipt binds the inventories to each original run. Add `--current-source` after `--all` in the pair check to validate both receipts against the checkout and their producing commit.
+The native receipt binds the inventories to the original run. Version 4 also retains `node-test.tap`, the original Node output.
+
+Governance checks that its test points, totals and Extent report match the selection. Archived version 3 receipts remain valid.
+
+Add `--current-source` after `--all` in the pair check to validate both receipts against the checkout and their producing commit.
 
 Use `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` and `ATF_SHOP_ACCOUNT_FILE` for isolated Toolshop. Give each run its own `config/*.local.properties` account file.
 

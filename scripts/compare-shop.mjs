@@ -47,7 +47,7 @@ async function inspect(run) {
     if (!entry) throw new Error('SHOP-PUBLICATION: use the admitted original run directories');
     const result = await inspectQualification(run, selected);
     const lifecycle = JSON.parse(readFileSync(join(run, 'lifecycle.json'), 'utf8'));
-    if (result.receipt.schemaVersion !== 3 || result.receipt.sourceHead !== entry.revision
+    if (![3, 4].includes(result.receipt.schemaVersion) || result.receipt.sourceHead !== entry.revision
       || result.receipt.runId !== entry.id || result.receipt.engine !== entry.engine
       || lifecycle.engine !== entry.engine || lifecycle.invocations.some(row => row.releaseStatus !== 'RELEASED')
       || JSON.stringify(lifecycle.invocations.map(row => row.identity.split('#').at(-1)).sort())
@@ -90,7 +90,8 @@ async function compare(java) {
     finding.rule + ' ' + finding.message + ' Repair hint: ' + finding.hint);
   if (currentSource && !findings.length) {
     for (const { receipt } of [left, right]) {
-      if (receipt.schemaVersion !== 3) throw new Error('REPORT-SOURCE: qualify a new run with a committed execution snapshot.');
+      if (receipt.schemaVersion !== 3 && receipt.schemaVersion !== 4)
+        throw new Error('REPORT-SOURCE: qualify a new run with a committed execution snapshot.');
       executionSource(root, receipt.executionSource);
     }
   }

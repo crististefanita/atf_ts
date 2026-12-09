@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import type { Finding } from './index.js';
 import { measureEvidence, type EvidenceFile } from './evidence-toolkit.js';
+import { matchesNodeTap } from './node-tap.js';
 
 type Engine = 'playwright' | 'selenium';
 type Outcome = 'PASS' | 'FAIL' | 'SKIP';
@@ -25,7 +26,7 @@ export interface ExecutionSource {
   runtimeInputs: Record<string, string>;
 }
 export type NativeReceipt = ReceiptOrigin & ({ schemaVersion: 1 } | { schemaVersion: 2; reportFiles: EvidenceFile[] }
-  | { schemaVersion: 3; reportFiles: EvidenceFile[]; executionSource: ExecutionSource });
+  | { schemaVersion: 3 | 4; reportFiles: EvidenceFile[]; executionSource: ExecutionSource });
 interface Comparison { name: string; expected: string; actual: string; passed: boolean }
 interface Exchange { method: string; url: string; comparisons: Comparison[]; responseBodySha256?: string }
 interface Event {
@@ -78,7 +79,7 @@ export async function inspectQualification(directory: string, expected: readonly
   const html = sha256('extent-report.html');
   const findings: Finding[] = [];
 
-  if (![1, 2, 3].includes(receipt.schemaVersion) || audit.schemaVersion !== 2
+  if (![1, 2, 3, 4].includes(receipt.schemaVersion) || audit.schemaVersion !== 2
     || receipt.runId !== expectedRunId || receipt.runId !== audit.runId
     || !['playwright', 'selenium'].includes(receipt.engine) || receipt.engine !== audit.engine
     || !commit.test(receipt.sourceHead)
@@ -89,13 +90,13 @@ export async function inspectQualification(directory: string, expected: readonly
       'Retain the original report, audit and Node results together. Do not copy a receipt from another run.'));
   }
 
-  if (receipt.schemaVersion === 3 && (!validExecutionSource(receipt.executionSource)
+  if ((receipt.schemaVersion === 3 || receipt.schemaVersion === 4) && (!validExecutionSource(receipt.executionSource)
     || receipt.executionSource.sourceCommit !== receipt.sourceHead)) {
     findings.push(finding('REPORT-SOURCE', receiptPath, 'The execution source receipt lacks the original scoped inventory.',
       'Qualify the native selection again using the committed source and materialized runtime.'));
   }
 
-  if (receipt.schemaVersion === 2 || receipt.schemaVersion === 3) {
+  if (receipt.schemaVersion === 2 || receipt.schemaVersion === 3 || receipt.schemaVersion === 4) {
     const observed = files.filter(file => file.path !== 'native.json'
       && !(file.path === 'qualification-inputs.json' && file.sha256 === qualificationInputSha256));
     const recorded = Array.isArray(receipt.reportFiles)
@@ -103,6 +104,16 @@ export async function inspectQualification(directory: string, expected: readonly
     if (!exactOrder(recorded, observed.map(file => [file.path, file.bytes, file.sha256]))) {
       findings.push(finding('SHOP-REPORT-INVENTORY', receiptPath, 'The retained report file inventory differs from the native receipt.',
         'Restore the original files and remove unrecorded additions. Recheck with the pinned J0 Toolkit.'));
+    }
+  }
+
+  if (receipt.schemaVersion === 4) {
+    const tapPath = join(directory, 'node-test.tap');
+    const recorded = sha256('node-test.tap');
+    const tap = recorded && readFileSync(tapPath);
+    if (!tap || digest(tap) !== recorded || !matchesNodeTap(tap.toString('utf8'), expected.map(row => row.method), receipt.runId)) {
+      findings.push(finding('SHOP-REPORT-TAP', tapPath, 'The original Node TAP differs from the qualified selection or report.',
+        'Retain the native TAP output for this same selection and restore its passing test points and totals.'));
     }
   }
 
@@ -179,8 +190,8 @@ export function compareQualifications(left: QualifiedEvidence, right: QualifiedE
     || !exactOrder(signature(left.audit), signature(right.audit));
   if (different) findings.push(finding('SHOP-REPORT-ENGINE-PARITY', 'native.json', 'The two engines do not own equivalent source, cases, checkpoints and expectations.',
     'Use one source revision and viewport. Preserve business expectations and normalize only the declared per-run API identities.'));
-  if (left.receipt.schemaVersion === 3 || right.receipt.schemaVersion === 3) {
-    const equal = left.receipt.schemaVersion === 3 && right.receipt.schemaVersion === 3
+  if ('executionSource' in left.receipt || 'executionSource' in right.receipt) {
+    const equal = 'executionSource' in left.receipt && 'executionSource' in right.receipt
       && sameInputs(left.receipt.executionSource, right.receipt.executionSource);
     if (!equal) findings.push(finding('REPORT-SOURCE', 'native.json', 'The providers did not use the same materialized execution inputs.',
       'Qualify both providers with the same committed source and native build.'));
