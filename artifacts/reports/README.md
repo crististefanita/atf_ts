@@ -1,5 +1,20 @@
 # Catalogul rapoartelor Extent
 
+<a id="shop-pliers-native-evidence"></a>
+
+## Dovezile Shop pe motoare
+
+Toate cele șase scenarii au trecut pe fiecare motor, cu Pliers din stoc și un cont sintetic nou pentru fiecare rulare.
+
+Ieșirea originală Node în format TAP, rezultatele structurate și raportul Extent aparțin aceleiași selecții.
+
+Verificarea sursei a confirmat că rezultatul provine din codul și mediul de execuție consemnate. [Manifestul rulărilor](shop-pliers-native-evidence/manifest.json)
+
+| Motor | Extent | Dovezi originale |
+| --- | --- | --- |
+| Playwright | [Extent](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/extent-report.html) | [TAP](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/node-test.tap) · [Rezultat Node](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/native.json) |
+| Selenium | [Extent](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/extent-report.html) | [TAP](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/node-test.tap) · [Rezultat Node](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/native.json) |
+
 <a id="shop-pliers-current-source-20261209"></a>
 
 ## Pliers cu dovada sursei de execuție
