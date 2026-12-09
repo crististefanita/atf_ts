@@ -504,3 +504,31 @@ testChanges:
 ```
 
 </details>
+
+## TS-DIRECTORY-COHESION-20261209
+
+```yaml
+testChanges:
+  - id: TS-DIRECTORY-COHESION-20261209-EN
+    status: VERIFIED
+    base: f074df63a874251aebd560159b7785a0007ac719
+    expires: '2027-03-09'
+    reason: Apply the published J0 member-budget mechanism to the existing native TypeScript governance selection.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: 8dbd9e13c19a03ee8c3475f5e2f8ca8595ffc597916279c72af38d8ff78bb60e
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DirectoryCohesion.java
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/MarkdownLinkAudit.java
+      - atf-governance/src/index.ts
+  - id: TS-DIRECTORY-COHESION-20261209-RO
+    status: VERIFIED
+    base: 3eed27f76a606e13bda6d6a7750ba57fa21724a8
+    expires: '2027-03-09'
+    reason: Apply the published J0 member-budget mechanism to the existing native TypeScript governance selection.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    evidenceSha256: da6c3ec9affeb20727275ff3ab8bd453f4795a87d1da07d7b26a1197393cf1ae
+    paths:
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/DirectoryCohesion.java
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/MarkdownLinkAudit.java
+      - atf-governance/src/index.ts
+```

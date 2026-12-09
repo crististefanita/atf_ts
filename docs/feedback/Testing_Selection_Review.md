@@ -30,3 +30,9 @@ testChanges:
 ```
 
 </details>
+
+## TS-DIRECTORY-COHESION-20261209
+
+Selecția Node de guvernanță transmite punții Java rădăcinile surselor din workspace și le verifică prin regula J0 publicată.
+
+Verificarea acceptă arborele intact și respinge al nouălea fișier TypeScript sau a noua intrare de navigare.
