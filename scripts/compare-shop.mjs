@@ -22,10 +22,39 @@ const reports = join(root, 'artifacts', 'reports');
 const catalog = join(reports, 'shop-qualification-20261205.json');
 const accepted = JSON.parse(readFileSync(catalog, 'utf8'));
 const archive = join(realpathSync(reports), 'accepted');
+const qualified = join(realpathSync(reports), 'shop-pliers-20261209');
 const selected = fullSelection ? scenarios : scenarios.filter(row => row.policy !== 'catalog');
 const directories = [playwright, selenium].map(run => realpathSync(resolve(run)));
 
+function qualification() {
+  const manifest = JSON.parse(readFileSync(join(qualified, 'manifest.json'), 'utf8'));
+  if (manifest.schemaVersion !== 1 || !/^[a-f0-9]{40}$/.test(manifest.sourceRevision)
+    || !Array.isArray(manifest.engines) || manifest.engines.map(row => row.name).sort().join(',') !== 'playwright,selenium') {
+    throw new Error('SHOP-PUBLICATION: Restore the declared source revision and both engine records.');
+  }
+  return manifest;
+}
+
 async function inspect(run) {
+  if (dirname(run) === qualified) {
+    const manifest = qualification();
+    const recorded = manifest.engines.find(row => row.name === basename(run));
+    const names = ['audit.json', 'extent-report.html', 'native.json', 'qualification-inputs.json'];
+    if (!fullSelection || !recorded || recorded.passed !== scenarios.length
+      || JSON.stringify(recorded.caseMethods) !== JSON.stringify(scenarios.map(row => row.method))
+      || JSON.stringify(Object.keys(recorded.files).sort()) !== JSON.stringify(names)) {
+      throw new Error('SHOP-PUBLICATION: Use --all and restore the exact six cases and their archived files.');
+    }
+    const native = JSON.parse(readFileSync(join(run, 'native.json'), 'utf8'));
+    const result = await inspectQualification(run, selected, native.runId, recorded.files['qualification-inputs.json']);
+    const inputs = JSON.parse(readFileSync(join(run, 'qualification-inputs.json'), 'utf8'));
+    if (result.files.length !== names.length || result.files.some(file => recorded.files[file.path] !== file.sha256)
+      || result.receipt.sourceHead !== manifest.sourceRevision || result.receipt.engine !== recorded.name
+      || inputs.sourceRevision !== manifest.sourceRevision || inputs.engine !== recorded.name) {
+      throw new Error('SHOP-PUBLICATION: Restore the genuine files, source revision and engine input receipt.');
+    }
+    return result;
+  }
   const archived = accepted.runs.find(row => run === join(archive, row.engine));
   const result = await inspectQualification(run, selected, archived?.runId);
   if (archived && (archived.engine !== result.receipt.engine || JSON.stringify(archived.files) !== JSON.stringify(result.files))) {

@@ -43,7 +43,7 @@ function exactOrder(actual: readonly unknown[], expected: readonly unknown[]): b
 }
 
 export async function inspectQualification(directory: string, expected: readonly ExpectedCase[],
-  expectedRunId = basename(directory)): Promise<QualifiedEvidence> {
+  expectedRunId = basename(directory), qualificationInputSha256?: string): Promise<QualifiedEvidence> {
   const files = await measureEvidence(directory);
   const sha256 = (name: string) => files.find(file => file.path === name)?.sha256;
   const receiptPath = join(directory, 'native.json');
@@ -67,7 +67,8 @@ export async function inspectQualification(directory: string, expected: readonly
   }
 
   if (receipt.schemaVersion === 2) {
-    const observed = files.filter(file => file.path !== 'native.json');
+    const observed = files.filter(file => file.path !== 'native.json'
+      && !(file.path === 'qualification-inputs.json' && file.sha256 === qualificationInputSha256));
     const recorded = Array.isArray(receipt.reportFiles)
       ? receipt.reportFiles.map(file => [file?.path, file?.bytes, file?.sha256]) : [];
     if (!exactOrder(recorded, observed.map(file => [file.path, file.bytes, file.sha256]))) {

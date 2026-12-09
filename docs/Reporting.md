@@ -15,6 +15,12 @@ Eșecul pregătirii browserului rămâne terminal, fără un pas de business inv
 
 Rulările noi rezervă un director unic `<engine>-<uuid>` în destinația configurată. Rapoartele Shop acceptate folosesc directorul stabil al motorului, iar recipisele păstrează ID-urile istorice.
 
+Adaptorul Node scrie în `lifecycle.json` duratele monotone pentru achiziție, pregătire și eliberare. Înregistrează și timpul pentru deschiderea și închiderea raportului.
+
+Omiterea din corp păstrează verdictul nativ. Omiterea cerută în setup devine eșec și păstrează cauza originală.
+
+Comenzile implicite de test și guvernanță verifică offline [dosarul Pliers](../artifacts/reports/shop-pliers-20261209/manifest.json), inclusiv identitățile native, revizia sursei, amprentele fișierelor și publicatorul Extent original.
+
 - [Contractul de transport tipizat](../atf-reporting/src/index.ts)
 - [Structura artefactelor](../artifacts/reports/README.md)
 

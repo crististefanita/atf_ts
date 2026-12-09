@@ -28,7 +28,7 @@ Alege verificarea cea mai restrânsă care poate eșua pentru comportamentul urm
 | [atf-playwright](../../atf-playwright/README.md) | — | — | — |
 | [atf-selenium](../../atf-selenium/README.md) | — | — | — |
 | [atf-reporting](../../atf-reporting/README.md) | ✓ | — | — |
-| [atf-node](../../atf-node/README.md) | — | ✓ | — |
+| [atf-node](../../atf-node/README.md) | ✓ | ✓ | — |
 | [atf-shop-contracts](../../atf-shop-contracts/README.md) | ✓ | — | — |
 | [atf-shop](../../atf-shop/README.md) | ✓ | — | ✓ |
 | [atf-rag](../../atf-rag/README.md) | ✓ | — | — |
