@@ -63,6 +63,14 @@ test('pairs original engine results while normalizing only approved generated id
   assert.ok(compareQualifications(one, otherSource).some(row => row.rule === 'SHOP-REPORT-ENGINE-PARITY'));
 }));
 
+test('a purchase receipt cannot qualify a selection that includes catalog', () => fixture(async root => {
+  const path = evidence(root, 'playwright', productA);
+  const catalog = { testClass: 'CatalogUiIT', method: 'selectedProductKeepsItsIdentityOnTheDetailPage',
+    title: 'Selected product keeps its identity on the detail page', policy: 'catalog' };
+  assert.deepEqual((await inspectQualification(path, scenarios)).findings, []);
+  assert.ok((await inspectQualification(path, [catalog, ...scenarios])).findings.some(row => row.rule === 'SHOP-REPORT-SELECTION'));
+}));
+
 test('rejects a stale report, a native skip and a missing browser release', () => fixture(async root => {
   const path = evidence(root, 'playwright', productA, { skip: true, release: false });
   writeFileSync(join(path, 'extent-report.html'), '<main>Different report</main>');
