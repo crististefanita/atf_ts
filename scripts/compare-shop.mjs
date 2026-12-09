@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { createReadStream, lstatSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { compareQualifications, inspectQualification, measureEvidence } from '@atf-ts/governance';
+import { compareQualifications, executionSource, inspectQualification, measureEvidence } from '@atf-ts/governance';
 import { projectRoot } from '@atf-ts/core';
 import { pauseCapturedReview, resumeCapturedReview } from '@atf-ts/rag';
 import { inspectPublishedExtent, publicationVerifierPaths, resolvePublicationVerifier } from '@atf-ts/reporting';
@@ -10,11 +10,13 @@ import { scenarios } from '@atf-ts/shop';
 
 const [playwright, selenium, ...options] = process.argv.slice(2);
 const fullSelection = options[0] === '--all';
-const [mode, checkpoint, question, ...extra] = fullSelection ? options.slice(1) : options;
-if (!playwright || !selenium || extra.length || (fullSelection && (mode === '--pause' || mode === '--resume'))
+const comparison = fullSelection ? options.slice(1) : options;
+const currentSource = comparison[0] === '--current-source';
+const [mode, checkpoint, question, ...extra] = currentSource ? comparison.slice(1) : comparison;
+if (!playwright || !selenium || extra.length || ((fullSelection || currentSource) && (mode === '--pause' || mode === '--resume'))
   || ((mode === '--pause' || mode === '--resume') ? !checkpoint || (mode === '--pause' ? !question : !!question)
     : (mode !== undefined && mode !== '--json') || checkpoint !== undefined)) {
-  throw new Error('Supply both engine directories and optionally --all and --json. Use --pause or --resume with the archived purchase cohort.');
+  throw new Error('Supply both engine directories and optionally --all, --current-source and --json. Use --pause or --resume with the archived purchase cohort.');
 }
 
 const root = projectRoot();
@@ -68,6 +70,12 @@ async function compare(java) {
   const right = await inspect(directories[1]);
   const findings = compareQualifications(left, right).map(finding =>
     finding.rule + ' ' + finding.message + ' Repair hint: ' + finding.hint);
+  if (currentSource && !findings.length) {
+    for (const { receipt } of [left, right]) {
+      if (receipt.schemaVersion !== 3) throw new Error('REPORT-SOURCE: qualify a new run with a committed execution snapshot.');
+      executionSource(root, receipt.executionSource);
+    }
+  }
   if (!findings.length) findings.push(...directories.flatMap(run => inspectPublishedExtent(root, run, java)));
   return { findings, runs: [left, right] };
 }

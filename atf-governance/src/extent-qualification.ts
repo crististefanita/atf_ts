@@ -17,7 +17,15 @@ interface ReceiptOrigin {
   htmlSha256: string;
   auditSha256: string;
 }
-export type NativeReceipt = ReceiptOrigin & ({ schemaVersion: 1 } | { schemaVersion: 2; reportFiles: EvidenceFile[] });
+export interface ExecutionSource {
+  inputPolicy: 'selected-owner-inputs-v2';
+  sourceCommit: string;
+  selection: 'shop';
+  sourceInputs: Record<string, string>;
+  runtimeInputs: Record<string, string>;
+}
+export type NativeReceipt = ReceiptOrigin & ({ schemaVersion: 1 } | { schemaVersion: 2; reportFiles: EvidenceFile[] }
+  | { schemaVersion: 3; reportFiles: EvidenceFile[]; executionSource: ExecutionSource });
 interface Comparison { name: string; expected: string; actual: string; passed: boolean }
 interface Exchange { method: string; url: string; comparisons: Comparison[]; responseBodySha256?: string }
 interface Event {
@@ -33,7 +41,22 @@ export interface QualifiedEvidence { receipt: NativeReceipt; audit: Audit; files
 
 const digest = (data: Uint8Array) => createHash('sha256').update(data).digest('hex');
 const hash = /^[\da-f]{64}$/;
+const commit = /^[a-f0-9]{40,64}$/;
 const identity = (row: Pick<AuditCase, 'testClass' | 'method' | 'title'>) => [row.testClass, row.method, row.title];
+
+export function validExecutionSource(candidate: unknown, sourceOnly = false): candidate is ExecutionSource {
+  if (!candidate || typeof candidate !== 'object') return false;
+  const value = candidate as Partial<ExecutionSource>;
+  return value.inputPolicy === 'selected-owner-inputs-v2' && value.selection === 'shop'
+    && typeof value.sourceCommit === 'string' && commit.test(value.sourceCommit)
+    && [value.sourceInputs, value.runtimeInputs].every((inventory, index) => {
+      if (!inventory || typeof inventory !== 'object' || Array.isArray(inventory)) return false;
+      const entries = Object.entries(inventory);
+      return (entries.length > 0 || sourceOnly && index === 1) && entries.every(([path, digest]) => !/[\\:]/.test(path)
+        && path.split('/').every(part => part && part !== '.' && part !== '..')
+        && typeof digest === 'string' && hash.test(digest));
+    });
+}
 
 function finding(rule: string, path: string, message: string, hint: string): Finding {
   return { rule, path, message, hint };
@@ -55,10 +78,10 @@ export async function inspectQualification(directory: string, expected: readonly
   const html = sha256('extent-report.html');
   const findings: Finding[] = [];
 
-  if (![1, 2].includes(receipt.schemaVersion) || audit.schemaVersion !== 2
+  if (![1, 2, 3].includes(receipt.schemaVersion) || audit.schemaVersion !== 2
     || receipt.runId !== expectedRunId || receipt.runId !== audit.runId
     || !['playwright', 'selenium'].includes(receipt.engine) || receipt.engine !== audit.engine
-    || !/^[a-f0-9]{40,64}$/.test(receipt.sourceHead)
+    || !commit.test(receipt.sourceHead)
     || digest(rawReceipt) !== sha256('native.json') || digest(rawAudit) !== sha256('audit.json')
     || receipt.auditSha256 !== sha256('audit.json') || !html || receipt.htmlSha256 !== html || audit.htmlSha256 !== html
     || !Number.isInteger(audit.viewportWidth) || !Number.isInteger(audit.viewportHeight)) {
@@ -66,7 +89,13 @@ export async function inspectQualification(directory: string, expected: readonly
       'Retain the original report, audit and Node results together. Do not copy a receipt from another run.'));
   }
 
-  if (receipt.schemaVersion === 2) {
+  if (receipt.schemaVersion === 3 && (!validExecutionSource(receipt.executionSource)
+    || receipt.executionSource.sourceCommit !== receipt.sourceHead)) {
+    findings.push(finding('REPORT-SOURCE', receiptPath, 'The execution source receipt lacks the original scoped inventory.',
+      'Qualify the native selection again using the committed source and materialized runtime.'));
+  }
+
+  if (receipt.schemaVersion === 2 || receipt.schemaVersion === 3) {
     const observed = files.filter(file => file.path !== 'native.json'
       && !(file.path === 'qualification-inputs.json' && file.sha256 === qualificationInputSha256));
     const recorded = Array.isArray(receipt.reportFiles)
@@ -150,5 +179,17 @@ export function compareQualifications(left: QualifiedEvidence, right: QualifiedE
     || !exactOrder(signature(left.audit), signature(right.audit));
   if (different) findings.push(finding('SHOP-REPORT-ENGINE-PARITY', 'native.json', 'The two engines do not own equivalent source, cases, checkpoints and expectations.',
     'Use one source revision and viewport. Preserve business expectations and normalize only the declared per-run API identities.'));
+  if (left.receipt.schemaVersion === 3 || right.receipt.schemaVersion === 3) {
+    const equal = left.receipt.schemaVersion === 3 && right.receipt.schemaVersion === 3
+      && sameInputs(left.receipt.executionSource, right.receipt.executionSource);
+    if (!equal) findings.push(finding('REPORT-SOURCE', 'native.json', 'The providers did not use the same materialized execution inputs.',
+      'Qualify both providers with the same committed source and native build.'));
+  }
   return findings;
+}
+
+function sameInputs(left: ExecutionSource, right: ExecutionSource): boolean {
+  const entries = (inventory: Record<string, string>) => Object.entries(inventory).sort();
+  return exactOrder(entries(left.sourceInputs), entries(right.sourceInputs))
+    && exactOrder(entries(left.runtimeInputs), entries(right.runtimeInputs));
 }

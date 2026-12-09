@@ -1,0 +1,133 @@
+{
+  "files": [
+    ".gitattributes",
+    "package.json",
+    "package-lock.json",
+    "tsconfig.base.json",
+    "tsconfig.json",
+    "config/atf.properties",
+    "config/practice-shop.properties",
+    "scripts/qualify-shop.mjs",
+    "scripts/shop-native-reporter.mjs",
+    "atf-reporting/bridge/pom.xml",
+    "atf-api/package.json",
+    "atf-api/tsconfig.json",
+    "atf-core/package.json",
+    "atf-core/tsconfig.json",
+    "atf-governance/package.json",
+    "atf-governance/tsconfig.json",
+    "atf-node/package.json",
+    "atf-node/tsconfig.json",
+    "atf-playwright/package.json",
+    "atf-playwright/tsconfig.json",
+    "atf-reporting/package.json",
+    "atf-reporting/tsconfig.json",
+    "atf-selenium/package.json",
+    "atf-selenium/tsconfig.json",
+    "atf-shop/package.json",
+    "atf-shop/tsconfig.json",
+    "atf-shop-contracts/package.json",
+    "atf-shop-contracts/tsconfig.json",
+    "atf-ui/package.json",
+    "atf-ui/tsconfig.json"
+  ],
+  "trees": {
+    "atf-api/src": [
+      ".ts",
+      ".json"
+    ],
+    "atf-core/src": [
+      ".ts",
+      ".json"
+    ],
+    "atf-governance/src": [
+      ".ts",
+      ".json"
+    ],
+    "atf-node/src": [
+      ".ts",
+      ".json"
+    ],
+    "atf-playwright/src": [
+      ".ts",
+      ".json"
+    ],
+    "atf-reporting/src": [
+      ".ts",
+      ".json"
+    ],
+    "atf-selenium/src": [
+      ".ts",
+      ".json"
+    ],
+    "atf-shop/src": [
+      ".ts",
+      ".json"
+    ],
+    "atf-shop-contracts/src": [
+      ".ts",
+      ".json"
+    ],
+    "atf-ui/src": [
+      ".ts",
+      ".json"
+    ],
+    "atf-reporting/bridge/src": [
+      ".java",
+      ".xml"
+    ],
+    "lib": [
+      ".jar",
+      ".pom",
+      ".json",
+      ".zip",
+      ".mjs"
+    ]
+  },
+  "selections": {
+    "shop": [
+      "atf-shop/test/shop.e2e.ts"
+    ]
+  },
+  "runtimeFiles": [
+    "atf-shop/dist/test/shop.e2e.js"
+  ],
+  "runtimeTrees": {
+    "atf-api/dist/src": [
+      ".js"
+    ],
+    "atf-core/dist/src": [
+      ".js"
+    ],
+    "atf-governance/dist/src": [
+      ".js"
+    ],
+    "atf-node/dist/src": [
+      ".js"
+    ],
+    "atf-playwright/dist/src": [
+      ".js"
+    ],
+    "atf-reporting/dist/src": [
+      ".js"
+    ],
+    "atf-selenium/dist/src": [
+      ".js"
+    ],
+    "atf-shop/dist/src": [
+      ".js"
+    ],
+    "atf-shop-contracts/dist/src": [
+      ".js"
+    ],
+    "atf-ui/dist/src": [
+      ".js"
+    ],
+    "atf-reporting/bridge/target/classes": [
+      ".class"
+    ],
+    "atf-reporting/bridge/target/lib": [
+      ".jar"
+    ]
+  }
+}

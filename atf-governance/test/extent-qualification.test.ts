@@ -93,6 +93,15 @@ test('binds the shared report inventory to the original native verdict and refus
   assert.deepEqual(original.files.find(file => file.path === 'diagnostic.txt'),
     { path: 'diagnostic.txt', bytes: 4, sha256: fingerprint('kept') });
 
+  const source = { inputPolicy: 'selected-owner-inputs-v2', selection: 'shop', sourceCommit: legacy.sourceHead,
+    sourceInputs: { 'src/shop.ts': fingerprint('committed') }, runtimeInputs: { 'dist/shop.js': fingerprint('build') } };
+  writeFileSync(receiptPath, JSON.stringify({ ...legacy, schemaVersion: 3, reportFiles, executionSource: source }));
+  assert.deepEqual((await inspectQualification(path, scenarios)).findings, []);
+  writeFileSync(receiptPath, JSON.stringify({ ...legacy, schemaVersion: 3, reportFiles,
+    executionSource: { ...source, runtimeInputs: {} } }));
+  assert.ok((await inspectQualification(path, scenarios)).findings.some(row => row.rule === 'REPORT-SOURCE'));
+  writeFileSync(receiptPath, JSON.stringify({ ...legacy, schemaVersion: 2, reportFiles }));
+
   const refusesInventory = async () => {
     const result = await inspectQualification(path, scenarios);
     assert.ok(result.findings.some(row => row.rule === 'SHOP-REPORT-INVENTORY' && row.hint.includes('original files')));

@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { delimiter, join, relative, resolve } from 'node:path';
 import { projectRoot } from '@atf-ts/core';
 import { assertEvidenceToolkitPins } from './evidence-toolkit.js';
+import { validExecutionSource, type ExecutionSource } from './extent-qualification.js';
 
 export { measureEvidence } from './evidence-toolkit.js';
 export * from './extent-qualification.js';
@@ -47,6 +48,14 @@ function bridge(entry: string, input: unknown, owner: string): unknown {
   const output = spawnBridge(entry, owner, [], JSON.stringify(input) + '\n');
   if (output.status !== 0) throw new Error('Java governance bridge failed. Build it with npm run build:bridges.\n' + output.stderr.trim());
   return JSON.parse(output.stdout) as unknown;
+}
+
+export function executionSource(root = projectRoot(), expected?: ExecutionSource,
+  stage: 'sources' | 'after-build' | 'run' = 'run'): ExecutionSource {
+  const sourceOnly = stage === 'sources';
+  const snapshot = bridge('SourceInputAudit', { root, selection: 'shop', expected, sourceOnly, afterBuild: stage === 'after-build' }, root);
+  if (!validExecutionSource(snapshot, sourceOnly)) throw new Error('REPORT-SOURCE: the bridge returned an invalid source snapshot.');
+  return snapshot;
 }
 
 export function auditTestChanges(base: string, receipts = '-', root = projectRoot(), owner = projectRoot()) {
