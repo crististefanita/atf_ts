@@ -81,6 +81,11 @@ export async function executeBrowserCase(
           throw failure;
         } finally { timing.releaseMillis = performance.now() - started; }
         if (timing.releaseStatus === 'RELEASED') await owned.released(claimed.description);
+        if (timing.releaseStatus === 'DEFERRED' && !primary) {
+          const failure = new Error('Browser release is waiting for an active operation');
+          primary = failure;
+          await attempt(() => owned.failure('Browser cleanup is incomplete', failure));
+        }
       });
     }
     await attempt(async () => {

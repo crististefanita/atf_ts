@@ -54,3 +54,7 @@ Dovada nativă versiunea 3 leagă inventarele de fiecare rulare originală. Adau
 Pentru Toolshop izolat, setează `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` și `ATF_SHOP_ACCOUNT_FILE`. Folosește câte un fișier `config/*.local.properties` pentru contul fiecărei rulări.
 
 Pentru a verifica sursa unei rulări arhivate, folosește commitul producător din manifest și reconstruiește artefactele de execuție declarate. Păstrează raportul sub identificatorul de rulare consemnat.
+
+`npm run test:governance` verifică dosarul Shop publicat. Pentru un dosar arhivat, rulează `node scripts/compare-shop.mjs --catalog <dosar>`.
+
+Catalogul leagă fișierele originale, revizia producătoare și eliberarea browserului de verdictele Node și de Extent. O eliberare amânată a browserului produce un eșec nativ.

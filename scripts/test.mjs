@@ -14,6 +14,7 @@ for (const module of readdirSync(root).filter(name => /^atf-[a-z-]+$/.test(name)
   if (existsSync(dir)) for (const name of readdirSync(dir).filter(name => name.endsWith(suffix))) tests.push(join(dir, name));
 }
 if (!tests.length) throw new Error('No compiled files for ' + mode + '. Run the TypeScript build first.');
+if (mode === '--default' || mode === '--governance') tests.push(join(root, 'scripts', 'shop-cohort.test.mjs'));
 const result = spawnSync(process.execPath, ['--test', '--test-concurrency=1', ...tests], { cwd: root, stdio: 'inherit' });
 if (result.error) throw result.error;
 if (result.status === 0 && (mode === '--default' || mode === '--governance')) {
@@ -21,6 +22,10 @@ if (result.status === 0 && (mode === '--default' || mode === '--governance')) {
   const catalog = spawnSync(process.execPath, [join(root, 'scripts', 'compare-shop.mjs'),
     join(cohort, 'playwright'), join(cohort, 'selenium'), '--all'], { cwd: root, stdio: 'inherit' });
   if (catalog.error) throw catalog.error;
-  process.exit(catalog.status ?? 1);
+  if (catalog.status !== 0) process.exit(catalog.status ?? 1);
+  const qualified = spawnSync(process.execPath, [join(root, 'scripts', 'compare-shop.mjs'), '--catalog',
+    join(root, 'artifacts', 'reports', 'shop-pliers-current-source-20261209')], { cwd: root, stdio: 'inherit' });
+  if (qualified.error) throw qualified.error;
+  process.exit(qualified.status ?? 1);
 }
 process.exit(result.status ?? 1);
