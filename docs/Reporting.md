@@ -54,3 +54,7 @@ The version 3 native receipt binds the inventories to each original run. Add `--
 Use `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` and `ATF_SHOP_ACCOUNT_FILE` for isolated Toolshop. Give each run its own `config/*.local.properties` account file.
 
 To verify an archived run against its source, use the producing commit from the manifest and materialize the runtime inputs declared by its receipt. Keep the archived report under the recorded run ID.
+
+`npm run test:governance` checks the published Shop cohort. For a retained cohort directory, run `node scripts/compare-shop.mjs --catalog <cohort>`.
+
+The catalog ties the original files, source revision and completed browser release to the native Node verdicts and Extent. A pending browser release causes a native failure.

@@ -7,8 +7,12 @@ import { projectRoot } from '@atf-ts/core';
 import { pauseCapturedReview, resumeCapturedReview } from '@atf-ts/rag';
 import { inspectPublishedExtent, publicationVerifierPaths, resolvePublicationVerifier } from '@atf-ts/reporting';
 import { scenarios } from '@atf-ts/shop';
+import { inspectShopCohort } from './shop-cohort.mjs';
 
-const [playwright, selenium, ...options] = process.argv.slice(2);
+const argumentsGiven = process.argv.slice(2);
+const admitted = argumentsGiven[0] === '--catalog' && argumentsGiven.length === 2
+  ? await inspectShopCohort(resolve(argumentsGiven[1]), scenarios.map(row => row.method)) : undefined;
+const [playwright, selenium, ...options] = admitted ? [...admitted.map(row => row.report), '--all'] : argumentsGiven;
 const fullSelection = options[0] === '--all';
 const comparison = fullSelection ? options.slice(1) : options;
 const currentSource = comparison[0] === '--current-source';
@@ -16,7 +20,7 @@ const [mode, checkpoint, question, ...extra] = currentSource ? comparison.slice(
 if (!playwright || !selenium || extra.length || ((fullSelection || currentSource) && (mode === '--pause' || mode === '--resume'))
   || ((mode === '--pause' || mode === '--resume') ? !checkpoint || (mode === '--pause' ? !question : !!question)
     : (mode !== undefined && mode !== '--json') || checkpoint !== undefined)) {
-  throw new Error('Supply both engine directories and optionally --all, --current-source and --json. Use --pause or --resume with the archived purchase cohort.');
+  throw new Error('Use --catalog DIRECTORY for a published cohort, or supply both run directories and optionally --all, --current-source and --json. Use --pause or --resume with the archived purchase cohort.');
 }
 
 const root = projectRoot();
@@ -38,6 +42,20 @@ function qualification() {
 }
 
 async function inspect(run) {
+  if (admitted) {
+    const entry = admitted.find(row => row.report === run);
+    if (!entry) throw new Error('SHOP-PUBLICATION: use the admitted original run directories');
+    const result = await inspectQualification(run, selected);
+    const lifecycle = JSON.parse(readFileSync(join(run, 'lifecycle.json'), 'utf8'));
+    if (result.receipt.schemaVersion !== 3 || result.receipt.sourceHead !== entry.revision
+      || result.receipt.runId !== entry.id || result.receipt.engine !== entry.engine
+      || lifecycle.engine !== entry.engine || lifecycle.invocations.some(row => row.releaseStatus !== 'RELEASED')
+      || JSON.stringify(lifecycle.invocations.map(row => row.identity.split('#').at(-1)).sort())
+        !== JSON.stringify(selected.map(row => row.method).sort())) {
+      throw new Error('SHOP-PUBLICATION: the native verdict belongs to another run or source revision');
+    }
+    return result;
+  }
   if (dirname(run) === qualified) {
     const manifest = qualification();
     const recorded = manifest.engines.find(row => row.name === basename(run));
