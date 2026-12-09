@@ -28,7 +28,7 @@ Choose the smallest check that can fail for the behavior you expect. The public 
 | [atf-playwright](../../atf-playwright/README.md) | — | — | — |
 | [atf-selenium](../../atf-selenium/README.md) | — | — | — |
 | [atf-reporting](../../atf-reporting/README.md) | ✓ | — | — |
-| [atf-node](../../atf-node/README.md) | — | ✓ | — |
+| [atf-node](../../atf-node/README.md) | ✓ | ✓ | — |
 | [atf-shop-contracts](../../atf-shop-contracts/README.md) | ✓ | — | — |
 | [atf-shop](../../atf-shop/README.md) | ✓ | — | ✓ |
 | [atf-rag](../../atf-rag/README.md) | ✓ | — | — |

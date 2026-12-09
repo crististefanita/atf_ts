@@ -2,7 +2,7 @@ import { openPlaywright } from '@atf-ts/playwright';
 import { openSelenium } from '@atf-ts/selenium';
 import { suppress, toError } from '@atf-ts/core';
 import type { Outcome, RunConfiguration } from '@atf-ts/core';
-import type { CaseIdentity, ReportRun } from '@atf-ts/reporting';
+import type { CaseIdentity, InvocationTiming, ReportRun } from '@atf-ts/reporting';
 import { openBrowser, UiActions } from '@atf-ts/ui';
 import type { UiProvider } from '@atf-ts/ui';
 
@@ -23,6 +23,10 @@ export async function executeBrowserCase(
   engines: Readonly<typeof providers> = providers
 ): Promise<Outcome> {
   const owned = await report.openCase(invocation);
+  const timing: InvocationTiming = {
+    identity: invocation.testPackage + '.' + invocation.testClass + '#' + invocation.method,
+    acquireMillis: 0, prepareMillis: 0, releaseMillis: 0, releaseStatus: 'NOT_ACQUIRED'
+  };
   let browser: Awaited<ReturnType<UiProvider>> | undefined;
   let ui: UiActions | undefined;
   let primary: Error | undefined;
@@ -32,21 +36,27 @@ export async function executeBrowserCase(
     try { await operation(); }
     catch (failure) { if (primary) suppress(primary, failure); else primary = toError(failure); }
   };
+  let started = performance.now();
   try {
-    browser = await openBrowser(configuration, engines);
-    ui = new UiActions(browser, observation => owned.accept(observation), configuration.timeoutMs);
-    await owned.beginPreparation(browser.description);
-    await invocation.prepare?.(ui);
-    await owned.completePreparation();
+    try { browser = await openBrowser(configuration, engines); }
+    finally { timing.acquireMillis = performance.now() - started; }
+    started = performance.now();
+    try {
+      ui = new UiActions(browser, observation => owned.accept(observation), configuration.timeoutMs);
+      await owned.beginPreparation(browser.description);
+      await invocation.prepare?.(ui);
+      await owned.completePreparation();
+    } finally { timing.prepareMillis = performance.now() - started; }
     inBody = true;
     await invocation.run(ui);
   } catch (failure) {
-    if (failure instanceof SkipInvocation) {
+    if (failure instanceof SkipInvocation && inBody) {
       requested = 'SKIP';
       await attempt(() => owned.skip(failure.message));
     } else {
       requested = 'FAIL';
-      const original = toError(failure);
+      const original = failure instanceof SkipInvocation
+        ? new Error('Setup cannot skip the Node invocation: ' + failure.message, { cause: failure }) : toError(failure);
       primary = original;
       let screenshot: Uint8Array | undefined;
       await attempt(async () => { screenshot = await ui?.captureFailureImage(); });
@@ -54,21 +64,30 @@ export async function executeBrowserCase(
     }
   } finally {
     await attempt(() => owned.cleanup(primary ? 'FAIL' : requested));
-    if (browser && ui) {
+    if (browser) {
       const claimed = browser;
       const actions = ui;
       await attempt(async () => {
-        if (await actions.release(failure => process.emitWarning(toError(failure))))
-          await owned.released(claimed.description);
+        started = performance.now();
+        try {
+          if (actions)
+            timing.releaseStatus = await actions.release(failure => process.emitWarning(toError(failure))) ? 'RELEASED' : 'DEFERRED';
+          else {
+            await claimed.close();
+            timing.releaseStatus = 'RELEASED';
+          }
+        } catch (failure) {
+          timing.releaseStatus = 'FAILED';
+          throw failure;
+        } finally { timing.releaseMillis = performance.now() - started; }
+        if (timing.releaseStatus === 'RELEASED') await owned.released(claimed.description);
       });
-    } else if (browser) {
-      const acquired = browser;
-      await attempt(() => acquired.close());
     }
     await attempt(async () => {
       const verdict = await owned.finish(primary ? 'FAIL' : requested);
       if (verdict === 'FAIL' && !primary) throw new Error('Reporting rejected a missing or failed independent comparison.');
     });
+    report.recordLifecycle(timing);
   }
   if (primary) throw primary;
   return requested;

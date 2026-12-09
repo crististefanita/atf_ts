@@ -15,6 +15,12 @@ Browser setup failure remains terminal without an invented business step. The re
 
 New runs reserve a unique `<engine>-<uuid>` directory inside the configured output. Accepted Shop reports use the stable engine directory, with historical IDs preserved in their original receipts.
 
+The Node adapter writes monotonic acquisition, preparation and release durations to `lifecycle.json`. It also records elapsed time to open and close the report.
+
+A skip from the body remains a native skip. A skip requested during setup becomes a failure with its original cause.
+
+The default test and governance commands verify the retained [Pliers cohort](../artifacts/reports/shop-pliers-20261209/manifest.json) offline, including native case identities, the source revision, file digests and the original Extent publisher.
+
 - [Typed transport contract](../atf-reporting/src/index.ts)
 - [Artifact layout](../artifacts/reports/README.md)
 
