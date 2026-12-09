@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "engine": "selenium",
+  "clock": "performance.now",
+  "reportOpenMillis": 6479.572900000001,
+  "reportCloseMillis": 24875.849699999904,
+  "invocations": [
+    {
+      "identity": "atf.shop.CatalogUiIT#selectedProductKeepsItsIdentityOnTheDetailPage",
+      "acquireMillis": 6353.736000000001,
+      "prepareMillis": 255.75840000000244,
+      "releaseMillis": 24212.1429,
+      "releaseStatus": "RELEASED"
+    },
+    {
+      "identity": "atf.shop.ShopPurchaseUiIT#configuredGuestCanCompletePurchase",
+      "acquireMillis": 4885.398799999995,
+      "prepareMillis": 382.54759999999806,
+      "releaseMillis": 60046.020699999994,
+      "releaseStatus": "RELEASED"
+    },
+    {
+      "identity": "atf.shop.ShopUiOnlyPurchaseUiIT#configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+      "acquireMillis": 3715.6524999999674,
+      "prepareMillis": 97.81890000001295,
+      "releaseMillis": 60034.504399999976,
+      "releaseStatus": "RELEASED"
+    },
+    {
+      "identity": "atf.shop.ShopSingleFlowUiIT#configuredGuestCompletesOneUiOnlyFlow",
+      "acquireMillis": 29241.046399999992,
+      "prepareMillis": 446.70590000000084,
+      "releaseMillis": 60140.548100000015,
+      "releaseStatus": "RELEASED"
+    },
+    {
+      "identity": "atf.shop.ShopNewAccountUiIT#newAccountCanCompletePurchase",
+      "acquireMillis": 10124.879899999942,
+      "prepareMillis": 102586.70110000006,
+      "releaseMillis": 11076.180700000026,
+      "releaseStatus": "RELEASED"
+    },
+    {
+      "identity": "atf.shop.ShopAuthenticatedUiIT#existingAccountCanCompletePurchase",
+      "acquireMillis": 8785.549400000018,
+      "prepareMillis": 37537.20120000013,
+      "releaseMillis": 60148.58250000002,
+      "releaseStatus": "RELEASED"
+    }
+  ]
+}

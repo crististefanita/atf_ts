@@ -50,3 +50,7 @@ Verificarea perechii recitește fișierele originale și compară ordinea cazuri
 `qualify:shop` leagă fișierele declarate de un commit Git înaintea recompilării TypeScript. Verifică JavaScript-ul compilat și puntea de raportare înainte și după selecția Node. [Profilul de sursă](../config/execution-owners.json)
 
 Dovada nativă versiunea 3 leagă inventarele de fiecare rulare originală. Adaugă `--current-source` după `--all` la verificarea perechii pentru confruntarea ambelor rapoarte cu fișierele curente și commitul producător.
+
+Pentru Toolshop izolat, setează `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` și `ATF_SHOP_ACCOUNT_FILE`. Folosește câte un fișier `config/*.local.properties` pentru contul fiecărei rulări.
+
+Pentru a verifica sursa unei rulări arhivate, folosește commitul producător din manifest și reconstruiește artefactele de execuție declarate. Păstrează raportul sub identificatorul de rulare consemnat.

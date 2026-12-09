@@ -1,10 +1,23 @@
 # Catalogul rapoartelor Extent
 
+<a id="shop-pliers-current-source-20261209"></a>
+
+## Pliers cu dovada sursei de execuție
+
+Cele șase scenarii Shop existente au trecut pe fiecare motor pentru revizia `f9c2524`. Calificarea a folosit două produse Pliers din stoc și un cont sintetic nou per rulare.
+
+Verificarea `--current-source` a confirmat sursa și artefactele de execuție. [Manifestul și amprentele fișierelor](shop-pliers-current-source-20261209/manifest.json)
+
+| Motor | Extent | Rezultat nativ și dovada sursei |
+|---|---|---|
+| Playwright | [Extent](shop-pliers-current-source-20261209/playwright/playwright-c4fdec49-5608-4b9f-aaaa-37e3c50380e2/extent-report.html) | [Node](shop-pliers-current-source-20261209/playwright/playwright-c4fdec49-5608-4b9f-aaaa-37e3c50380e2/native.json) |
+| Selenium | [Extent](shop-pliers-current-source-20261209/selenium/selenium-b9f28909-f260-4bdd-90a7-a9a4c1aa70c2/extent-report.html) | [Node](shop-pliers-current-source-20261209/selenium/selenium-b9f28909-f260-4bdd-90a7-a9a4c1aa70c2/native.json) |
+
 <a id="shop-pliers-20261209"></a>
 
 ## Șase scenarii Shop pe Playwright și Selenium
 
-Rularea din 9 decembrie 2026 a trecut 6/6 pe fiecare motor pe revizia `2f416c1`. Fiecare rulare a folosit două produse Pliers din stoc și un cont sintetic proaspăt în instanța izolată Toolshop Sprint 5.
+Calificarea Pliers arhivată a trecut 6/6 pe fiecare motor la revizia `2f416c1`. Fiecare rulare a folosit două produse Pliers din stoc și un cont sintetic nou în instanța izolată Toolshop.
 
 [Manifestul](shop-pliers-20261209/manifest.json) leagă fișierele originale, revizia și datele de intrare.
 
