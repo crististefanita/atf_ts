@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { projectRoot } from '@atf-ts/core';
 import { compareQualifications, inspectQualification, measureEvidence, type NativeReceipt } from '../src/index.js';
 
@@ -61,6 +63,45 @@ test('pairs original engine results while normalizing only approved generated id
   assert.ok(compareQualifications(one, otherAmount).some(row => row.rule === 'SHOP-REPORT-ENGINE-PARITY'));
   const otherSource = await inspectQualification(evidence(root, 'selenium', productB, { source: '3'.repeat(40) }), scenarios);
   assert.ok(compareQualifications(one, otherSource).some(row => row.rule === 'SHOP-REPORT-ENGINE-PARITY'));
+}));
+
+test('admits original Node TAP only when its test points and report match', () => fixture(async root => {
+  const run = evidence(root, 'playwright', productA);
+  const fixturePath = join(root, 'node-selection.mjs');
+  writeFileSync(fixturePath, [
+    "import { after, test } from 'node:test';",
+    `after(() => process.stdout.write(${JSON.stringify('Extent: ' + join(run, 'extent-report.html') + '\n')}));`,
+    `test(${JSON.stringify(scenarios[0]!.method)}, () => {});`
+  ].join('\n'));
+  const tapPath = join(run, 'node-test.tap');
+  const nativePath = join(root, 'node-reporter.json');
+  const reporter = pathToFileURL(join(projectRoot(), 'scripts', 'shop-native-reporter.mjs')).href;
+  const env = { ...process.env };
+  delete env.NODE_TEST_CONTEXT;
+  const native = spawnSync(process.execPath, ['--test', '--test-concurrency=1',
+    '--test-reporter=' + reporter, '--test-reporter-destination=' + nativePath,
+    '--test-reporter=tap', '--test-reporter-destination=' + tapPath, fixturePath], { encoding: 'utf8', env });
+  assert.ifError(native.error);
+  assert.equal(native.status, 0, native.stderr);
+  const original = readFileSync(tapPath, 'utf8');
+  const receiptPath = join(run, 'native.json');
+  const receipt = JSON.parse(readFileSync(receiptPath, 'utf8'));
+  const observed = JSON.parse(readFileSync(nativePath, 'utf8'));
+  assert.deepEqual(observed.paths, [join(run, 'extent-report.html')]);
+  receipt.cases = observed.cases;
+  receipt.schemaVersion = 4;
+  receipt.executionSource = { sourceCommit: receipt.sourceHead, inputPolicy: 'selected-owner-inputs-v2', selection: 'shop',
+    sourceInputs: { 'atf-shop/test/shop.e2e.ts': '4'.repeat(64) }, runtimeInputs: { 'test-runtime': '5'.repeat(64) } };
+  async function inspect(tap: string) {
+    writeFileSync(tapPath, tap);
+    receipt.reportFiles = (await measureEvidence(run)).filter(file => file.path !== 'native.json');
+    writeFileSync(receiptPath, JSON.stringify(receipt));
+    return (await inspectQualification(run, scenarios)).findings;
+  }
+  assert.deepEqual(await inspect(original), []);
+  for (const changed of [original.replace('ok 1 -', 'not ok 1 -'), original.replace('extent-report.html', 'other.html')]) {
+    assert.ok((await inspect(changed)).some(row => row.rule === 'SHOP-REPORT-TAP'));
+  }
 }));
 
 test('a purchase receipt cannot qualify a selection that includes catalog', () => fixture(async root => {

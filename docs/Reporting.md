@@ -49,7 +49,11 @@ Verificarea perechii recitește fișierele originale și compară ordinea cazuri
 
 `qualify:shop` leagă fișierele declarate de un commit Git înaintea recompilării TypeScript. Verifică JavaScript-ul compilat și puntea de raportare înainte și după selecția Node. [Profilul de sursă](../config/execution-owners.json)
 
-Dovada nativă versiunea 3 leagă inventarele de fiecare rulare originală. Adaugă `--current-source` după `--all` la verificarea perechii pentru confruntarea ambelor rapoarte cu fișierele curente și commitul producător.
+Dovada nativă leagă inventarele de rularea originală. Versiunea 4 păstrează și ieșirea originală Node în `node-test.tap`.
+
+Guvernanța confruntă cazurile, totalurile și raportul Extent cu selecția rulată. Dovezile arhivate în versiunea 3 rămân valabile.
+
+Adaugă `--current-source` după `--all` la verificarea perechii pentru confruntarea ambelor rapoarte cu fișierele curente și commitul producător.
 
 Pentru Toolshop izolat, setează `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` și `ATF_SHOP_ACCOUNT_FILE`. Folosește câte un fișier `config/*.local.properties` pentru contul fiecărei rulări.
 

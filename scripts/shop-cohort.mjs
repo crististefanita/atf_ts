@@ -34,9 +34,11 @@ export async function inspectShopCohort(directory, methods, manifest) {
     const folder = join(directory, engine);
     const report = join(folder, id);
     requireEntries(folder, ['qualification-inputs.json', id], [id]);
-    requireEntries(report, originals, []);
+    const reportFiles = Object.hasOwn(run.files, engine + '/' + id + '/node-test.tap')
+      ? [...originals, 'node-test.tap'] : originals;
+    requireEntries(report, reportFiles, []);
     const inputFile = engine + '/qualification-inputs.json';
-    const paths = [inputFile, ...originals.map(name => engine + '/' + id + '/' + name)];
+    const paths = [inputFile, ...reportFiles.map(name => engine + '/' + id + '/' + name)];
     if (Object.keys(run.files).sort().join('\n') !== paths.sort().join('\n')) {
       throw new Error('SHOP-PUBLICATION: unexpected original files for ' + engine);
     }
