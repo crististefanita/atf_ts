@@ -50,3 +50,7 @@ The pair check reads the original files again and compares case order and busine
 `qualify:shop` pins the owner files to a Git commit before the fresh TypeScript build. It checks the compiled JavaScript and reporting bridge before and after the Node selection. [Owner profile](../config/execution-owners.json)
 
 The version 3 native receipt binds the inventories to each original run. Add `--current-source` after `--all` in the pair check to validate both receipts against the checkout and their producing commit.
+
+Use `ATF_APP_BASE_URL`, `ATF_SHOP_API_URL` and `ATF_SHOP_ACCOUNT_FILE` for isolated Toolshop. Give each run its own `config/*.local.properties` account file.
+
+To verify an archived run against its source, use the producing commit from the manifest and materialize the runtime inputs declared by its receipt. Keep the archived report under the recorded run ID.

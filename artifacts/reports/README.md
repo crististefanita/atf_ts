@@ -1,10 +1,23 @@
 # Extent report catalog
 
+<a id="shop-pliers-current-source-20261209"></a>
+
+## Pliers with committed execution evidence
+
+The six existing Shop scenarios passed on each engine at revision `f9c2524`. Each run used two in-stock Pliers and a fresh synthetic account.
+
+`--current-source` verified the producing source and materialized runtime. [Manifest and file digests](shop-pliers-current-source-20261209/manifest.json)
+
+| Engine | Extent | Native result and source proof |
+|---|---|---|
+| Playwright | [Extent](shop-pliers-current-source-20261209/playwright/playwright-c4fdec49-5608-4b9f-aaaa-37e3c50380e2/extent-report.html) | [Node](shop-pliers-current-source-20261209/playwright/playwright-c4fdec49-5608-4b9f-aaaa-37e3c50380e2/native.json) |
+| Selenium | [Extent](shop-pliers-current-source-20261209/selenium/selenium-b9f28909-f260-4bdd-90a7-a9a4c1aa70c2/extent-report.html) | [Node](shop-pliers-current-source-20261209/selenium/selenium-b9f28909-f260-4bdd-90a7-a9a4c1aa70c2/native.json) |
+
 <a id="shop-pliers-20261209"></a>
 
 ## Six Shop scenarios on Playwright and Selenium
 
-The December 9, 2026 cohort passed 6/6 on each engine at revision `2f416c1`. Runs used two in-stock Pliers and a fresh synthetic account in the isolated Toolshop Sprint 5 deployment.
+The archived Pliers qualification passed 6/6 on each engine at revision `2f416c1`. Each run used two in-stock Pliers and a fresh synthetic account in isolated Toolshop.
 
 The [manifest](shop-pliers-20261209/manifest.json) binds the original files, revision and execution inputs.
 
