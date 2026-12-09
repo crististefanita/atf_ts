@@ -44,3 +44,9 @@ Puntea verifică în Extent, în fila Tests, numele scenariilor și punctelor de
 Captura browserului păstrează răspunsul JSON original la navigare. Calificarea cere comparații finalizate și auditabile. Lipsa corpului răspunsului apare în diagnosticul capturii.
 
 Verificarea perechii recitește fișierele originale și compară ordinea cazurilor și așteptările de business. Permite ID-uri generate în rutele și rândurile API declarate, inclusiv ID-urile de coș scrise cu litere mici.
+
+## Sursa care a produs rularea
+
+`qualify:shop` leagă fișierele declarate de un commit Git înaintea recompilării TypeScript. Verifică JavaScript-ul compilat și puntea de raportare înainte și după selecția Node. [Profilul de sursă](../config/execution-owners.json)
+
+Dovada nativă versiunea 3 leagă inventarele de fiecare rulare originală. Adaugă `--current-source` după `--all` la verificarea perechii pentru confruntarea ambelor rapoarte cu fișierele curente și commitul producător.
