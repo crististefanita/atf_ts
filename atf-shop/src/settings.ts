@@ -18,13 +18,13 @@ export function shopSettings(root: string): ShopSettings {
     if (!value) throw new Error('Missing Shop property: shop.' + key);
     return value;
   };
-  const api = httpUrl(required('api.url'), 'shop.api.url');
+  const api = httpUrl(process.env.ATF_SHOP_API_URL ?? required('api.url'), 'shop.api.url');
   const quantity = Number(required('quantity'));
   const payment = required('payment.method');
   if (api.protocol !== 'https:' || api.pathname !== '/' || api.search || api.hash || !Number.isInteger(quantity)
     || quantity < 1 || quantity > 99 || payment !== 'Cash on Delivery')
     throw new Error('Shop requires an HTTPS origin, quantity 1..99 and the configured demo payment method.');
-  const configured = required('account.file');
+  const configured = process.env.ATF_SHOP_ACCOUNT_FILE ?? required('account.file');
   const accountFile = resolve(root, configured);
   const rel = relative(root, accountFile);
   if (isAbsolute(configured) || rel === '..' || /^\.\.[\\/]/.test(rel) || !accountFile.endsWith('.local.properties'))
