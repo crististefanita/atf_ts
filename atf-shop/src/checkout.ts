@@ -69,6 +69,10 @@ export class Checkout {
     const { ui } = evidence;
     const address = settings.billing;
     await evidence.ready('COUNTRY');
+    if (this.authenticated) {
+      await ui.await('Saved billing address is populated', by.POSTAL_CODE, () => ui.observe(by.POSTAL_CODE),
+        field => field.visible && field.value.trim().length > 0);
+    }
     const fence = await ui.trafficMarker();
     await ui.select('Select billing country', by.COUNTRY, address.country);
     await evidence.fill('POSTAL_CODE', address.postalCode);
