@@ -8,11 +8,13 @@ import { pauseCapturedReview, resumeCapturedReview } from '@atf-ts/rag';
 import { inspectPublishedExtent, publicationVerifierPaths, resolvePublicationVerifier } from '@atf-ts/reporting';
 import { scenarios } from '@atf-ts/shop';
 
-const [playwright, selenium, mode, checkpoint, question, ...extra] = process.argv.slice(2);
-if (!playwright || !selenium || extra.length
+const [playwright, selenium, ...options] = process.argv.slice(2);
+const fullSelection = options[0] === '--all';
+const [mode, checkpoint, question, ...extra] = fullSelection ? options.slice(1) : options;
+if (!playwright || !selenium || extra.length || (fullSelection && (mode === '--pause' || mode === '--resume'))
   || ((mode === '--pause' || mode === '--resume') ? !checkpoint || (mode === '--pause' ? !question : !!question)
     : (mode !== undefined && mode !== '--json') || checkpoint !== undefined)) {
-  throw new Error('Supply both engine directories, then optionally --json, --pause <checkpoint> <question>, or --resume <checkpoint>.');
+  throw new Error('Supply both engine directories and optionally --all and --json. Use --pause or --resume with the archived purchase cohort.');
 }
 
 const root = projectRoot();
@@ -20,7 +22,7 @@ const reports = join(root, 'artifacts', 'reports');
 const catalog = join(reports, 'shop-qualification-20261205.json');
 const accepted = JSON.parse(readFileSync(catalog, 'utf8'));
 const archive = join(realpathSync(reports), 'accepted');
-const selected = scenarios.filter(row => row.policy !== 'catalog');
+const selected = fullSelection ? scenarios : scenarios.filter(row => row.policy !== 'catalog');
 const directories = [playwright, selenium].map(run => realpathSync(resolve(run)));
 
 async function inspect(run) {
@@ -100,5 +102,5 @@ if (mode === '--pause' || mode === '--resume') {
       engine: receipt.engine, runId: receipt.runId, sourceHead: receipt.sourceHead,
       exitCode: receipt.exitCode, cases: receipt.cases, files
     })) }, null, 2));
-  } else console.log('Both engines passed the same five original Shop cases with matching checkpoint expectations.');
+  } else console.log('Both engines passed the same ' + selected.length + ' Shop cases with matching checkpoint expectations.');
 }

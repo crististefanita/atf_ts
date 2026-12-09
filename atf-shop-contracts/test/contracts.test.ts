@@ -1,5 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { projectRoot } from '@atf-ts/core';
 import type { NetworkExchange } from '@atf-ts/core';
 import { invoice, money, orderExpectation, shopApi } from '../src/index.js';
 
@@ -16,4 +19,25 @@ test('compares one confirmed invoice with an independent, exact order total', ()
   const wrong = shopApi.order(original,'Thanks for your order! INV-2',expected,'different');
   assert.deepEqual(wrong.comparisons.filter(row => !row.passed).map(row => row.name),
     ['UI/API invoice correlation','API order uses active cart']);
+});
+
+test('matches the Java fixtures for the cart and order', () => {
+  const fixture = JSON.parse(readFileSync(resolve(projectRoot(), 'atf-shop-contracts/test/shop-acceptance.json'), 'utf8')) as {
+    schemaVersion: number;
+    cart: { quantity: string; product: string; accepted: boolean }[];
+    orders: { orderId: string | null; cart: string; invoice: string; accepted: boolean }[];
+  };
+  assert.equal(fixture.schemaVersion, 1);
+  for (const { quantity, product, accepted } of fixture.cart) {
+    const line = '{"product_id":' + JSON.stringify(product) + ',"quantity":' + quantity + '}';
+    const event = { ...original, status: 200, requestJson: line, responseJson: '{"cart_items":[' + line + ']}' };
+    assert.equal(shopApi.cartAddition(event, 'product-a', 1).comparisons.every(row => row.passed), accepted, line);
+    assert.equal(shopApi.cartState(event, 'product-a', 1).comparisons.every(row => row.passed), accepted, line);
+  }
+  for (const { orderId, cart, invoice: number, accepted } of fixture.orders) {
+    const requestJson = JSON.stringify({ cart_id: cart });
+    const responseJson = JSON.stringify({ id: orderId, invoice_number: number, total: 10 });
+    const result = shopApi.order({ ...original, requestJson, responseJson }, 'Thanks for your order! INV-123', orderExpectation('10.00', 1), 'cart-a');
+    assert.equal(result.comparisons.every(row => row.passed), accepted, responseJson);
+  }
 });

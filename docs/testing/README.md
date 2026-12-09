@@ -78,9 +78,11 @@ npm run test:shop
 
 Set the environment using [configuration](../architecture/Configuration.md). [Results](Results.md) explains what makes a test result auditable.
 
-## Qualify the five Shop purchase cases
+<a id="qualify-the-five-shop-purchase-cases"></a>
 
-The qualification runs the five existing purchase cases in their declared order and checks browser release for each invocation. The catalog has its own selection.
+## Qualify Shop on both providers
+
+Use the full qualification to run all six Shop cases in their declared order. Each invocation must release its browser. The historical qualification keeps its five-case purchase scope.
 
 Verify the independent account just before running the pair. API setup keeps credentials in an ignored file and leaves registration via the UI to the new-account case.
 
@@ -105,12 +107,12 @@ $env:ATF_UI_ENGINE = "playwright"
 $env:ATF_UI_VIEWPORT_WIDTH = "1100"
 $env:ATF_UI_VIEWPORT_HEIGHT = "790"
 $env:ATF_UI_TIMEOUT_SECONDS = "45"
-npm run qualify:shop -- target/shop-qualification/playwright
+npm run qualify:shop -- target/shop-qualification/playwright --all
 $env:ATF_UI_ENGINE = "selenium"
-npm run qualify:shop -- target/shop-qualification/selenium
-npm run qualify:compare -- "<playwright-run-directory>" "<selenium-run-directory>"
+npm run qualify:shop -- target/shop-qualification/selenium --all
+npm run qualify:compare -- "<playwright-run-directory>" "<selenium-run-directory>" --all
 ```
 
 </details>
 
-Pass the two child run directories printed by the tool. A parent directory may contain previous attempts and cannot identify one native run.
+Pass the two child run directories printed by the tool. Omit the full-selection flag to replay the five-purchase scope. Scope and order are checked against the native receipt.

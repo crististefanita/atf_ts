@@ -6,11 +6,12 @@ import { loadConfiguration, projectRoot } from '@atf-ts/core';
 import { assertLibraryPins, inspectQualification, measureEvidence } from '@atf-ts/governance';
 import { scenarios, shopSettings } from '@atf-ts/shop';
 
-const output = process.argv[2];
-if (!output) throw new Error('Supply a new qualified run directory as the first argument.');
+const [output, scope, ...extra] = process.argv.slice(2);
+if (!output || (scope !== undefined && scope !== '--all') || extra.length)
+  throw new Error('Supply a new qualified run directory, followed by --all to include catalog.');
 const root = projectRoot();
 assertLibraryPins(root);
-const selected = scenarios.filter(scenario => scenario.policy !== 'catalog');
+const selected = scope === '--all' ? scenarios : scenarios.filter(scenario => scenario.policy !== 'catalog');
 const settings = shopSettings(root);
 if (!existsSync(settings.accountFile)) throw new Error('Prepare the independent existing-account fixture before qualifying the Shop selection.');
 const directory = resolve(root, output);

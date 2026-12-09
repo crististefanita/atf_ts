@@ -10,14 +10,16 @@ test('observes network exchanges from the configured origin and redacts private 
   const first = journal.request('GET','https://shop.example/products');
   const fence = journal.marker();
   assert.equal(journal.request('GET','https://other.example/products'), undefined);
-  const own = journal.request('POST','https://shop.example/cart?token=private','{"password":"private","quantity":2}');
+  const own = journal.request('POST','https://shop.example/cart?token=private','{"password":"private","quantity":2.0}');
   assert.ok(first && own);
   journal.finish(first,200,'application/json','{"name":"old"}');
-  journal.finish(own,200,'application/json','{"token":"private","name":"Pliers"}');
+  journal.finish(own,200,'application/json','{"token":"private","name":"Pliers","quantity":2e0}');
   const observations = journal.since(fence);
   assert.equal(observations.length,1);
   assert.match(observations[0]!.requestJson, /redacted/);
   assert.match(observations[0]!.responseJson, /Pliers/);
+  assert.match(observations[0]!.requestJson, /"quantity":2\.0/);
+  assert.match(observations[0]!.responseJson, /"quantity":2e0/);
   assert.doesNotMatch(JSON.stringify(observations), /private/);
 });
 
