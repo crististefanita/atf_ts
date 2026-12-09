@@ -1,5 +1,16 @@
 # Extent report catalog
 
+<a id="shop-pliers-20261209"></a>
+
+## Six Shop scenarios on Playwright and Selenium
+
+The December 9, 2026 cohort passed 6/6 on each engine at revision `2f416c1`. The isolated Toolshop Sprint 5 deployment used in-stock Pliers, a quantity of two and a fresh synthetic account for each run. The [manifest](shop-pliers-20261209/manifest.json) binds the original files, revision and execution inputs.
+
+| Engine | Extent report | Comparisons | Native result |
+| --- | --- | --- | --- |
+| Playwright | [Extent](shop-pliers-20261209/playwright/extent-report.html) | [Audit](shop-pliers-20261209/playwright/audit.json) | [6/6](shop-pliers-20261209/playwright/native.json) |
+| Selenium | [Extent](shop-pliers-20261209/selenium/extent-report.html) | [Audit](shop-pliers-20261209/selenium/audit.json) | [6/6](shop-pliers-20261209/selenium/native.json) |
+
 ## Find the output
 
 Use the final report path emitted by the selected run. The report directory can be overridden without changing the source configuration.

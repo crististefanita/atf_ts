@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 2,
+  "engine": "selenium",
+  "runId": "selenium-b989eaab-0862-4d83-afec-e3af72107757",
+  "sourceHead": "2f416c13dbc92c77e0cf877405c8eb99ad498f22",
+  "exitCode": 0,
+  "cases": [
+    {
+      "name": "selectedProductKeepsItsIdentityOnTheDetailPage",
+      "outcome": "PASS",
+      "durationMs": 45925.0877
+    },
+    {
+      "name": "configuredGuestCanCompletePurchase",
+      "outcome": "PASS",
+      "durationMs": 72777.008
+    },
+    {
+      "name": "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+      "outcome": "PASS",
+      "durationMs": 66440.6595
+    },
+    {
+      "name": "configuredGuestCompletesOneUiOnlyFlow",
+      "outcome": "PASS",
+      "durationMs": 55275.273
+    },
+    {
+      "name": "newAccountCanCompletePurchase",
+      "outcome": "PASS",
+      "durationMs": 140560.2555
+    },
+    {
+      "name": "existingAccountCanCompletePurchase",
+      "outcome": "PASS",
+      "durationMs": 107900.8651
+    }
+  ],
+  "htmlSha256": "f18b057f6d6dee30f6320fa3655c4af711fc22549e156316eb4d6a46d6483d70",
+  "auditSha256": "f677790d7711d6dbd0f96470c3dea89f6dc531ad1bc3a3722392981cd5ae33bf",
+  "reportFiles": [
+    {
+      "path": "audit.json",
+      "bytes": 119361,
+      "sha256": "f677790d7711d6dbd0f96470c3dea89f6dc531ad1bc3a3722392981cd5ae33bf"
+    },
+    {
+      "path": "extent-report.html",
+      "bytes": 20847799,
+      "sha256": "f18b057f6d6dee30f6320fa3655c4af711fc22549e156316eb4d6a46d6483d70"
+    }
+  ]
+}
