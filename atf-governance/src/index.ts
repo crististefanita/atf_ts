@@ -37,7 +37,7 @@ function spawnBridge(entry: string, owner: string, args: readonly string[], inpu
   const java = process.env.JAVA_HOME
     ? join(process.env.JAVA_HOME, 'bin', process.platform === 'win32' ? 'java.exe' : 'java') : 'java';
   const output = spawnSync(java, ['-cp', classpath, 'com.atf.governance.bridge.' + entry, ...args], {
-    cwd: owner, input, encoding: 'utf8', windowsHide: true, timeout: 60_000, maxBuffer: 8 * 1024 * 1024
+    cwd: owner, input, encoding: 'utf8', windowsHide: true, timeout: 120_000, maxBuffer: 8 * 1024 * 1024
   });
   if (output.error) throw output.error;
   return output;
