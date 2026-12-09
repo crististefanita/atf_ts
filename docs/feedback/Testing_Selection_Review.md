@@ -30,3 +30,9 @@ testChanges:
 ```
 
 </details>
+
+## TS-DIRECTORY-COHESION-20261209
+
+The maintained Node governance selection gives the Java bridge the authored workspace roots and checks them with the published J0 member budget.
+
+The verification accepts the intact tree and refuses a ninth TypeScript file or a ninth navigation entry.

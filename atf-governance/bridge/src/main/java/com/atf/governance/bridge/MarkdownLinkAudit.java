@@ -6,6 +6,7 @@ import atf.governance.documentation.links.DocumentationLocalLinks;
 import atf.governance.documentation.profiled.DocumentationParityRules;
 import atf.governance.documentation.profiled.EditionLanguageRules;
 import atf.governance.markdown.MarkdownSource;
+import atf.governance.packages.PackageCohesionRules;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -18,7 +19,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.regex.Pattern;
 
-/** Runs shared documentation rules over an explicit CS document inventory. */
+/** Runs shared documentation and cohesion rules over the owned TypeScript workspace. */
 public final class MarkdownLinkAudit {
     private static final ObjectMapper JSON = new ObjectMapper();
 
@@ -26,7 +27,7 @@ public final class MarkdownLinkAudit {
             new DocumentationParityRules.Profile(true, true, true, false), Pattern.compile("[ăâîșțĂÂÎȘȚ]"),
             Pattern.compile("^(?:#|\\||<)"), 90, List.of(Pattern.compile("\\]\\(([^)]+)\\)")));
 
-    record Request(String root, List<String> documents, String englishRoot) { }
+    record Request(String root, List<String> documents, String englishRoot, List<String> sourceRoots) { }
     record Finding(String rule, String path, String message, String hint) { }
     record Result(String coordinate, int documents, List<Finding> findings) { }
 
@@ -54,6 +55,10 @@ public final class MarkdownLinkAudit {
             DocumentationLocalLinks.validate(file, root, source.visibleLines(), DocumentationLocalLinks.Profile.references(), links);
             links.forEach(link -> findings.add(new Finding(link.code(), link.file().toString().replace('\\', '/'),
                     "Line " + link.line() + ": " + link.finding(), link.fix())));
+        }
+        if (request.sourceRoots() != null) {
+            GovernancePublication.verify(PackageCohesionRules.class, JSON);
+            findings.addAll(DirectoryCohesion.inspect(root, request.sourceRoots(), request.documents()));
         }
         if (request.englishRoot() != null) {
             var englishRoot = Path.of(request.englishRoot()).toRealPath();

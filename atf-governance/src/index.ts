@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { delimiter, join, relative, resolve } from 'node:path';
 import { projectRoot } from '@atf-ts/core';
 import { assertEvidenceToolkitPins } from './evidence-toolkit.js';
@@ -27,6 +27,20 @@ export function productionDocuments(root: string): string[] {
   }
   visit(root);
   return result.sort();
+}
+
+function workspaceSourceRoots(root: string): string[] | undefined {
+  const manifest = join(root, 'package.json');
+  if (!existsSync(manifest)) return undefined;
+  const { workspaces } = JSON.parse(readFileSync(manifest, 'utf8')) as { workspaces?: string[] };
+  if (!workspaces) return undefined;
+  if (!Array.isArray(workspaces) || !workspaces.length
+      || workspaces.some(name => typeof name !== 'string' || !/^atf-[a-z-]+$/.test(name))) {
+    throw new Error('GOV-COHESION: declare owned workspaces in package.json.');
+  }
+  return workspaces.flatMap(workspace => existsSync(join(root, workspace, 'test'))
+    ? [`${workspace}/src`, `${workspace}/test`]
+    : [`${workspace}/src`]);
 }
 
 function spawnBridge(entry: string, owner: string, args: readonly string[], input?: string) {
@@ -75,7 +89,9 @@ export function runTestChangeCommand(action: string, base: string, receipts = '-
 export function auditDocumentation(
   root: string, documents = productionDocuments(root), englishRoot?: string, owner = projectRoot()
 ): DocumentationAudit {
-  const result = bridge('MarkdownLinkAudit', { root: resolve(root), documents, englishRoot }, owner) as DocumentationAudit;
+  const result = bridge('MarkdownLinkAudit', {
+    root: resolve(root), documents, englishRoot, sourceRoots: workspaceSourceRoots(root)
+  }, owner) as DocumentationAudit;
   if (result.coordinate !== kit || result.documents !== documents.length || !Array.isArray(result.findings))
     throw new Error('The active Markdown audit does not match the pinned Governance Kit.');
   return result;
