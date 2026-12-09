@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "2f416c13dbc92c77e0cf877405c8eb99ad498f22",
+  "toolshopRevision": "d397d9c627691b186497e218436934c196288059",
+  "mariaDBVersion": "10.6.11",
+  "environment": "isolated",
+  "engines": [
+    {
+      "name": "playwright",
+      "passed": 6,
+      "caseMethods": [
+        "selectedProductKeepsItsIdentityOnTheDetailPage",
+        "configuredGuestCanCompletePurchase",
+        "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+        "configuredGuestCompletesOneUiOnlyFlow",
+        "newAccountCanCompletePurchase",
+        "existingAccountCanCompletePurchase"
+      ],
+      "files": {
+        "qualification-inputs.json": "78cc5b176d69417c14c4faff67b82bb257c1aa4639f46a21dd2a27046d276083",
+        "audit.json": "c8ee4cb46ba4431101c38219c26b1103fd4f2613bb25422ecff05e87456a08de",
+        "extent-report.html": "e0221f3aeb58a5a623a5bab8847faba72efb0474d5ffa1085be6df6802c2e6ad",
+        "native.json": "48b39544770894ba03a621bfed29f64c7e19946d92f0bc8bc0a9b61f912f246f"
+      }
+    },
+    {
+      "name": "selenium",
+      "passed": 6,
+      "caseMethods": [
+        "selectedProductKeepsItsIdentityOnTheDetailPage",
+        "configuredGuestCanCompletePurchase",
+        "configuredGuestCanCompletePurchaseWithUiEvidenceOnly",
+        "configuredGuestCompletesOneUiOnlyFlow",
+        "newAccountCanCompletePurchase",
+        "existingAccountCanCompletePurchase"
+      ],
+      "files": {
+        "qualification-inputs.json": "1f38d8a05564aabaa2381cc665e3dbe3851dd29dcb7c7ef3661697f07cf7e3ac",
+        "audit.json": "f677790d7711d6dbd0f96470c3dea89f6dc531ad1bc3a3722392981cd5ae33bf",
+        "extent-report.html": "f18b057f6d6dee30f6320fa3655c4af711fc22549e156316eb4d6a46d6483d70",
+        "native.json": "dbe6f96557be631db7f0de032eb32e5db6f662a518defa0cea9870837a3a6da7"
+      }
+    }
+  ]
+}
