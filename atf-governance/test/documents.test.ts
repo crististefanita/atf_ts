@@ -16,7 +16,7 @@ function withFixture(run: (fixture: string) => void): void {
   try { run(fixture); }
   finally {
     assert.equal(dirname(realpathSync(fixture)), parent);
-    rmSync(fixture, { recursive: true, force: true });
+    rmSync(fixture, { recursive: true, force: true, maxRetries: 10, retryDelay: 150 });
   }
 }
 test('consumes the pinned producer artifacts and admits the maintained documentation', () => {
