@@ -78,9 +78,11 @@ npm run test:shop
 
 Setează mediul prin [configurare](../architecture/Configuration.md). [Rezultatele](Results.md) explică ce face o rulare auditabilă.
 
-## Califică cele cinci cazuri de cumpărare Shop
+<a id="califică-cele-cinci-cazuri-de-cumpărare-shop"></a>
 
-Calificarea rulează cele cinci cazuri de cumpărare existente în ordinea declarată și verifică eliberarea browserului pentru fiecare invocare. Catalogul are o selecție separată.
+## Califică Shop pe ambii provideri
+
+Calificarea completă rulează toate cele șase cazuri Shop în ordinea declarată. Fiecare invocare trebuie să elibereze browserul. Calificarea istorică păstrează selecția de cinci achiziții.
 
 Verifică acel cont independent chiar înaintea rulărilor. Pregătirea prin API păstrează datele într-un fișier ignorat și rezervă înregistrarea prin UI cazului cu un cont nou.
 
@@ -105,10 +107,10 @@ $env:ATF_UI_ENGINE = "playwright"
 $env:ATF_UI_VIEWPORT_WIDTH = "1100"
 $env:ATF_UI_VIEWPORT_HEIGHT = "790"
 $env:ATF_UI_TIMEOUT_SECONDS = "45"
-npm run qualify:shop -- target/shop-qualification/playwright
+npm run qualify:shop -- target/shop-qualification/playwright --all
 $env:ATF_UI_ENGINE = "selenium"
-npm run qualify:shop -- target/shop-qualification/selenium
-npm run qualify:compare -- "<playwright-run-directory>" "<selenium-run-directory>"
+npm run qualify:shop -- target/shop-qualification/selenium --all
+npm run qualify:compare -- "<playwright-run-directory>" "<selenium-run-directory>" --all
 ```
 
 </details>

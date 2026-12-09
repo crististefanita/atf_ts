@@ -38,6 +38,13 @@ function row(value: unknown): Record<string, unknown> {
 function json(value: string): Record<string, unknown> {
   return row(value ? JSON.parse(value) as unknown : undefined);
 }
+function cartJson(value: string): Record<string, unknown> {
+  return row(value ? JSON.parse(value, (key, member: unknown, context?: { source?: string }): unknown => {
+    if (key !== 'quantity' || typeof member !== 'number') return member;
+    const source = context?.source ?? '';
+    return /^-?(?:0|[1-9]\d*)$/.test(source) && Number.isSafeInteger(member) ? member : source;
+  }) as unknown : undefined);
+}
 function list(value: unknown): Record<string, unknown>[] { return Array.isArray(value) ? value.map(row) : []; }
 function text(value: unknown): string { return typeof value === 'string' || typeof value === 'number' ? String(value) : ''; }
 function response(exchange: NetworkExchange, status?: number): Comparison[] {
@@ -71,12 +78,12 @@ export const shopApi = {
       matches('API login token', 'present token, value redacted', present ? 'present token, value redacted' : 'token unavailable', present)] };
   },
   cartAddition(exchange: NetworkExchange, id: string, quantity: number): NetworkValidation {
-    const body = json(exchange.requestJson);
+    const body = cartJson(exchange.requestJson);
     return { exchange, comparisons: [...response(exchange, 200), compare('API cart request product', id, text(body.product_id)),
       compare('API cart request quantity', quantity, body.quantity)] };
   },
   cartState(exchange: NetworkExchange, id: string, quantity: number): NetworkValidation {
-    const found = list(json(exchange.responseJson).cart_items).some(item => text(item.product_id) === id && item.quantity === quantity);
+    const found = list(cartJson(exchange.responseJson).cart_items).some(item => text(item.product_id) === id && item.quantity === quantity);
     return { exchange, comparisons: [...response(exchange, 200),
       matches('API cart contains configured line', id + ' x ' + quantity, found ? id + ' x ' + quantity : 'matching line absent', found)] };
   },

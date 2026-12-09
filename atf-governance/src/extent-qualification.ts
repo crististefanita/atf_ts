@@ -80,7 +80,7 @@ export async function inspectQualification(directory: string, expected: readonly
     || !exactOrder(receipt.cases.map(row => row.name), expected.map(row => row.method))
     || !exactOrder(audit.cases.map(identity), expected.map(identity))) {
     findings.push(finding('SHOP-REPORT-SELECTION', receiptPath, 'Native results and rendered case inventory differ from the ordered Shop selection.',
-      'Run the five declared Shop purchase cases once. Retain the native test names and the original audit in the same order.'));
+      'Run the declared Shop selection once. Retain the native test names and the original audit in the same order.'));
   }
 
   if (!Array.isArray(receipt.cases) || !Array.isArray(audit.cases)) return { receipt, audit, files, findings };

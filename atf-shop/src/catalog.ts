@@ -15,10 +15,14 @@ export async function inspectFirstProduct(ui: UiActions, base: string): Promise<
   const catalogName = await ui.readText('Observe first catalog product', by.CARD_NAMES);
   await ui.click('Open the selected product', by.CARDS);
   const detail = await ui.await('Product detail appears', by.PRODUCT_NAME, () => ui.observe(by.PRODUCT_NAME), value => value.visible && !!value.text);
+  const purchase = await ui.observe(by.ADD_TO_CART);
+  const expectedRoute = new URL(card.href, base).pathname;
+  const routeNow = new URL(await ui.currentUrl()).pathname;
   await ui.validate('Product detail preserves catalog identity', [
     matches('Catalog product identity', 'non-empty', catalogName, !!catalogName.trim()),
     compare('Product name on detail page', catalogName, detail.text),
-    compare('Selected product route', new URL(card.href, base).pathname, new URL(await ui.currentUrl()).pathname)
+    matches('Selected product route', expectedRoute, routeNow, routeNow.startsWith('/product/') && routeNow === expectedRoute),
+    matches('Product detail offers its purchase action', 'Add to cart', purchase.text, purchase.visible && purchase.text === 'Add to cart')
   ]);
 }
 

@@ -12,16 +12,16 @@ export function publicUrl(raw: string): string {
   return url.href;
 }
 
-function scrub(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(scrub);
-  if (value && typeof value === 'object')
-    return Object.fromEntries(Object.entries(value).map(([key, member]) => [key, secret.test(key) ? '[redacted]' : scrub(member)]));
-  return value;
+function sanitize(key: string, value: unknown, context?: { source?: string }): unknown {
+  if (secret.test(key)) return '[redacted]';
+  // Preserve the wire representation so a consumer can distinguish integer and decimal JSON tokens.
+  const { rawJSON } = JSON as JSON & { rawJSON(source: string): object };
+  return typeof value === 'number' && context?.source !== undefined ? rawJSON(context.source) : value;
 }
 
 export function redactJson(body: string | undefined): string {
   if (!body?.trim() || Buffer.byteLength(body) > maximum) return '';
-  try { return JSON.stringify(scrub(JSON.parse(body) as unknown)); } catch { return ''; }
+  try { return JSON.stringify(JSON.parse(body, sanitize) as unknown); } catch { return ''; }
 }
 
 export type HttpResult = Omit<NetworkExchange, 'sequence'> & { readonly data: unknown };
