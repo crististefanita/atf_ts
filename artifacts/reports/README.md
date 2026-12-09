@@ -1,5 +1,20 @@
 # Extent report catalog
 
+<a id="shop-pliers-native-evidence"></a>
+
+## Shop evidence by browser
+
+All six scenarios passed on each engine, with in-stock Pliers and a fresh synthetic account for each run.
+
+The original Node TAP, structured outcomes and Extent report belong to the same selection.
+
+Source verification confirmed that the result came from the recorded code and runtime. [Run manifest](shop-pliers-native-evidence/manifest.json)
+
+| Engine | Extent | Original evidence |
+| --- | --- | --- |
+| Playwright | [Extent](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/extent-report.html) | [TAP](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/node-test.tap) · [Node result](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/native.json) |
+| Selenium | [Extent](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/extent-report.html) | [TAP](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/node-test.tap) · [Node result](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/native.json) |
+
 <a id="shop-pliers-current-source-20261209"></a>
 
 ## Pliers with committed execution evidence
