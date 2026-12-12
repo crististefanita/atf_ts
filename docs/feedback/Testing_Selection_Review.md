@@ -15,11 +15,22 @@ Numele scenariului Shop exprimă intenția testului. Selectarea furnizorului sch
 <summary><strong>Controlul publicării Governance Kit</strong></summary>
 ```yaml
 testChanges:
-  - id: TS-GOVERNANCE-KIT-G19
+  - id: TS-GOVERNANCE-KIT-G19-EN
+    status: ACTIVE
+    base: 431ab9004f4252406232a4c97c8bea0cd61eb203
+    expires: 2027-01-03
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-governance/bridge/pom.xml
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/GovernancePublication.java
+      - atf-governance/bridge/src/main/java/com/atf/governance/bridge/TestChangeAudit.java
+      - atf-governance/src/index.ts
+  - id: TS-GOVERNANCE-KIT-G19-RO
     status: ACTIVE
     base: acde48799b8ec1d5f6023c7e3a51117c615f1c9c
     expires: 2027-01-03
-    reason: Selectează perechea calificată de producător și păstrează guvernanța locală și admiterea binarelor.
+    reason: Select the qualified producer pair and retain the local governance and binary admission.
     proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
     paths:
       - atf-governance/bridge/pom.xml

@@ -39,7 +39,7 @@ flowchart LR
 - [Domeniul căilor protejate](../../config/test-change-paths.txt)
 - [Proba nativă](../../scripts/test-change.proof.mjs)
 - [Feedbackul responsabilului](../feedback/README.md)
-- [Registrul bibliotecii J0](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md)
+- [Registrul bibliotecii J0](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
 
 </details>
 
