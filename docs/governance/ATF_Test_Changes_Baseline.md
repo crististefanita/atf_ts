@@ -1,10 +1,47 @@
 # Test changes baseline
 
+Local tests and controls belong to TypeScript. J0 maintains the shared rules and libraries.
+
 ## Record an explicit change
 
 The published test-change CLI accepts an explicit base, protected path profile and review record.
 
 An accepted change keeps its exact path scope, native test selection and verification receipt with the review record.
+
+<a id="test-change-review"></a>
+
+## Reviewing a change
+
+The receipt binds the exact selection to the original result from the native Node reporter.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Reviewing a test change
+    accDescr: The base and path select the control. The native result supports the register entry.
+    Scope["Reviewed diff"] -->|selects| Control["Local control"]
+    Control -->|names| Proof["Node proof"]
+    Proof -->|supports| Record["Register"]
+```
+
+<details>
+<summary><strong>Legend — scope, proof and register</strong></summary>
+
+- The reviewed base and exact path identify the scope. The `ACTIVE` entry belongs in feedback.
+- Run the proof with and without the control against the same prepared scope. Retain the original results.
+- Record the receipt returned by the tool and move the verified control into the register.
+
+</details>
+
+<details>
+<summary><strong>References — scope and verification</strong></summary>
+
+- [Protected path scope](../../config/test-change-paths.txt)
+- [Native check](../../scripts/test-change.proof.mjs)
+- [Owner feedback](../feedback/README.md)
+- [J0 library register](https://github.com/crististefanita/atf_j0/blob/main/docs/governance/ATF_Test_Changes_Baseline.md)
+
+</details>
 
 ## Qualify native Node evidence
 
