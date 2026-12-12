@@ -25,7 +25,7 @@ O singură suită Shop alege Playwright sau Selenium din configurare. Valorile a
 | Playwright | [1.65.1](atf-playwright/package.json) | Furnizor Chromium |
 | Selenium | [4.54.0](atf-selenium/package.json) | Furnizor Chrome prin WebDriver |
 | Java / Maven | 21 / 3.9+ | Compilează și rulează punțile publicate |
-| Reporting / Governance Kit | [j31 / g14](lib/README.md) | Extent și guvernanță comună |
+| Reporting / Governance Kit | [j31 / g19](lib/README.md) | Extent și guvernanță comună |
 | LangGraph | [1.7.7](atf-rag/package.json) | Coordonează revizia pe sursă |
 | Git | Copie de lucru cu commit | Furnizează octeții imuabili ai surselor citate de RAG |
 
