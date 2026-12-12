@@ -1,10 +1,47 @@
 # Registrul schimbărilor de teste
 
+Testele și controalele locale aparțin proiectului TypeScript. J0 întreține regulile și bibliotecile comune.
+
 ## Înregistrează schimbarea explicită
 
 CLI-ul publicat pentru schimbări de teste primește baza, profilul de căi protejate și înregistrarea de revizie.
 
 O schimbare acceptată păstrează căile exacte, selecția nativă de teste și confirmarea verificării împreună cu revizia.
+
+<a id="test-change-review"></a>
+
+## Revizuirea unei schimbări
+
+Recipisa leagă selecția exactă de rezultatul original al raportorului nativ Node.
+
+```mermaid
+%%{init: {"theme":"neutral","themeVariables":{"fontSize":"15px"},"flowchart":{"curve":"linear","nodeSpacing":24,"rankSpacing":20,"padding":8}}}%%
+flowchart LR
+    accTitle: Revizuirea unei schimbări de test
+    accDescr: Baza și calea aleg controlul. Proba nativă susține intrarea din registru.
+    Scope["Diferență revizuită"] -->|alege| Control["Control local"]
+    Control -->|indică| Proof["Probă Node"]
+    Proof -->|susține| Record["Registru"]
+```
+
+<details>
+<summary><strong>Legendă — domeniu, probă și registru</strong></summary>
+
+- Baza revizuită și calea exactă identifică domeniul. Intrarea `ACTIVE` aparține feedbackului.
+- Rulează proba cu și fără control pe același domeniu pregătit. Păstrează rezultatele originale.
+- Înregistrează recipisa produsă de instrument și mută controlul verificat în registru.
+
+</details>
+
+<details>
+<summary><strong>Referințe — domeniu și verificare</strong></summary>
+
+- [Domeniul căilor protejate](../../config/test-change-paths.txt)
+- [Proba nativă](../../scripts/test-change.proof.mjs)
+- [Feedbackul responsabilului](../feedback/README.md)
+- [Registrul bibliotecii J0](https://github.com/crististefanita/atf_j0/blob/main_RO/docs/governance/ATF_Test_Changes_Baseline.md)
+
+</details>
 
 ## Califică dovezile native Node
 
