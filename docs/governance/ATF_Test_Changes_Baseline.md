@@ -569,3 +569,21 @@ testChanges:
       - atf-governance/bridge/src/main/java/com/atf/governance/bridge/MarkdownLinkAudit.java
       - atf-governance/src/index.ts
 ```
+
+## Shop route and readable audit
+
+```yaml
+testChanges:
+  - id: SHOP-REPORT-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: 1e2404d2322f3a6c1b89279569c7a0489a42054f9696f5a6f5833719ee27a8d5
+    base: 3c7fe2babeb43b4773d0dfbb8c8e93385a9d8937
+    expires: 2027-01-03
+    reason: Preserve the selected product route and make retained Shop checkpoints independently readable.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-shop/src/account.ts
+      - atf-shop/src/catalog.ts
+      - atf-shop/src/evidence.ts
+      - atf-shop/src/index.ts
+```

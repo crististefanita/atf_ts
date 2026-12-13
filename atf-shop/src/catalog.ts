@@ -63,8 +63,11 @@ export async function prepareProduct(evidence: ShopEvidence, base: string, setti
   await ui.click('Open configured product', selector);
   const state = await ui.await('Product identity settles', by.PRODUCT_NAME, () => ui.observe(by.PRODUCT_NAME), row => row.visible && row.text === settings.product);
   const rows = await evidence.controls(['PRODUCT_NAME','PRICE','DESCRIPTION','QUANTITY','ADD_TO_CART'], ['QUANTITY','ADD_TO_CART']);
-  rows.push(compare('Configured product name', settings.product, state.text), matches('Selected product route', '/product/{id}', path, path.startsWith('/product/') && !!id));
-  const detail = api ? await evidence.network(detailFence, row => route(row, 'GET', '/products/' + id), 'selected product detail') : undefined;
+  const actualPath = new URL(await ui.currentUrl()).pathname;
+  const routeMatches = path.startsWith('/product/') && !!id && path === actualPath;
+  rows.push(compare('Configured product name', settings.product, state.text),
+    matches('Selected product route', path, actualPath, routeMatches));
+  const detail = api && routeMatches ? await evidence.network(detailFence, row => route(row, 'GET', '/products/' + id), 'selected product detail') : undefined;
   await evidence.checkpoint('Configured product is ready to buy', rows, detail ? [shopApi.search(search, settings.product, id), shopApi.product(detail, settings.product, id)] : []);
   const expected = orderExpectation((await ui.observe(by.PRICE)).text, settings.quantity);
   await evidence.fill('QUANTITY', String(settings.quantity));

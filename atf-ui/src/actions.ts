@@ -103,8 +103,14 @@ export class UiActions {
       throw new Error('Validation requires explicit named comparisons.');
     const failed = [...comparisons, ...exchanges.flatMap(validation => validation.comparisons)].filter(row => !row.passed);
     const rejection = failed.length ? new Error(title + ': ' + failed.map(row => row.name).join(', ')) : undefined;
+    let screenshot: Uint8Array | undefined;
     try {
-      const screenshot = await this.call(() => this.engine.screenshot());
+      screenshot = rejection ? await this.captureFailureImage() : await this.call(() => this.engine.screenshot());
+    } catch (problem) {
+      if (!rejection) throw problem;
+      suppress(rejection, problem);
+    }
+    try {
       await this.sink({ kind: 'VALIDATION', title, comparisons, exchanges, screenshot });
     } catch (problem) {
       if (!rejection) throw problem;
