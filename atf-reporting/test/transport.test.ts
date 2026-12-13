@@ -38,13 +38,15 @@ async function isAlive(pid: number): Promise<boolean> {
   return state !== undefined && !/\) Z /.test(state);
 }
 
-async function ownedBridge(run: (transport: JavaReportTransport, root: string) => Promise<void>): Promise<void> {
+async function ownedBridge(run: (transport: JavaReportTransport, root: string) => Promise<void>,
+  finalizeTimeoutMs?: number): Promise<void> {
   const project = await realpath(projectRoot());
   const target = join(project, 'target');
   await mkdir(target, { recursive: true });
   assert.equal(await realpath(target), target);
   const root = await mkdtemp(join(target, 'bridge-deadline-'));
-  const transport = new JavaReportTransport(project, 3_000, { executable: process.execPath, args: [fixture, root] });
+  const transport = new JavaReportTransport(project, 3_000, { executable: process.execPath, args: [fixture, root] },
+    finalizeTimeoutMs);
   let failure: Error | undefined;
   const retain = (problem: unknown) => {
     if (failure) suppress(failure, problem);
@@ -69,6 +71,10 @@ async function ownedBridge(run: (transport: JavaReportTransport, root: string) =
   } catch (problem) { retain(problem); }
   if (failure) throw failure;
 }
+
+test('report finalization uses its own deadline', () => ownedBridge(async bridge => {
+  await assert.rejects(bridge.send('flush'), /REPORT-DEADLINE.*flush.*budget of 200 ms/);
+}, 200));
 
 test('a queued deadline expires without sending the stale request or stopping the active render', () => ownedBridge(async (bridge, root) => {
   const render = bridge.send('flush');

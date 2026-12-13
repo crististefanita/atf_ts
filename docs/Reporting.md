@@ -24,13 +24,13 @@ Comenzile implicite de test și guvernanță verifică offline [dosarul Pliers](
 - [Contractul de transport tipizat](../atf-reporting/src/index.ts)
 - [Structura artefactelor](../artifacts/reports/README.md)
 
-Publicarea și inspecția raportului au un buget separat. Încărcarea motorului de randare nu reduce timpul alocat observațiilor din browser.
+Finalizarea raportului are propriul termen. `ATF_REPORT_FINALIZE_TIMEOUT_SECONDS` permite ajustarea celor 240 de secunde implicite, independent de setările browserului.
 
 | Starea transportului | Termen și rezultat |
 | --- | --- |
 | Cerere în coadă | Timpul se măsoară de la intrarea în coadă. O cerere expirată este eliminată înainte de trimitere. |
 | Cerere activă | Același termen include răspunsul. La expirare, operația eșuează și arborele de procese al punții este oprit. |
-| Scriere, audit sau închidere | Fiecare operație păstrează un termen minim de 120 de secunde, inclusiv timpul petrecut în coadă. |
+| Scriere, audit sau închidere | Termenul acoperă timpul în coadă și răspunsul. La o nouă cerere de închidere, eșecul finalizării se păstrează. |
 | Oprire | Puntea are la dispoziție termenul de oprire pentru a se închide normal. La nevoie, transportul oprește întregul arbore de procese. |
 
 `REPORT-DEADLINE` păstrează eșecul principal. `REPORT-TREE` semnalează o eliberare neconfirmată, pe care raportul o păstrează lângă eșecul principal.

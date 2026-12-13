@@ -587,3 +587,22 @@ testChanges:
       - atf-shop/src/evidence.ts
       - atf-shop/src/index.ts
 ```
+
+## REPORT-FINALIZATION-OUTCOME-RO
+
+```yaml
+testChanges:
+  - id: REPORT-FINALIZATION-OUTCOME-RO
+    status: VERIFIED
+    evidenceSha256: 177006079d25eb56d2b065d91d4b630061ef6539464ad22ca0a70516f4a5caf2
+    base: d156e75809262d4b8a70b0592e96f6dadb6a3212
+    expires: 2027-01-03
+    reason: Verifica termenul separat de raportare si pastreaza esecul finalizarii la inchidere.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-core/src/configuration.ts
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java
+      - atf-reporting/src/transport.ts
+      - atf-reporting/test/publication.test.ts
+      - atf-reporting/test/transport.test.ts
+```
