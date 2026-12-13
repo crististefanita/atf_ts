@@ -14,6 +14,7 @@ export interface RunConfiguration {
   readonly browserBinary: string | undefined;
   readonly driverBinary: string | undefined;
   readonly reportDirectory: string;
+  readonly reportFinalizeTimeoutMs?: number | undefined;
 }
 
 const keys = {
@@ -25,7 +26,8 @@ const keys = {
   'ui.browser.binary': 'ATF_UI_BROWSER_BINARY',
   'ui.driver.binary': 'ATF_UI_DRIVER_BINARY',
   'app.base.url': 'ATF_APP_BASE_URL',
-  'reports.directory': 'ATF_REPORTS_DIRECTORY'
+  'reports.directory': 'ATF_REPORTS_DIRECTORY',
+  'reports.finalize.timeout.seconds': 'ATF_REPORT_FINALIZE_TIMEOUT_SECONDS'
 } as const;
 
 export function readProperties(file: string): Record<string, string> {
@@ -88,6 +90,7 @@ export function configurationFrom(rootPath: string, values: Readonly<Record<stri
   const headless = required('ui.headless').toLowerCase();
   if (headless !== 'true' && headless !== 'false') throw new Error('ui.headless must be true or false.');
   const output = required('reports.directory');
+  const finalizeTimeout = values['reports.finalize.timeout.seconds']?.trim();
   const reportDirectory = resolve(root, output);
   const rel = relative(root, reportDirectory);
   if (!isAbsolute(output) && (rel === '..' || /^\.\.[\\/]/.test(rel) || isAbsolute(rel)))
@@ -99,7 +102,9 @@ export function configurationFrom(rootPath: string, values: Readonly<Record<stri
     height: integer(required('ui.viewport.height'), 'ui.viewport.height', 200, 2160),
     baseUrl: httpUrl(required('app.base.url'), 'app.base.url').href,
     browserBinary: binary(root, values, 'ui.browser.binary'), driverBinary: binary(root, values, 'ui.driver.binary'),
-    reportDirectory
+    reportDirectory,
+    reportFinalizeTimeoutMs: finalizeTimeout === undefined ? undefined
+      : 1000 * integer(finalizeTimeout, 'reports.finalize.timeout.seconds', 1, 900)
   });
 }
 

@@ -24,13 +24,13 @@ The default test and governance commands verify the retained [Pliers cohort](../
 - [Typed transport contract](../atf-reporting/src/index.ts)
 - [Artifact layout](../artifacts/reports/README.md)
 
-The report publisher owns a separate render and inspection budget. A busy renderer does not shorten the browser observation window.
+Report finalization has its own deadline. Set `ATF_REPORT_FINALIZE_TIMEOUT_SECONDS` to adjust the 240-second default independently of the browser settings.
 
 | Transport state | Deadline and outcome |
 | --- | --- |
 | Queued request | The budget starts at admission to the queue. An expired item is never sent. |
 | Request in flight | The same budget covers the reply. Expiration fails the active operation and terminates the bridge process tree. |
-| Flush, audit or close | Each operation keeps a minimum budget of 120 seconds, including any queue delay. |
+| Flush, audit or close | The reporting deadline covers both the queue and the reply. A failed finalization stays failed on a later close. |
 | Shutdown | Disposal allows the bridge to exit within its shutdown budget, then terminates the owned process tree if necessary. |
 
 `REPORT-DEADLINE` preserves the primary failure. `REPORT-TREE` identifies an unconfirmed cleanup, which the report keeps with the primary failure.

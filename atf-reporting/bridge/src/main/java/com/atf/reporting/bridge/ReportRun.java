@@ -34,6 +34,7 @@ public final class ReportRun implements AutoCloseable {
     private final List<ReportCase> cases = new ArrayList<>();
     private final Instant started = Instant.now();
     private boolean closed;
+    private Throwable finalizationFailure;
     private String originalDigest;
 
     public ReportRun(RunConfiguration configuration, String suiteName) {
@@ -73,14 +74,22 @@ public final class ReportRun implements AutoCloseable {
     }
 
     @Override public void close() {
+        if (finalizationFailure != null) {
+            throw new IllegalStateException("Report finalization already failed: " + finalizationFailure.getMessage(), finalizationFailure);
+        }
         if (closed) return;
         closed = true;
-        var resources = new ArrayList<AutoCloseable>(cases);
-        resources.add(session);
-        Closeables.closeAll(resources.toArray(AutoCloseable[]::new));
-        originalDigest = digest(path());
-        retainAudit();
-        inspectCandidate(path());
+        try {
+            var resources = new ArrayList<AutoCloseable>(cases);
+            resources.add(session);
+            Closeables.closeAll(resources.toArray(AutoCloseable[]::new));
+            originalDigest = digest(path());
+            retainAudit();
+            inspectCandidate(path());
+        } catch (RuntimeException | Error failure) {
+            finalizationFailure = failure;
+            throw failure;
+        }
     }
 
     public void inspectCandidate(Path candidate) {

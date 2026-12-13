@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { loadConfiguration } from '@atf-ts/core';
 import { ReportRun } from '../src/index.js';
@@ -32,4 +32,19 @@ test('retains the original renderer and keeps a setup failure terminal', async (
   }
   const audit = JSON.parse(await readFile(join(directory, 'audit.json'), 'utf8')) as { runId: string };
   assert.equal(audit.runId, basename(directory), 'REPORT-DIRECTORY: Bind the new directory to its native audit.');
+});
+
+test('a failed report finalization remains failed on close', async () => {
+  const report = await ReportRun.open(loadConfiguration(), 'Publication failure contract');
+  try {
+    const invocation = await report.openCase({ testClass: 'PublicationContract', testPackage: 'atf.reporting',
+      title: 'The audit cannot be retained', method: 'rejectFailedPublication' });
+    await invocation.failure('Deliberate setup interruption', new Error('Owned setup failure'));
+    await invocation.cleanup('FAIL');
+    await invocation.finish('FAIL');
+    await mkdir(join(dirname(report.path), 'audit.json'));
+    await assert.rejects(report.flush(), /Cannot retain source-authored report evidence/);
+  } finally {
+    await assert.rejects(report.close(), /Report finalization already failed: Cannot retain source-authored report evidence/);
+  }
 });

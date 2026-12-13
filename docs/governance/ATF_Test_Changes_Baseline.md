@@ -587,3 +587,22 @@ testChanges:
       - atf-shop/src/evidence.ts
       - atf-shop/src/index.ts
 ```
+
+## REPORT-FINALIZATION-OUTCOME-EN
+
+```yaml
+testChanges:
+  - id: REPORT-FINALIZATION-OUTCOME-EN
+    status: VERIFIED
+    evidenceSha256: d61a589b096a1ca438612467fc00bbdb5d9b9689a7901dfc8182668caed20a1b
+    base: aa24b40a5cc7582db0e69bb44d3e18e418286c9f
+    expires: 2027-01-03
+    reason: Verify an independent report deadline and prevent a failed finalization from being accepted on close.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-core/src/configuration.ts
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java
+      - atf-reporting/src/transport.ts
+      - atf-reporting/test/publication.test.ts
+      - atf-reporting/test/transport.test.ts
+```

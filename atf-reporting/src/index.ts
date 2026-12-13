@@ -25,7 +25,8 @@ export class ReportRun {
 
   static async open(config: RunConfiguration, suite: string): Promise<ReportRun> {
     const started = performance.now();
-    const transport = new JavaReportTransport(config.root, Math.max(30_000, config.timeoutMs));
+    const transport = new JavaReportTransport(config.root, Math.max(30_000, config.timeoutMs), undefined,
+      config.reportFinalizeTimeoutMs);
     try {
       await transport.verify(config.root);
       const opened = await transport.send('open', { root: config.root, engine: config.engine, headless: config.headless,

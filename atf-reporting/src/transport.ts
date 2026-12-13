@@ -32,8 +32,9 @@ export class JavaReportTransport {
   #termination: Promise<void> | undefined;
   #disposal: Promise<void> | undefined;
 
-  constructor(root: string, private readonly timeoutMs: number, command?: BridgeCommand) {
-    if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2_147_483_647)
+  constructor(root: string, private readonly timeoutMs: number, command?: BridgeCommand,
+    private readonly finalizeTimeoutMs = 240_000) {
+    if (![timeoutMs, finalizeTimeoutMs].every(budget => Number.isInteger(budget) && budget > 0 && budget <= 2_147_483_647))
       throw new Error('REPORT-DEADLINE: Use a positive deadline within the Node timer range.');
     const bridge = command ?? { executable: javaCommand(), args: ['-cp', classpath(root), 'com.atf.reporting.bridge.Bridge'] };
     this.#child = spawn(bridge.executable, bridge.args, { cwd: root, windowsHide: true, detached: process.platform !== 'win32' });
@@ -89,7 +90,7 @@ export class JavaReportTransport {
   send(op: string, payload: JsonObject = {}): Promise<JsonObject> {
     if (this.#failure) return Promise.reject(this.#failure);
     if (this.#closing) return Promise.reject(new Error('Reporting bridge is closed.'));
-    const budget = renderOperations.has(op) ? Math.max(120_000, this.timeoutMs) : this.timeoutMs;
+    const budget = renderOperations.has(op) ? this.finalizeTimeoutMs : this.timeoutMs;
     const deadline = performance.now() + budget;
     const expired = new Error('REPORT-DEADLINE: ' + op + ' exceeded its queue and response budget of ' + budget + ' ms.');
     let activeId: number | undefined;
