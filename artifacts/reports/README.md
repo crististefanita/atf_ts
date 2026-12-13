@@ -4,12 +4,25 @@
 
 ## How to read a Shop report
 
-Choose a browser in the [Shop results](#shop-pliers-native-evidence) and open a scenario by its title.
+Download the Extent report from the [Shop results](#shop-pliers-flow-parity) and open it in your browser. Find the scenario by title.
 
 - **Actions.** Follow the browser steps from setup to the test body. Locate the first failed event when a run is interrupted.
 - **Validations.** Compare expected and observed values for each assertion. The single UI-only flow groups its comparisons in one validation.
 - **API evidence.** In scenarios with API checks, read the browser request, response and the comparisons made on them.
 - **Verdict.** Match the scenario to its entry in Node TAP. Audit JSON preserves the ordered steps and comparisons for independent inspection.
+
+<a id="shop-pliers-flow-parity"></a>
+
+## Shop flow qualification
+
+The six scenarios passed on each engine. Purchases used two in-stock Pliers and the account scenarios used fresh synthetic accounts. The source of each run was verified.
+
+[Run manifest](shop-pliers-flow-parity/manifest.json)
+
+| Engine | Extent | Native result | Audit and timing |
+| --- | --- | --- | --- |
+| Playwright | [Extent](shop-pliers-flow-parity/playwright/playwright-8b15f89b-8a41-4ca0-bfa1-36e3a11ec828/extent-report.html) | [Node TAP](shop-pliers-flow-parity/playwright/playwright-8b15f89b-8a41-4ca0-bfa1-36e3a11ec828/node-test.tap) | [Audit JSON](shop-pliers-flow-parity/playwright/playwright-8b15f89b-8a41-4ca0-bfa1-36e3a11ec828/audit.json) · [Lifecycle](shop-pliers-flow-parity/playwright/playwright-8b15f89b-8a41-4ca0-bfa1-36e3a11ec828/lifecycle.json) |
+| Selenium | [Extent](shop-pliers-flow-parity/selenium/selenium-821daab2-ccd8-4e0d-a3da-161b2af9515a/extent-report.html) | [Node TAP](shop-pliers-flow-parity/selenium/selenium-821daab2-ccd8-4e0d-a3da-161b2af9515a/node-test.tap) | [Audit JSON](shop-pliers-flow-parity/selenium/selenium-821daab2-ccd8-4e0d-a3da-161b2af9515a/audit.json) · [Lifecycle](shop-pliers-flow-parity/selenium/selenium-821daab2-ccd8-4e0d-a3da-161b2af9515a/lifecycle.json) |
 
 <a id="shop-pliers-native-evidence"></a>
 
