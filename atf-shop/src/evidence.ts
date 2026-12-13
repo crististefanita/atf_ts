@@ -12,6 +12,7 @@ export function route(exchange: NetworkExchange, method: string, pathname: strin
 
 export class ShopEvidence {
   #pending: Comparison[] = [];
+  #terminal = false;
   constructor(readonly ui: UiActions, private readonly unified: boolean, private readonly diagnostics: boolean) {}
 
   ready(control: Control) {
@@ -19,14 +20,19 @@ export class ShopEvidence {
   }
 
   async controls(elements: readonly Control[], interactive: readonly Control[] = []): Promise<Comparison[]> {
-    const rows: Comparison[] = [];
+    const rendered: Comparison[] = [];
+    const usable: Comparison[] = [];
     for (const control of elements) {
       const state = await this.ui.observe(controls[control]);
-      const enabled = !interactive.includes(control) || state.enabled;
-      rows.push(matches(controlName(control), interactive.includes(control) ? 'visible and enabled' : 'visible',
-        'visible=' + state.visible + ', enabled=' + state.enabled, state.visible && enabled));
+      const name = controlName(control);
+      rendered.push(matches('Rendered · ' + name, 'at least one visible element',
+        'count=' + state.count + ', visible=' + state.visible, state.count > 0 && state.visible));
+      if (interactive.includes(control)) {
+        usable.push(matches('Interactive · ' + name, 'visible and enabled',
+          'visible=' + state.visible + ', enabled=' + state.enabled, state.visible && state.enabled));
+      }
     }
-    return rows;
+    return [...rendered, ...usable];
   }
 
   async checkpoint(title: string, rows: readonly Comparison[], network: readonly NetworkValidation[] = []): Promise<void> {
@@ -35,12 +41,24 @@ export class ShopEvidence {
       return;
     }
     if (network.length) throw new Error('The consolidated UI-only flow cannot publish API validations.');
-    if (rows.some(row => !row.passed)) await this.ui.validate(title, [...this.#pending, ...rows]);
-    this.#pending.push(...rows);
+    this.#pending.push(...rows.map(row => ({ ...row, name: `${title} · ${row.name}` })));
+    if (rows.some(row => !row.passed)) await this.#publish('Purchase flow interrupted');
   }
 
   async finish(): Promise<void> {
-    if (this.unified) await this.ui.validate('Complete configured guest purchase flow', this.#pending);
+    if (this.unified && !this.#terminal) await this.#publish('Complete guest purchase flow');
+  }
+
+  async interrupted(primary: Error): Promise<void> {
+    if (!this.unified || this.#terminal || !this.#pending.length) return;
+    this.#pending.push(matches('Purchase completion', 'complete journey', 'interrupted before completion', false));
+    try { await this.#publish('Purchase flow interrupted'); }
+    catch (secondary) { suppress(primary, secondary); }
+  }
+
+  async #publish(title: string): Promise<void> {
+    this.#terminal = true;
+    await this.ui.validate(title, this.#pending);
   }
 
   async network(marker: number, predicate: (row: NetworkExchange) => boolean, name: string, mutation = false): Promise<NetworkExchange> {

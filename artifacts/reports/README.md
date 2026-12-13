@@ -1,5 +1,16 @@
 # Catalogul rapoartelor Extent
 
+<a id="read-shop-report"></a>
+
+## Cum citești un raport Shop
+
+Alege un browser din [rezultatele Shop](#shop-pliers-native-evidence) și deschide scenariul după titlu.
+
+- **Acțiuni.** Urmărește pașii din browser, de la pregătire la corpul testului. Un clic consemnează o acțiune.
+- **Validări.** Compară valoarea așteptată cu cea observată la fiecare aserțiune. Fluxul exclusiv UI grupează comparațiile într-o singură validare.
+- **Dovadă API.** În scenariile cu verificări API, găsești cererea din browser, răspunsul și comparațiile făcute pe baza lor.
+- **Verdict.** Regăsește scenariul în rezultatul Node TAP. Audit JSON păstrează pașii și comparațiile în ordine, pentru o verificare independentă.
+
 <a id="shop-pliers-native-evidence"></a>
 
 ## Dovezile Shop pe motoare
@@ -12,8 +23,8 @@ Verificarea sursei a confirmat că rezultatul provine din codul și mediul de ex
 
 | Motor | Extent | Dovezi originale |
 | --- | --- | --- |
-| Playwright | [Extent](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/extent-report.html) | [TAP](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/node-test.tap) · [Rezultat Node](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/native.json) |
-| Selenium | [Extent](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/extent-report.html) | [TAP](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/node-test.tap) · [Rezultat Node](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/native.json) |
+| Playwright | [Extent](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/extent-report.html) | [TAP](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/node-test.tap) · [Rezultat Node](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/native.json) · [Audit JSON](shop-pliers-native-evidence/playwright/playwright-94757e93-57de-41ef-b7e1-40868000ba4f/audit.json) |
+| Selenium | [Extent](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/extent-report.html) | [TAP](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/node-test.tap) · [Rezultat Node](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/native.json) · [Audit JSON](shop-pliers-native-evidence/selenium/selenium-18ab1166-9430-4595-8351-ea7d08914077/audit.json) |
 
 <a id="shop-pliers-current-source-20261209"></a>
 

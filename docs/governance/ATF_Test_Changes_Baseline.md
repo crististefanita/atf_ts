@@ -569,3 +569,21 @@ testChanges:
       - atf-governance/bridge/src/main/java/com/atf/governance/bridge/MarkdownLinkAudit.java
       - atf-governance/src/index.ts
 ```
+
+## Ruta Shop si lizibilitatea dovezii
+
+```yaml
+testChanges:
+  - id: SHOP-REPORT-PARITY-RO
+    status: VERIFIED
+    evidenceSha256: 600e43bfee1c2c28dc23b37fb6a9b79e84af945325bdfc54ee4f1480e0e15c12
+    base: 2faa1978a720e7f9b009b560540dde8f0f09fa3c
+    expires: 2027-01-03
+    reason: Verifica ruta produsului selectat si face validarile Shop pastrate lizibile pentru audit.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-shop/src/account.ts
+      - atf-shop/src/catalog.ts
+      - atf-shop/src/evidence.ts
+      - atf-shop/src/index.ts
+```

@@ -1,5 +1,5 @@
 import { compare, suppress, toError } from '@atf-ts/core';
-import { shopApi } from '@atf-ts/shop-contracts';
+import { matches, shopApi } from '@atf-ts/shop-contracts';
 import { controls as by } from './controls.js';
 import { route } from './evidence.js';
 import type { ShopEvidence } from './evidence.js';
@@ -31,7 +31,12 @@ export async function registerAccount(evidence: ShopEvidence, base: string, sett
   try {
     if (registration.status < 200 || registration.status > 299)
       throw new Error('Original registration request returned HTTP ' + registration.status + '.');
-    await ui.await('Registration returns to sign in', '/auth/login', () => ui.currentUrl(), url => new URL(url).pathname.startsWith('/auth/login'));
+    const signInPath = '/auth/login';
+    const path = await ui.await('Registration returns to sign in', 'page URL',
+      async () => new URL(await ui.currentUrl()).pathname, current => current.startsWith(signInPath));
+    await evidence.checkpoint('Registration returns to sign in', [
+      matches('Registration returns to sign in', 'path starts with ' + signInPath, path, path.startsWith(signInPath))
+    ]);
     for (const field of fields) await evidence.ready(field);
   } catch (problem) {
     const primary = toError(problem);

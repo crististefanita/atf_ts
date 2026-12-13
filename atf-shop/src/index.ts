@@ -1,3 +1,4 @@
+import { toError } from '@atf-ts/core';
 import type { UiActions } from '@atf-ts/ui';
 import { existingAccount, syntheticAccount } from './settings.js';
 import type { ShopSettings } from './settings.js';
@@ -40,9 +41,15 @@ export function bindScenario(scenario: Scenario, base: string, settings: ShopSet
     async run(ui: UiActions): Promise<void> {
       if (scenario.policy === 'catalog') return inspectFirstProduct(ui, base);
       if (!prepared || prepared.ui !== ui) throw new Error('Prepare the Shop journey in the same browser invocation.');
-      const product = await prepareProduct(prepared, base, settings, api);
-      await new Checkout(prepared, settings, product, authenticated, api).complete();
-      await prepared.finish();
+      try {
+        const product = await prepareProduct(prepared, base, settings, api);
+        await new Checkout(prepared, settings, product, authenticated, api).complete();
+        await prepared.finish();
+      } catch (failure) {
+        const primary = toError(failure);
+        await prepared.interrupted(primary);
+        throw primary;
+      }
     }
   };
 }
