@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: selectedProductKeepsItsIdentityOnTheDetailPage
+ok 1 - selectedProductKeepsItsIdentityOnTheDetailPage
+  ---
+  duration_ms: 134751.5509
+  type: 'test'
+  ...
+# Subtest: configuredGuestCanCompletePurchase
+ok 2 - configuredGuestCanCompletePurchase
+  ---
+  duration_ms: 190634.8981
+  type: 'test'
+  ...
+# Subtest: configuredGuestCanCompletePurchaseWithUiEvidenceOnly
+ok 3 - configuredGuestCanCompletePurchaseWithUiEvidenceOnly
+  ---
+  duration_ms: 255561.9308
+  type: 'test'
+  ...
+# Subtest: configuredGuestCompletesOneUiOnlyFlow
+ok 4 - configuredGuestCompletesOneUiOnlyFlow
+  ---
+  duration_ms: 152160.0823
+  type: 'test'
+  ...
+# Subtest: newAccountCanCompletePurchase
+ok 5 - newAccountCanCompletePurchase
+  ---
+  duration_ms: 190500.3794
+  type: 'test'
+  ...
+# Subtest: existingAccountCanCompletePurchase
+ok 6 - existingAccountCanCompletePurchase
+  ---
+  duration_ms: 128560.4635
+  type: 'test'
+  ...
+# Extent: C:\\work\\3\\atlas\\cluster-live-parity\\qualification-pliers\\parity-refresh\\atf_ts\\selenium\\reports\\selenium-821daab2-ccd8-4e0d-a3da-161b2af9515a\\extent-report.html
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1126042.5191
