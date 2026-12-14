@@ -5,3 +5,6 @@ target/
 .env
 .env.*
 *.tsbuildinfo
+
+# Test report output
+/artifacts/runs/

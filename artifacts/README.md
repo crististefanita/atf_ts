@@ -10,3 +10,5 @@ The report path printed by the runner identifies the original Extent HTML for th
 
 - [Report catalog](reports/README.md)
 - [Reporting owner](../docs/Reporting.md)
+
+The [shared report storage check](../.github/workflows/report-artifacts.yml) verifies the destinations in the [project profile](../config/atf-report-artifacts.json).
