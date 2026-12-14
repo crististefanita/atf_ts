@@ -1,5 +1,11 @@
 # Active feedback
 
+## Open Shop feedback
+
+| ID | Priority | Owner | Observation and closure criterion |
+| --- | --- | --- | --- |
+| <a id="shop-terminal-rendering"></a>TS-014 | P2 | [Shop](../../atf-shop/README.md) | Payment and confirmation retain their text verdict. The port’s evidence omits the two rendered comparisons that Java measures using element count and area. The component check retains both comparisons in the existing checkpoints and rejects a zero-area observation. The consolidated UI flow keeps them in its one checkpoint. [Implementation](../../atf-shop/src/checkout.ts#L104) · [Java reference](https://github.com/crististefanita/atf_j8/blob/main/atf-shop/src/main/java/com/atf/shop/flow/CheckoutStage.java#L119) |
+
 ## Framework verification
 
 ATF_TS owns its scenario identities, runtime configuration and native checks. Recheck the behavior and both editions of the guide when a contract changes.
