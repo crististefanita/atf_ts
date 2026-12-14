@@ -1,5 +1,11 @@
 # Feedback activ
 
+## Feedback Shop deschis
+
+| ID | Prioritate | Responsabil | Observație și criteriu de închidere |
+| --- | --- | --- | --- |
+| <a id="shop-terminal-rendering"></a>TS-014 | P2 | [Shop](../../atf-shop/README.md) | Plata și confirmarea păstrează verdictul textual. Dovezile din port omit comparațiile de randare pentru cele două elemente pe care Java le verifică prin număr și arie. Verificarea de componentă păstrează ambele comparații în checkpointurile existente și respinge o observație cu arie zero. Fluxul UI consolidat le grupează în același checkpoint. [Implementare](../../atf-shop/src/checkout.ts#L104) · [Reperul Java](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/src/main/java/com/atf/shop/flow/CheckoutStage.java#L119) |
+
 ## Verificarea frameworkului
 
 ATF_TS deține identitățile scenariilor, configurarea de execuție și verificările native. Reverifică comportamentul și ambele ediții ale ghidului când se schimbă un contract.
