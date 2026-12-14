@@ -10,3 +10,5 @@ Calea afișată de runner identifică HTML-ul Extent original pentru acea rulare
 
 - [Catalogul rapoartelor](reports/README.md)
 - [Responsabilul raportării](../docs/Reporting.md)
+
+[Controlul comun pentru rapoarte](../.github/workflows/report-artifacts.yml) verifică destinațiile din [profilul proiectului](../config/atf-report-artifacts.json).
