@@ -1,48 +1,26 @@
 {
   "libraries": [
     {
-      "jar": "lib/atf-reporting-1.0.0-j31.jar",
-      "pom": "lib/atf-reporting-1.0.0-j31.pom",
-      "jarSha256": "51ae7dc147990dedc67ed7b443acd51df1ff164ab6b56266d85ba386392a567f",
-      "pomSha256": "5c9b68b7f58b582aee24206a15e29884ecd1fa8b92c51804c17c620704545582",
-      "coordinate": "atf.api:atf-reporting:1.0.0-j31",
+      "coordinate": "atf.api:atf-reporting:1.0.0-j34",
+      "jar": "lib/atf-reporting-1.0.0-j34.jar",
+      "pom": "lib/atf-reporting-1.0.0-j34.pom",
+      "jarSha256": "a1c0a3f507f5d71a64aded55e05aac79cd7519c47e04019edc9ff18a5cf145c4",
+      "pomSha256": "da477cc83354d7dbf0e6c7a5f6ce106354e51cafa73081ab58822a22c115f6f0",
       "producer": "atf_j0",
-      "producerHead": "b26a24d3a6ac3d8a793aa3a45a37aee8ffa0abe4",
+      "producerHead": "19dfb53d01322fa23344f0fa97c561fe3f717125",
       "producerModule": "atf-reporting",
-      "producerSource": "https://github.com/crististefanita/atf_j0/tree/b26a24d3a6ac3d8a793aa3a45a37aee8ffa0abe4/atf-reporting",
-      "distribution": "Derived parentless publication from the named producer baseline. Compact navigation and evidence insets are library changes. The evidence contract computes the exact Locale.ROOT RESPONSE DURATION marker once per HTML evaluation. The source archive contains the actual published Java/resources and versioned POM.",
-      "nativeTests": 133,
+      "producerSource": "https://github.com/crististefanita/atf_j0/tree/19dfb53d01322fa23344f0fa97c561fe3f717125/atf-reporting",
+      "producerDossier": "https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j34/README.md",
+      "producerArchiveSha256": "3690959e6985520c90efc60bec6153c3b4a15783a19b6e6f0d8dbb3e64423736",
+      "distribution": "flat Maven pair",
+      "sourceIncluded": false,
+      "javaRelease": 21,
+      "nativeTests": 134,
       "nativeTestFailures": 0,
       "nativeTestErrors": 0,
       "nativeTestSkips": 0,
-      "allocationControls": 10,
-      "javaRelease": 21,
-      "reproducibility": "Producer native verification passed 133 tests in 19 original XML suites. The staged publication uses the recorded tested source bytes; repeat-build binary identity is not claimed.",
-      "acceptanceBoundary": "Producer controls qualify the library; consumer acceptance requires new both-engine native results and actual TAB MCP geometry.",
-      "sourceArchive": "lib/atf-reporting-1.0.0-j31-sources.jar",
-      "sourceArchiveSha256": "4c0362247dcde5842b5550817c284a38862fbe0012748af9d941e6fbd48a58cd",
-      "modifiedProducerInputs": [
-        {
-          "path": "pom.xml",
-          "sha256": "5c9b68b7f58b582aee24206a15e29884ecd1fa8b92c51804c17c620704545582"
-        },
-        {
-          "path": "src/main/resources/atf/reporting/css/theme-navigation.css",
-          "sha256": "64e8522db6e4c82131015b0a6e02edd8ae072c8b3f661ea4944c85a3fa73a818"
-        },
-        {
-          "path": "src/test/java/atf/reporting/standalone/ReportingStandaloneEvidenceLayoutTest.java",
-          "sha256": "15c449a934062e3affd024e0a645a0075b7f0eb15d9e31f4dff7b7a6f11f3699"
-        },
-        {
-          "path": "src/main/java/atf/reporting/artifact/contract/ReportArtifactEvidenceContracts.java",
-          "sha256": "82f6edf4c09ffeda5038e10db0e870f9ad8c244d8508d802e06ce607c8f9c06a"
-        },
-        {
-          "path": "src/test/java/atf/reporting/standalone/artifact/ReportingStandaloneDurationMarkerTest.java",
-          "sha256": "e314ee1d53d89a7768dd36b0ac638aa43068e24f15117ef42cb81913f5042ef0"
-        }
-      ]
+      "sourceArchive": "lib/atf-reporting-1.0.0-j34-sources.jar",
+      "sourceArchiveSha256": "281ee1c8410a78dd87b2539edce1dd71aaa2472a8301e0a555ec036649804242"
     }
   ],
   "governanceLibrary": {
@@ -6442,6 +6420,13 @@
           "role": "Qualified neutral lexical dependency; 313 producer native tests, independent byte-identical production rebuild, no removed c5 protected/public signatures."
         }
       ]
+    }
+  ],
+  "historicalLibraries": [
+    {
+      "coordinate": "atf.api:atf-reporting:1.0.0-j31",
+      "jarSha256": "51ae7dc147990dedc67ed7b443acd51df1ff164ab6b56266d85ba386392a567f",
+      "pomSha256": "5c9b68b7f58b582aee24206a15e29884ecd1fa8b92c51804c17c620704545582"
     }
   ]
 }
