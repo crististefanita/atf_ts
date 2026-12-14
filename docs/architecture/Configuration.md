@@ -13,7 +13,7 @@ Proprietățile proiectului sunt citite o singură dată înaintea rulării. Var
 | ui.browser.binary | ATF_UI_BROWSER_BINARY | Browserul SDK sau Chrome din sistem |
 | ui.driver.binary | ATF_UI_DRIVER_BINARY | Selenium Manager |
 | app.base.url | ATF_APP_BASE_URL | Demo Shop configurat |
-| reports.directory | ATF_REPORTS_DIRECTORY | target/atf-reports |
+| reports.directory | ATF_REPORTS_DIRECTORY | artifacts/runs |
 
 Adresa `app.base.url` trebuie să fie HTTP(S) absolută, cu gazdă explicită. Parserul respinge credențialele, caracterele de control și secvențele `%` invalide.
 
