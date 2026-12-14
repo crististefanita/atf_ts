@@ -13,7 +13,7 @@ Project properties are read once before opening a run. Approved environment keys
 | ui.browser.binary | ATF_UI_BROWSER_BINARY | SDK browser or system Chrome |
 | ui.driver.binary | ATF_UI_DRIVER_BINARY | Selenium Manager |
 | app.base.url | ATF_APP_BASE_URL | Configured Shop demo |
-| reports.directory | ATF_REPORTS_DIRECTORY | target/atf-reports |
+| reports.directory | ATF_REPORTS_DIRECTORY | artifacts/runs |
 
 `app.base.url` requires an absolute HTTP(S) address with an explicit host. The parser rejects credentials, control characters and invalid `%` escapes.
 
