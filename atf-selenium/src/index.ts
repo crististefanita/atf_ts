@@ -1,8 +1,8 @@
 import { Builder, By, logging } from 'selenium-webdriver';
 import type { WebElement } from 'selenium-webdriver';
 import chrome from 'selenium-webdriver/chrome.js';
-import { durableTrafficOptions, TrafficJournal } from '@atf-ts/api';
-import type { RequestEvidence } from '@atf-ts/api';
+import { chromiumNetwork, durableTrafficOptions, PassiveTraffic } from '@atf-ts/api';
+import type { NetworkEvent } from '@atf-ts/api';
 import { ABSENT, suppress, toError } from '@atf-ts/core';
 import type { RunConfiguration } from '@atf-ts/core';
 import { readElement } from '@atf-ts/ui';
@@ -40,11 +40,9 @@ export async function openSelenium(config: RunConfiguration): Promise<UiEngine> 
 function locator(selector: string): By {
   return selector.startsWith('xpath=') ? By.xpath(selector.slice(6)) : By.css(selector);
 }
-type Pending = { request: RequestEvidence; status?: number; type?: string };
-
 class SeleniumEngine implements UiEngine {
-  #traffic = new TrafficJournal();
-  #requests = new Map<string, Pending>();
+  #traffic: PassiveTraffic | undefined;
+  #closing: Promise<void> | undefined;
   constructor(private readonly driver: chrome.Driver, private readonly timeout: number, readonly description: string) {}
 
   async navigate(url: string) { await this.driver.get(url); }
@@ -95,87 +93,38 @@ class SeleniumEngine implements UiEngine {
   async currentUrl() { return this.driver.getCurrentUrl(); }
   async screenshot() { return Buffer.from(await this.driver.takeScreenshot(), 'base64'); }
   async captureTraffic(origin: string) {
-    await this.driver.sendAndGetDevToolsCommand('Network.enable', durableTrafficOptions);
-    await this.driver.manage().logs().get(logging.Type.PERFORMANCE);
-    this.#requests.clear();
-    this.#traffic.capture(origin);
+    if (this.#closing || this.#traffic) throw new Error('Browser is closed or traffic capture is already active.');
+    const traffic = new PassiveTraffic(origin, id => this.driver.sendAndGetDevToolsCommand(chromiumNetwork.readBody, { requestId: id }));
+    await this.driver.sendAndGetDevToolsCommand(chromiumNetwork.enable, durableTrafficOptions);
+    try {
+      await this.driver.manage().logs().get(logging.Type.PERFORMANCE);
+    } catch (problem) {
+      const primary = toError(problem);
+      try { await this.driver.sendAndGetDevToolsCommand(chromiumNetwork.disable, {}); }
+      catch (secondary) { suppress(primary, secondary); }
+      throw primary;
+    }
+    this.#traffic = traffic;
   }
-  async trafficMarker() {
-    await this.drain();
-    return this.#traffic.marker();
-  }
-  async trafficSince(marker: number) {
-    await this.drain();
-    return this.#traffic.since(marker);
-  }
-  async trafficDiagnosticsSince(marker: number) {
-    await this.drain();
-    return this.#traffic.diagnosticsSince(marker);
-  }
-  async close() { await this.driver.quit(); }
 
-  private async drain(): Promise<void> {
-    if (!this.#traffic.active) return;
+  async trafficMarker() { return (await this.observeTraffic()).journal.marker(); }
+  async trafficSince(marker: number) { return (await this.observeTraffic()).journal.since(marker); }
+  async trafficDiagnosticsSince(marker: number) { return (await this.observeTraffic()).journal.diagnosticsSince(marker); }
+  close() { return this.#closing ??= this.driver.quit(); }
+
+  private get traffic(): PassiveTraffic {
+    if (!this.#traffic) throw new Error('Traffic capture is not active.');
+    return this.#traffic;
+  }
+
+  private async observeTraffic(): Promise<PassiveTraffic> {
+    const traffic = this.traffic;
     const entries = await this.driver.manage().logs().get(logging.Type.PERFORMANCE);
     for (const entry of entries) {
-      const { message } = JSON.parse(entry.message) as { message?: ChromeEvent };
-      const params = message?.params;
-      const id = params?.requestId;
-      if (!id || !message) continue;
-      if (message.method === 'Network.requestWillBeSent' && params.request) {
-        const { method, url, postData } = params.request;
-        const request = this.#traffic.request(method, url, postData);
-        if (request) {
-          this.#requests.set(id, { request });
-          if (this.#requests.size > 512) {
-            const oldest = this.#requests.keys().next().value;
-            if (oldest) this.#requests.delete(oldest);
-          }
-        } else this.#requests.delete(id);
-        continue;
-      }
-      const pending = this.#requests.get(id);
-      if (!pending) continue;
-      if (message.method === 'Network.responseReceived' && params.response) {
-        pending.status = params.response.status;
-        pending.type = params.response.mimeType;
-      }
-      if (message.method === 'Network.loadingFinished') {
-        this.#requests.delete(id);
-        if (pending.status !== undefined) await this.finish(id, pending, pending.status);
-      }
-      if (message.method === 'Network.loadingFailed') {
-        this.#requests.delete(id);
-        this.#traffic.issue(pending.request.sequence, 'Browser request did not complete.');
-      }
+      const { message } = JSON.parse(entry.message) as { message?: NetworkEvent };
+      if (message?.params) traffic.accept(message);
     }
+    await traffic.flush();
+    return traffic;
   }
-
-  private async finish(id: string, pending: Pending, status: number): Promise<void> {
-    let body: string | undefined;
-    let unavailable = false;
-    const type = pending.type ?? '';
-    if (/\bjson\b/i.test(type)) {
-      try {
-        const result: unknown = await this.driver.sendAndGetDevToolsCommand('Network.getResponseBody', { requestId: id });
-        if (result && typeof result === 'object' && 'body' in result && typeof result.body === 'string') {
-          const base64 = 'base64Encoded' in result && result.base64Encoded === true;
-          if (result.body.length <= (base64 ? 87_384 : 65_536))
-            body = base64 ? Buffer.from(result.body, 'base64').toString('utf8') : result.body;
-        }
-        unavailable = body === undefined;
-      } catch { unavailable = true; }
-    }
-    if (unavailable) this.#traffic.issue(pending.request.sequence, 'Browser response body could not be retained.');
-    this.#traffic.finish(pending.request, status, type, body, unavailable);
-  }
-}
-
-interface ChromeEvent {
-  method: string;
-  params: {
-    requestId?: string;
-    request?: { method: string; url: string; postData?: string };
-    response?: { status: number; mimeType: string };
-  };
 }
