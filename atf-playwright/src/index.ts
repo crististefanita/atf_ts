@@ -56,12 +56,13 @@ class PlaywrightEngine implements UiEngine {
     if (this.#closing || this.#traffic) throw new Error('Browser is closed or traffic capture is already active.');
     let session: CDPSession | undefined;
     let pump: CDPSession | undefined;
+    let accepting = true;
     try {
       const pageSession = await this.context.newCDPSession(this.page);
       session = pageSession;
       const traffic = new PassiveTraffic(origin, id => pageSession.send(chromiumNetwork.readBody, { requestId: id }));
       for (const method of Object.values(chromiumNetwork.events)) pageSession.on(method, params => {
-        if (this.#eventFailure) return;
+        if (!accepting || this.#eventFailure) return;
         try { traffic.accept({ method, params }); }
         catch (problem) { this.#eventFailure = toError(problem); }
       });
@@ -73,6 +74,7 @@ class PlaywrightEngine implements UiEngine {
       this.#eventPump = pump;
       this.#traffic = traffic;
     } catch (problem) {
+      accepting = false;
       this.#eventFailure = undefined;
       await release([() => session?.detach(), () => pump?.detach()], toError(problem));
     }
