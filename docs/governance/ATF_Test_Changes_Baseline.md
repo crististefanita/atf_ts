@@ -633,3 +633,37 @@ testChanges:
       - atf-reporting/test/publication.test.ts
       - atf-reporting/test/transport.test.ts
 ```
+
+<a id="reporting-bridge-publication"></a>
+## Reporting bridge publication
+
+<details>
+<summary><strong>Verified bridge controls</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-REPORTING-J35-EN
+    status: VERIFIED
+    evidenceSha256: 075dc6ff43dad1a8c131ad15029ef2382415caec8003d54cdb68a7b1aaa92817
+    base: bdb67bda142d5de682fa0999d1f3636cf5df6d00
+    expires: 2026-12-30
+    reason: Bind the TypeScript launcher and Maven bridge to the reviewed Reporting publication.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-reporting/bridge/pom.xml
+      - atf-reporting/src/transport.ts
+      - scripts/build-bridges.mjs
+  - id: TS-REPORTING-J35-RO
+    status: VERIFIED
+    evidenceSha256: 9409dc1b2f2420be5490a2dc3e212328d8beea98a43583d83cde96db685af849
+    base: d2b720bebf1c037bf0dae3c95217bb788fa74987
+    expires: 2026-12-30
+    reason: Bind the TypeScript launcher and Maven bridge to the reviewed Reporting publication.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-reporting/bridge/pom.xml
+      - atf-reporting/src/transport.ts
+      - scripts/build-bridges.mjs
+```
+
+</details>
