@@ -4,7 +4,7 @@
 
 | ID | Prioritate | Responsabil | Observație și criteriu de închidere |
 | --- | --- | --- | --- |
-| <a id="shop-terminal-rendering"></a>TS-014 | P2 | [Shop](../../atf-shop/README.md) | Plata și confirmarea păstrează verdictul textual. Dovezile din port omit comparațiile de randare pentru cele două elemente pe care Java le verifică prin număr și arie. Verificarea de componentă păstrează ambele comparații în checkpointurile existente și respinge o observație cu arie zero. Fluxul UI consolidat le grupează în același checkpoint. [Implementare](../../atf-shop/src/checkout.ts#L104) · [Reperul Java](https://github.com/crististefanita/atf_j8/blob/main_RO/atf-shop/src/main/java/com/atf/shop/flow/CheckoutStage.java#L119) |
+| <a id="shop-terminal-rendering"></a>TS-014 | P2 | [Shop](../../atf-shop/README.md) | Plata și confirmarea păstrează verdictul textual. Dovezile din port omit comparațiile de randare pentru cele două elemente pe care Java le verifică prin număr și arie. Verificarea de componentă păstrează ambele comparații în checkpointurile existente și respinge o observație cu arie zero. Fluxul UI consolidat le grupează în același checkpoint. [Implementare](../../atf-shop/src/checkout.ts#L104) · [Reperul Java](https://github.com/crististefanita/atf_j8/blob/main/atf-shop/src/main/java/com/atf/shop/flow/CheckoutStage.java#L119) |
 
 ## Verificarea frameworkului
 
@@ -42,3 +42,32 @@ Testul de componentă API confirmă că termenul întrerupe citirea corpului blo
 
 - [Capturarea și reluarea RAG](../RAG.md)
 - [Selecția testelor](Testing_Selection_Review.md)
+
+<details>
+<summary><strong>Revizie activă · publicația pentru puntea Reporting</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-REPORTING-J35-EN
+    status: ACTIVE
+    base: bdb67bda142d5de682fa0999d1f3636cf5df6d00
+    expires: 2026-12-30
+    reason: Bind the TypeScript launcher and Maven bridge to the reviewed Reporting publication.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-reporting/bridge/pom.xml
+      - atf-reporting/src/transport.ts
+      - scripts/build-bridges.mjs
+  - id: TS-REPORTING-J35-RO
+    status: ACTIVE
+    base: d2b720bebf1c037bf0dae3c95217bb788fa74987
+    expires: 2026-12-30
+    reason: Bind the TypeScript launcher and Maven bridge to the reviewed Reporting publication.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-reporting/bridge/pom.xml
+      - atf-reporting/src/transport.ts
+      - scripts/build-bridges.mjs
+```
+
+</details>

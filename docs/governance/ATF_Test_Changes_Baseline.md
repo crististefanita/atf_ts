@@ -574,6 +574,18 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: SHOP-REPORT-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: 1e2404d2322f3a6c1b89279569c7a0489a42054f9696f5a6f5833719ee27a8d5
+    base: 3c7fe2babeb43b4773d0dfbb8c8e93385a9d8937
+    expires: 2027-01-03
+    reason: Preserve the selected product route and make retained Shop checkpoints independently readable.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-shop/src/account.ts
+      - atf-shop/src/catalog.ts
+      - atf-shop/src/evidence.ts
+      - atf-shop/src/index.ts
   - id: SHOP-REPORT-PARITY-RO
     status: VERIFIED
     evidenceSha256: 600e43bfee1c2c28dc23b37fb6a9b79e84af945325bdfc54ee4f1480e0e15c12
@@ -588,10 +600,25 @@ testChanges:
       - atf-shop/src/index.ts
 ```
 
-## REPORT-FINALIZATION-OUTCOME-RO
+<a id="report-finalization-outcome-en"></a>
+<a id="report-finalization-outcome-ro"></a>
+## REPORT-FINALIZATION-OUTCOME
 
 ```yaml
 testChanges:
+  - id: REPORT-FINALIZATION-OUTCOME-EN
+    status: VERIFIED
+    evidenceSha256: d61a589b096a1ca438612467fc00bbdb5d9b9689a7901dfc8182668caed20a1b
+    base: aa24b40a5cc7582db0e69bb44d3e18e418286c9f
+    expires: 2027-01-03
+    reason: Verify an independent report deadline and prevent a failed finalization from being accepted on close.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-core/src/configuration.ts
+      - atf-reporting/bridge/src/main/java/com/atf/reporting/bridge/ReportRun.java
+      - atf-reporting/src/transport.ts
+      - atf-reporting/test/publication.test.ts
+      - atf-reporting/test/transport.test.ts
   - id: REPORT-FINALIZATION-OUTCOME-RO
     status: VERIFIED
     evidenceSha256: 177006079d25eb56d2b065d91d4b630061ef6539464ad22ca0a70516f4a5caf2

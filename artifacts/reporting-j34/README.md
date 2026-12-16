@@ -4,4 +4,4 @@ Verificarea acoperă build-ul punții Java și probă pe JAR-ul distribuit. Prob
 
 - [Verificarea consumatorului](verification.json)
 - [Ghidul local al librăriei](../../lib/README.md)
-- [Dosarul producătorului](https://github.com/crististefanita/atf_j0/blob/main_RO/release/reporting/1.0.0-j34/README.md)
+- [Dosarul producătorului](https://github.com/crististefanita/atf_j0/blob/main/release/reporting/1.0.0-j34/README.md)

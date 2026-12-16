@@ -5,7 +5,7 @@ import { accessSync, constants, existsSync, readFileSync, readdirSync, realpathS
 import { delimiter, join } from 'node:path';
 import { createInterface } from 'node:readline';
 
-const jar = 'atf-reporting-1.0.0-j34.jar';
+const jar = 'atf-reporting-1.0.0-j35.jar';
 const renderOperations = new Set(['flush', 'audit', 'close']);
 const terminationBudgetMs = 5_000;
 const windowsTreeBudgetMs = 20_000;
@@ -53,7 +53,7 @@ export class JavaReportTransport {
   async verify(root: string): Promise<void> {
     const hello = await this.send('hello');
     const expected = createHash('sha256').update(readFileSync(join(root, 'lib', jar))).digest('hex');
-    if (hello.protocol !== 1 || hello.coordinate !== 'atf.api:atf-reporting:1.0.0-j34' || hello.jarSha256 !== expected)
+    if (hello.protocol !== 1 || hello.coordinate !== 'atf.api:atf-reporting:1.0.0-j35' || hello.jarSha256 !== expected)
       throw new Error('The active renderer differs from the pinned Reporting JAR.');
   }
 
