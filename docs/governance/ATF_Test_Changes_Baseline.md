@@ -667,3 +667,20 @@ testChanges:
 ```
 
 </details>
+
+## TS-SHOP-PARITY-EN
+
+```yaml
+testChanges:
+  - id: TS-SHOP-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: 89cf9629066900eaf5400021552ce8778cc0396abcdd865648b59826b00e6f6f
+    base: 38ed373a32ec536c51f701014f1a0c26a653f18b
+    expires: 2027-01-08
+    reason: Apply the approved Shop contract repair and run the existing native gate for its exact protected paths.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-shop-contracts/test/contracts.test.ts
+      - atf-shop-contracts/test/shop-acceptance.json
+      - atf-shop/src/settings.ts
+```
