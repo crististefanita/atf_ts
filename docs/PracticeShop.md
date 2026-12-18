@@ -15,6 +15,8 @@ The amount follows the dollar sign directly. An order requires a nonblank JSON s
 
 Set `ATF_SHOP_PRODUCT_NAME` to the exact name of an in-stock purchase product before qualification. Keep that product and quantity for both engines and record the selected identity with the original results.
 
+The product heading and ECO badge are read separately. The name comparison remains exact and the selected route and API identity are still checked.
+
 ## Account fixture
 
 The existing-account case uses a project-local ignored fixture. Provisioning is explicit and refuses to overwrite an existing account file.
