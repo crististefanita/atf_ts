@@ -42,18 +42,3 @@ The API component test now proves that the deadline aborts a blocked response bo
 
 - [RAG capture and replay](../RAG.md)
 - [Testing selection](Testing_Selection_Review.md)
-
-## TS-SHOP-COMPONENTS-EN
-
-```yaml
-testChanges:
-  - id: TS-SHOP-COMPONENTS-EN
-    status: ACTIVE
-    base: 7a0458f88c0b68b880f31de744ff4aba916454c5
-    expires: 2027-01-08
-    reason: Apply the requested Shop change and verify its exact protected paths with the native selection.
-    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
-    paths:
-      - atf-shop/src/catalog.ts
-      - atf-shop/test/scenario-contract.test.ts
-```
