@@ -42,18 +42,3 @@ Testul de componentă API confirmă că termenul întrerupe citirea corpului blo
 
 - [Capturarea și reluarea RAG](../RAG.md)
 - [Selecția testelor](Testing_Selection_Review.md)
-
-## TS-SHOP-COMPONENTS-RO
-
-```yaml
-testChanges:
-  - id: TS-SHOP-COMPONENTS-RO
-    status: ACTIVE
-    base: 2c178fb04929e56a3089a63e45dd1c499fcfc14a
-    expires: 2027-01-08
-    reason: Aplică schimbarea Shop cerută și verifică exact căile protejate în selecția nativă.
-    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
-    paths:
-      - atf-shop/src/catalog.ts
-      - atf-shop/test/scenario-contract.test.ts
-```

@@ -684,3 +684,19 @@ testChanges:
       - atf-shop-contracts/test/shop-acceptance.json
       - atf-shop/src/settings.ts
 ```
+
+## TS-SHOP-COMPONENTS-RO
+
+```yaml
+testChanges:
+  - id: TS-SHOP-COMPONENTS-RO
+    status: VERIFIED
+    evidenceSha256: 79c5f3b3f9e8418bf3837352b80cb42acbac15f23aa674376a9efaecf932ed58
+    base: 2c178fb04929e56a3089a63e45dd1c499fcfc14a
+    expires: 2027-01-08
+    reason: Aplică schimbarea Shop cerută și verifică exact căile protejate în selecția nativă.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-shop/src/catalog.ts
+      - atf-shop/test/scenario-contract.test.ts
+```
