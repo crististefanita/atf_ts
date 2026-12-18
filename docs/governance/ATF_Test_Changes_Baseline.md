@@ -683,6 +683,17 @@ testChanges:
       - atf-shop-contracts/test/contracts.test.ts
       - atf-shop-contracts/test/shop-acceptance.json
       - atf-shop/src/settings.ts
+  - id: TS-SHOP-PARITY-RO
+    status: VERIFIED
+    evidenceSha256: 9db924997a53da52cd73748b39ab511b79fa94adb7f5a537d847b4cbfa8af929
+    base: a6748a18099c25580965c5a13c347587c587a5f6
+    expires: 2027-01-08
+    reason: Aplică remedierea aprobată a contractului Shop și verifică prin poarta nativă căile protejate declarate.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-shop-contracts/test/contracts.test.ts
+      - atf-shop-contracts/test/shop-acceptance.json
+      - atf-shop/src/settings.ts
 ```
 
 ## TS-SHOP-COMPONENTS-EN
@@ -699,6 +710,16 @@ testChanges:
     paths:
       - atf-shop/src/catalog.ts
       - atf-shop/test/scenario-contract.test.ts
+  - id: TS-SHOP-COMPONENTS-RO
+    status: VERIFIED
+    evidenceSha256: 79c5f3b3f9e8418bf3837352b80cb42acbac15f23aa674376a9efaecf932ed58
+    base: 2c178fb04929e56a3089a63e45dd1c499fcfc14a
+    expires: 2027-01-08
+    reason: Aplică schimbarea Shop cerută și verifică exact căile protejate în selecția nativă.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-shop/src/catalog.ts
+      - atf-shop/test/scenario-contract.test.ts
 ```
 
 ## TS-EXTENT-AUDIT-EN
@@ -711,6 +732,16 @@ testChanges:
     base: 2ec43be975f2280a7f21d36164ec7e21c679d575
     expires: 2027-01-08
     reason: Distinguish an interrupted Extent verifier from the original native verdict.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-reporting/src/transport.ts
+      - atf-reporting/test/publication.test.ts
+  - id: TS-EXTENT-AUDIT-RO
+    status: VERIFIED
+    evidenceSha256: 400fb7ad9f128796bf5c87b9b55448a675f5f134e926ab3dd1bdec043ba590b7
+    base: 5f99db885216a12ba326f5b5a0753d3780aa2cbb
+    expires: 2027-01-08
+    reason: Distinge întreruperea verificatorului Extent de verdictul testelor deja păstrat.
     proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
     paths:
       - atf-reporting/src/transport.ts
