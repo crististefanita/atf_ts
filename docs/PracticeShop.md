@@ -13,6 +13,8 @@ Aceeași identitate de scenariu și aceleași valori așteptate se aplică ambel
 
 Suma urmează imediat după semnul dolarului. Comanda cere un ID textual nevid și o factură care coincide cu confirmarea din UI. [Probele de contract Node](../atf-shop-contracts/test/contracts.test.ts)
 
+Setează `ATF_SHOP_PRODUCT_NAME` la numele exact al unui produs în stoc înainte de calificare. Păstrează produsul și cantitatea pe ambele motoare și consemnează identitatea în dovada rulării.
+
 ## Contul de test
 
 Cazul cu un cont existent folosește un fișier local ignorat de Git. Pregătirea se face explicit și refuză suprascrierea contului existent.

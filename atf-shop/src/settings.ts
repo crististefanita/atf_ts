@@ -29,7 +29,9 @@ export function shopSettings(root: string): ShopSettings {
   const rel = relative(root, accountFile);
   if (isAbsolute(configured) || rel === '..' || /^\.\.[\\/]/.test(rel) || !accountFile.endsWith('.local.properties'))
     throw new Error('Shop account credentials must use a project-relative .local.properties file.');
-  return { api: api.origin, product: required('product.name'), quantity, payment, accountFile,
+  const product = (process.env.ATF_SHOP_PRODUCT_NAME ?? required('product.name')).trim();
+  if (!product) throw new Error('Shop product name must contain text.');
+  return { api: api.origin, product, quantity, payment, accountFile,
     guest: { email: required('guest.email'), firstName: required('guest.firstName'), lastName: required('guest.lastName') },
     billing: { country: required('billing.country'), postalCode: required('billing.postalCode'), houseNumber: required('billing.houseNumber'),
       street: required('billing.street'), city: required('billing.city'), state: required('billing.state') } };
