@@ -672,6 +672,17 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: TS-SHOP-PARITY-EN
+    status: VERIFIED
+    evidenceSha256: 89cf9629066900eaf5400021552ce8778cc0396abcdd865648b59826b00e6f6f
+    base: 38ed373a32ec536c51f701014f1a0c26a653f18b
+    expires: 2027-01-08
+    reason: Apply the approved Shop contract repair and run the existing native gate for its exact protected paths.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-shop-contracts/test/contracts.test.ts
+      - atf-shop-contracts/test/shop-acceptance.json
+      - atf-shop/src/settings.ts
   - id: TS-SHOP-PARITY-RO
     status: VERIFIED
     evidenceSha256: 9db924997a53da52cd73748b39ab511b79fa94adb7f5a537d847b4cbfa8af929
@@ -689,6 +700,16 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: TS-SHOP-COMPONENTS-EN
+    status: VERIFIED
+    evidenceSha256: 9f862fd1631b0ffcf7e31f73ee1230489dab5b844f2340fd23c9e85665ab1b67
+    base: 7a0458f88c0b68b880f31de744ff4aba916454c5
+    expires: 2027-01-08
+    reason: Apply the requested Shop change and verify its exact protected paths with the native selection.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-shop/src/catalog.ts
+      - atf-shop/test/scenario-contract.test.ts
   - id: TS-SHOP-COMPONENTS-RO
     status: VERIFIED
     evidenceSha256: 79c5f3b3f9e8418bf3837352b80cb42acbac15f23aa674376a9efaecf932ed58
@@ -705,6 +726,16 @@ testChanges:
 
 ```yaml
 testChanges:
+  - id: TS-EXTENT-AUDIT-EN
+    status: VERIFIED
+    evidenceSha256: 45432b10ca32b140209da5004c38899640feec43a1f49d28ed6a9bd1a690003a
+    base: 2ec43be975f2280a7f21d36164ec7e21c679d575
+    expires: 2027-01-08
+    reason: Distinguish an interrupted Extent verifier from the original native verdict.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-reporting/src/transport.ts
+      - atf-reporting/test/publication.test.ts
   - id: TS-EXTENT-AUDIT-RO
     status: VERIFIED
     evidenceSha256: 400fb7ad9f128796bf5c87b9b55448a675f5f134e926ab3dd1bdec043ba590b7
