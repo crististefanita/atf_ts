@@ -11,6 +11,19 @@ Descarcă raportul Extent din [rezultatele Shop](#shop-pliers-flow-parity) și d
 - **Dovadă API.** În scenariile cu verificări API, găsești cererea din browser, răspunsul și comparațiile făcute pe baza lor.
 - **Verdict.** Regăsește scenariul în rezultatul Node TAP. Audit JSON păstrează pașii și comparațiile în ordine, pentru o verificare independentă.
 
+<a id="shop-configured-product"></a>
+
+## Shop cu produs configurabil
+
+Cele șase scenarii au trecut pe fiecare motor. Cumpărările au folosit două bucăți Slip Joint Pliers din stoc. Fiecare motor a folosit un cont sintetic proaspăt și a trecut verificarea sursei.
+
+[Manifestul rulărilor](shop-configured-product/manifest.json)
+
+| Motor | Raport | Rezultat nativ | Audit și timpi |
+| --- | --- | --- | --- |
+| Playwright · 6/6 | [Extent](shop-configured-product/playwright/playwright-1601925c-2fe6-4456-a00f-991d99c55941/extent-report.html) | [Node TAP](shop-configured-product/playwright/playwright-1601925c-2fe6-4456-a00f-991d99c55941/node-test.tap) | [Audit JSON](shop-configured-product/playwright/playwright-1601925c-2fe6-4456-a00f-991d99c55941/audit.json) · [Lifecycle](shop-configured-product/playwright/playwright-1601925c-2fe6-4456-a00f-991d99c55941/lifecycle.json) |
+| Selenium · 6/6 | [Extent](shop-configured-product/selenium/selenium-f7769a0e-ebde-469a-8884-fad4054fc5f3/extent-report.html) | [Node TAP](shop-configured-product/selenium/selenium-f7769a0e-ebde-469a-8884-fad4054fc5f3/node-test.tap) | [Audit JSON](shop-configured-product/selenium/selenium-f7769a0e-ebde-469a-8884-fad4054fc5f3/audit.json) · [Lifecycle](shop-configured-product/selenium/selenium-f7769a0e-ebde-469a-8884-fad4054fc5f3/lifecycle.json) |
+
 <a id="shop-pliers-flow-parity"></a>
 
 ## Calificarea fluxului Shop

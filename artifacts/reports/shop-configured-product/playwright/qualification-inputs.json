@@ -1,0 +1,12 @@
+{
+  "sourceRevision": "7648a6d57935f62df5e0193ad29a36e617fa6a05",
+  "engine": "playwright",
+  "runId": "playwright-1601925c-2fe6-4456-a00f-991d99c55941",
+  "application": "https://practicesoftwaretesting.com",
+  "product": "Slip Joint Pliers",
+  "productId": "01MA4Q8A6ZC1XMB2G59T01ETYB",
+  "unitPrice": 9.17,
+  "quantity": 2,
+  "independentPurchaseObservations": 5,
+  "accountIdentitySha256": "d8efe43be204be20467ba3620f67f5a215a38ca0d01169393048257c3cf1af34"
+}
