@@ -11,6 +11,8 @@ The same scenario identity and independent expected values apply to both engines
 | ShopNewAccountUiIT | UI + API | Can a newly registered customer purchase? |
 | ShopAuthenticatedUiIT | UI + API | Can an independent existing customer purchase? |
 
+The amount follows the dollar sign directly. An order requires a nonblank JSON string ID and an invoice that matches the UI. [Node contract checks](../atf-shop-contracts/test/contracts.test.ts)
+
 ## Account fixture
 
 The existing-account case uses a project-local ignored fixture. Provisioning is explicit and refuses to overwrite an existing account file.

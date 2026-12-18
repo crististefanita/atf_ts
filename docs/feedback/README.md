@@ -42,3 +42,21 @@ The API component test now proves that the deadline aborts a blocked response bo
 
 - [RAG capture and replay](../RAG.md)
 - [Testing selection](Testing_Selection_Review.md)
+
+<details>
+<summary><strong>Shop contract parity approval</strong></summary>
+
+```yaml
+testChanges:
+  - id: TS-SHOP-PARITY-EN
+    status: ACTIVE
+    base: 38ed373a32ec536c51f701014f1a0c26a653f18b
+    expires: 2027-01-08
+    reason: Apply the approved Shop contract repair and run the existing native gate for its exact protected paths.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-shop-contracts/test/contracts.test.ts
+      - atf-shop-contracts/test/shop-acceptance.json
+```
+
+</details>
