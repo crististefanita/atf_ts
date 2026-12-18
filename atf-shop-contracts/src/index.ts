@@ -25,7 +25,9 @@ export function invoice(confirmation: string): string {
 
 export function money(name: string, expected: number, actual: string): Comparison {
   const printed = actual.trim();
-  return { name, expected: '$' + (expected / 100).toFixed(2), actual, passed: printed.startsWith('$') && cents(printed.slice(1)) === expected };
+  const price = printed.slice(1);
+  return { name, expected: '$' + (expected / 100).toFixed(2), actual,
+    passed: printed.startsWith('$') && price === price.trimStart() && cents(price) === expected };
 }
 
 export function matches(name: string, expected: string, actual: unknown, passes: boolean): Comparison {
@@ -64,8 +66,8 @@ export const shopApi = {
   },
   product(exchange: NetworkExchange, name: string, id: string): NetworkValidation {
     const detail = json(exchange.responseJson);
-    return { exchange, comparisons: [...response(exchange, 200), compare('API product name', name, text(detail.name)),
-      compare('API product id', id, text(detail.id))] };
+    return { exchange, comparisons: [...response(exchange, 200), compare('API product id', id, text(detail.id)),
+      compare('API product name', name, text(detail.name))] };
   },
   registration(exchange: NetworkExchange): NetworkValidation {
     return { exchange, comparisons: [...response(exchange),
@@ -84,8 +86,9 @@ export const shopApi = {
   },
   cartState(exchange: NetworkExchange, id: string, quantity: number): NetworkValidation {
     const found = list(cartJson(exchange.responseJson).cart_items).some(item => text(item.product_id) === id && item.quantity === quantity);
+    const expected = id + ' quantity=' + quantity;
     return { exchange, comparisons: [...response(exchange, 200),
-      matches('API cart contains configured line', id + ' x ' + quantity, found ? id + ' x ' + quantity : 'matching line absent', found)] };
+      matches('API cart contains configured line', expected, found ? expected : 'matching line absent', found)] };
   },
   payment(exchange: NetworkExchange, configured: string): NetworkValidation {
     return { exchange, comparisons: [...response(exchange, 200),
@@ -95,9 +98,10 @@ export const shopApi = {
   order(exchange: NetworkExchange, confirmation: string, expected: OrderExpectation, cart: string): NetworkValidation {
     const body = json(exchange.responseJson);
     const invoiceNumber = text(body.invoice_number);
+    const orderId = typeof body.id === 'string' ? body.id : '';
     return { exchange, comparisons: [...response(exchange),
-      matches('API order id', 'non-empty', body.id, !!text(body.id).trim()),
-      matches('API invoice number', 'non-empty', invoiceNumber, !!invoiceNumber),
+      matches('API order id', 'nonblank text', orderId, orderId.trim().length > 0),
+      matches('API invoice number', 'nonblank text', invoiceNumber, invoiceNumber.trim().length > 0),
       compare('UI/API invoice correlation', invoiceNumber, invoice(confirmation)),
       matches('API order total', (expected.total / 100).toFixed(2), body.total, typeof body.total === 'number' && cents(String(body.total)) === expected.total),
       compare('API order uses active cart', cart, text(json(exchange.requestJson).cart_id))] };

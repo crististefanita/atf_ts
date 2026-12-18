@@ -25,7 +25,7 @@ test('matches the Java fixtures for the cart and order', () => {
   const fixture = JSON.parse(readFileSync(resolve(projectRoot(), 'atf-shop-contracts/test/shop-acceptance.json'), 'utf8')) as {
     schemaVersion: number;
     cart: { quantity: string; product: string; accepted: boolean }[];
-    orders: { orderId: string | null; cart: string; invoice: string; accepted: boolean }[];
+    orders: { orderId: unknown; cart: string; invoice: string; accepted: boolean }[];
   };
   assert.equal(fixture.schemaVersion, 1);
   for (const { quantity, product, accepted } of fixture.cart) {

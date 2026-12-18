@@ -11,6 +11,8 @@ Aceeași identitate de scenariu și aceleași valori așteptate se aplică ambel
 | ShopNewAccountUiIT | UI + API | Poate cumpăra un client abia înregistrat? |
 | ShopAuthenticatedUiIT | UI + API | Poate cumpăra un client existent independent? |
 
+Suma urmează imediat după semnul dolarului. Comanda cere un ID textual nevid și o factură care coincide cu confirmarea din UI. [Probele de contract Node](../atf-shop-contracts/test/contracts.test.ts)
+
 ## Contul de test
 
 Cazul cu un cont existent folosește un fișier local ignorat de Git. Pregătirea se face explicit și refuză suprascrierea contului existent.
