@@ -11,6 +11,19 @@ Download the Extent report from the [Shop results](#shop-pliers-flow-parity) and
 - **API evidence.** In scenarios with API checks, read the browser request, response and the comparisons made on them.
 - **Verdict.** Match the scenario to its entry in Node TAP. Audit JSON preserves the ordered steps and comparisons for independent inspection.
 
+<a id="shop-configured-product"></a>
+
+## Shop with a configured product
+
+The six scenarios passed on each engine. Purchases used two in-stock Slip Joint Pliers. Each engine used a fresh synthetic account and passed source verification.
+
+[Run manifest](shop-configured-product/manifest.json)
+
+| Engine | Report | Native result | Audit and timing |
+| --- | --- | --- | --- |
+| Playwright · 6/6 | [Extent](shop-configured-product/playwright/playwright-1601925c-2fe6-4456-a00f-991d99c55941/extent-report.html) | [Node TAP](shop-configured-product/playwright/playwright-1601925c-2fe6-4456-a00f-991d99c55941/node-test.tap) | [Audit JSON](shop-configured-product/playwright/playwright-1601925c-2fe6-4456-a00f-991d99c55941/audit.json) · [Lifecycle](shop-configured-product/playwright/playwright-1601925c-2fe6-4456-a00f-991d99c55941/lifecycle.json) |
+| Selenium · 6/6 | [Extent](shop-configured-product/selenium/selenium-f7769a0e-ebde-469a-8884-fad4054fc5f3/extent-report.html) | [Node TAP](shop-configured-product/selenium/selenium-f7769a0e-ebde-469a-8884-fad4054fc5f3/node-test.tap) | [Audit JSON](shop-configured-product/selenium/selenium-f7769a0e-ebde-469a-8884-fad4054fc5f3/audit.json) · [Lifecycle](shop-configured-product/selenium/selenium-f7769a0e-ebde-469a-8884-fad4054fc5f3/lifecycle.json) |
+
 <a id="shop-pliers-flow-parity"></a>
 
 ## Shop flow qualification
