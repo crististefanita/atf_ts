@@ -1,0 +1,47 @@
+TAP version 13
+# Subtest: selectedProductKeepsItsIdentityOnTheDetailPage
+ok 1 - selectedProductKeepsItsIdentityOnTheDetailPage
+  ---
+  duration_ms: 59472.9237
+  type: 'test'
+  ...
+# Subtest: configuredGuestCanCompletePurchase
+ok 2 - configuredGuestCanCompletePurchase
+  ---
+  duration_ms: 93940.2935
+  type: 'test'
+  ...
+# Subtest: configuredGuestCanCompletePurchaseWithUiEvidenceOnly
+ok 3 - configuredGuestCanCompletePurchaseWithUiEvidenceOnly
+  ---
+  duration_ms: 101364.0556
+  type: 'test'
+  ...
+# Subtest: configuredGuestCompletesOneUiOnlyFlow
+ok 4 - configuredGuestCompletesOneUiOnlyFlow
+  ---
+  duration_ms: 136273.569
+  type: 'test'
+  ...
+# Subtest: newAccountCanCompletePurchase
+ok 5 - newAccountCanCompletePurchase
+  ---
+  duration_ms: 160129.4906
+  type: 'test'
+  ...
+# Subtest: existingAccountCanCompletePurchase
+ok 6 - existingAccountCanCompletePurchase
+  ---
+  duration_ms: 75763.2075
+  type: 'test'
+  ...
+# Extent: C:\\work\\3\\all\\atf_ts\\artifacts\\runs\\trace-pliers-serial-selenium\\selenium\\selenium-a629ea7a-11c2-4e1d-b826-1bc97bf099d8\\extent-report.html
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 652606.3408
