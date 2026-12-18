@@ -141,3 +141,9 @@ Compară JSON-ul cu indexul păstrat. Comanda reconciliază cazurile native și 
 | RO | [Raport](quality/extent-cleanup-ro/extent-report.html) | [Recipisă](quality/extent-cleanup-ro/quality-receipt.json) | [Audit](quality/extent-cleanup-ro/publication.json) |
 
 Fiecare ediție consemnează șase runde consecutive de transport și o verificare a publicatorului. Recipisa leagă verdictele native și duratele de intrările verificate.
+
+<a id="shop-shared-pliers"></a>
+
+## Pliers pe ambele motoare
+
+Aceeași instanță ToolShop, același produs și câte un cont proaspăt pe motor. Manifestul leagă cele 12 verdicte de fișierele originale și de sursa rulării. [Manifestul rulărilor](shop-shared-pliers/manifest.json)
