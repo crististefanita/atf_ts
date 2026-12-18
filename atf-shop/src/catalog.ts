@@ -8,19 +8,27 @@ import type { ShopSettings } from './settings.js';
 
 export interface PreparedProduct { id: string; expected: OrderExpectation; fence: number }
 
+export async function observeProductName(ui: Pick<UiActions, 'observe'>): Promise<string> {
+  const heading = await ui.observe(by.PRODUCT_NAME);
+  if (!heading.visible) return '';
+  if (!heading.text.endsWith('ECO')) return heading.text;
+  const badge = await ui.observe(by.PRODUCT_NAME + " > [data-test='eco-badge']");
+  return badge.visible && badge.text === 'ECO' ? heading.text.replace(/\s+ECO$/, '') : heading.text;
+}
+
 export async function inspectFirstProduct(ui: UiActions, base: string): Promise<void> {
   const evidence = new ShopEvidence(ui, false, false);
   await ui.open(base);
   const card = await evidence.ready('CARDS');
   const catalogName = await ui.readText('Observe first catalog product', by.CARD_NAMES);
   await ui.click('Open the selected product', by.CARDS);
-  const detail = await ui.await('Product detail appears', by.PRODUCT_NAME, () => ui.observe(by.PRODUCT_NAME), value => value.visible && !!value.text);
+  const detail = await ui.await('Product detail appears', by.PRODUCT_NAME, () => observeProductName(ui), value => !!value);
   const purchase = await ui.observe(by.ADD_TO_CART);
   const expectedRoute = new URL(card.href, base).pathname;
   const routeNow = new URL(await ui.currentUrl()).pathname;
   await ui.validate('Product detail preserves catalog identity', [
     matches('Catalog product identity', 'non-empty', catalogName, !!catalogName.trim()),
-    compare('Product name on detail page', catalogName, detail.text),
+    compare('Product name on detail page', catalogName, detail),
     matches('Selected product route', expectedRoute, routeNow, routeNow.startsWith('/product/') && routeNow === expectedRoute),
     matches('Product detail offers its purchase action', 'Add to cart', purchase.text, purchase.visible && purchase.text === 'Add to cart')
   ]);
@@ -61,11 +69,11 @@ export async function prepareProduct(evidence: ShopEvidence, base: string, setti
   const id = path.split('/').at(-1) ?? '';
   const detailFence = await ui.trafficMarker();
   await ui.click('Open configured product', selector);
-  const state = await ui.await('Product identity settles', by.PRODUCT_NAME, () => ui.observe(by.PRODUCT_NAME), row => row.visible && row.text === settings.product);
+  const name = await ui.await('Product identity settles', by.PRODUCT_NAME, () => observeProductName(ui), value => value === settings.product);
   const rows = await evidence.controls(['PRODUCT_NAME','PRICE','DESCRIPTION','QUANTITY','ADD_TO_CART'], ['QUANTITY','ADD_TO_CART']);
   const actualPath = new URL(await ui.currentUrl()).pathname;
   const routeMatches = path.startsWith('/product/') && !!id && path === actualPath;
-  rows.push(compare('Configured product name', settings.product, state.text),
+  rows.push(compare('Configured product name', settings.product, name),
     matches('Selected product route', path, actualPath, routeMatches));
   const detail = api && routeMatches ? await evidence.network(detailFence, row => route(row, 'GET', '/products/' + id), 'selected product detail') : undefined;
   await evidence.checkpoint('Configured product is ready to buy', rows, detail ? [shopApi.search(search, settings.product, id), shopApi.product(detail, settings.product, id)] : []);

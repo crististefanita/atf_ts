@@ -15,6 +15,8 @@ Suma urmează imediat după semnul dolarului. Comanda cere un ID textual nevid �
 
 Setează `ATF_SHOP_PRODUCT_NAME` la numele exact al unui produs în stoc înainte de calificare. Păstrează produsul și cantitatea pe ambele motoare și consemnează identitatea în dovada rulării.
 
+Titlul produsului și eticheta ECO sunt citite separat. Numele rămâne o comparație exactă, iar ruta și identitatea din API se verifică în continuare.
+
 ## Contul de test
 
 Cazul cu un cont existent folosește un fișier local ignorat de Git. Pregătirea se face explicit și refuză suprascrierea contului existent.
