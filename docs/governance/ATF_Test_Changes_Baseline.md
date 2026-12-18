@@ -700,3 +700,19 @@ testChanges:
       - atf-shop/src/catalog.ts
       - atf-shop/test/scenario-contract.test.ts
 ```
+
+## TS-EXTENT-AUDIT-RO
+
+```yaml
+testChanges:
+  - id: TS-EXTENT-AUDIT-RO
+    status: VERIFIED
+    evidenceSha256: 400fb7ad9f128796bf5c87b9b55448a675f5f134e926ab3dd1bdec043ba590b7
+    base: 5f99db885216a12ba326f5b5a0753d3780aa2cbb
+    expires: 2027-01-08
+    reason: Distinge întreruperea verificatorului Extent de verdictul testelor deja păstrat.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-reporting/src/transport.ts
+      - atf-reporting/test/publication.test.ts
+```
