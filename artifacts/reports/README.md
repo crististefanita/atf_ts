@@ -147,3 +147,9 @@ Each edition records six consecutive transport trials and one publisher check. T
 ## Pliers on both engines
 
 One ToolShop instance, one product and a fresh account per engine. The manifest connects all 12 verdicts to the original files and producing source. [Run manifest](shop-shared-pliers/manifest.json)
+
+<a id="shop-pliers-driver-trace"></a>
+
+## Pliers and browser shutdown
+
+[Run manifest](shop-pliers-driver-trace/manifest.json)
