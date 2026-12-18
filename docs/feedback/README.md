@@ -57,6 +57,7 @@ testChanges:
     paths:
       - atf-shop-contracts/test/contracts.test.ts
       - atf-shop-contracts/test/shop-acceptance.json
+      - atf-shop/src/settings.ts
 ```
 
 </details>
