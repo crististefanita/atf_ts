@@ -141,3 +141,9 @@ Compare the JSON with the retained index. The command reconciles the native case
 | RO | [Report](quality/extent-cleanup-ro/extent-report.html) | [Receipt](quality/extent-cleanup-ro/quality-receipt.json) | [Audit](quality/extent-cleanup-ro/publication.json) |
 
 Each edition records six consecutive transport trials and one publisher check. The receipt binds native outcomes and durations to the reviewed inputs.
+
+<a id="shop-shared-pliers"></a>
+
+## Pliers on both engines
+
+One ToolShop instance, one product and a fresh account per engine. The manifest connects all 12 verdicts to the original files and producing source. [Run manifest](shop-shared-pliers/manifest.json)
