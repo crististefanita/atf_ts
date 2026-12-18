@@ -42,18 +42,3 @@ The API component test now proves that the deadline aborts a blocked response bo
 
 - [RAG capture and replay](../RAG.md)
 - [Testing selection](Testing_Selection_Review.md)
-
-## TS-EXTENT-AUDIT-EN
-
-```yaml
-testChanges:
-  - id: TS-EXTENT-AUDIT-EN
-    status: ACTIVE
-    base: 2ec43be975f2280a7f21d36164ec7e21c679d575
-    expires: 2027-01-08
-    reason: Distinguish an interrupted Extent verifier from the original native verdict.
-    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
-    paths:
-      - atf-reporting/src/transport.ts
-      - atf-reporting/test/publication.test.ts
-```

@@ -700,3 +700,19 @@ testChanges:
       - atf-shop/src/catalog.ts
       - atf-shop/test/scenario-contract.test.ts
 ```
+
+## TS-EXTENT-AUDIT-EN
+
+```yaml
+testChanges:
+  - id: TS-EXTENT-AUDIT-EN
+    status: VERIFIED
+    evidenceSha256: 45432b10ca32b140209da5004c38899640feec43a1f49d28ed6a9bd1a690003a
+    base: 2ec43be975f2280a7f21d36164ec7e21c679d575
+    expires: 2027-01-08
+    reason: Distinguish an interrupted Extent verifier from the original native verdict.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-reporting/src/transport.ts
+      - atf-reporting/test/publication.test.ts
+```
