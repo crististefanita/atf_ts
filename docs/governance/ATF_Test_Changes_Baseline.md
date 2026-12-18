@@ -667,3 +667,20 @@ testChanges:
 ```
 
 </details>
+
+## TS-SHOP-PARITY-RO
+
+```yaml
+testChanges:
+  - id: TS-SHOP-PARITY-RO
+    status: VERIFIED
+    evidenceSha256: 9db924997a53da52cd73748b39ab511b79fa94adb7f5a537d847b4cbfa8af929
+    base: a6748a18099c25580965c5a13c347587c587a5f6
+    expires: 2027-01-08
+    reason: Aplică remedierea aprobată a contractului Shop și verifică prin poarta nativă căile protejate declarate.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-shop-contracts/test/contracts.test.ts
+      - atf-shop-contracts/test/shop-acceptance.json
+      - atf-shop/src/settings.ts
+```
