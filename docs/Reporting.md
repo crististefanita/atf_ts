@@ -61,4 +61,6 @@ To verify an archived run against its source, use the producing commit from the 
 
 `npm run test:governance` checks the published Shop cohort. For a retained cohort directory, run `node scripts/compare-shop.mjs --catalog <cohort>`.
 
+`EXTENT-VERIFY-TIMEOUT` names the run whose offline Java verification exceeded its deadline. Repeat the catalog check against the same report bytes. The Node TAP remains the original test verdict.
+
 The catalog ties the original files, source revision and completed browser release to the native Node verdicts and Extent. A pending browser release causes a native failure.

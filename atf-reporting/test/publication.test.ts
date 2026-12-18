@@ -1,9 +1,24 @@
 import assert from 'node:assert/strict';
+import childProcess from 'node:child_process';
+import { syncBuiltinESMExports } from 'node:module';
 import { test } from 'node:test';
 import { mkdir, readFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { loadConfiguration } from '@atf-ts/core';
-import { ReportRun } from '../src/index.js';
+import { inspectPublishedExtent, ReportRun } from '../src/index.js';
+
+test('names an offline verifier timeout without reading its partial output', context => {
+  const failure = Object.assign(new Error('Verifier exceeded deadline'), { code: 'ETIMEDOUT' });
+  context.mock.method(childProcess, 'spawnSync', () => ({ error: failure, stdout: '[' }));
+  syncBuiltinESMExports();
+  try {
+    assert.throws(() => inspectPublishedExtent(process.cwd(), join('retained', 'playwright-original')),
+      { message: /^EXTENT-VERIFY-TIMEOUT: playwright-original exceeded 120s/, cause: failure });
+  } finally {
+    context.mock.restoreAll();
+    syncBuiltinESMExports();
+  }
+});
 
 test('retains the original renderer and keeps a setup failure terminal', async () => {
   const config = loadConfiguration();
