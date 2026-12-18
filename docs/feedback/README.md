@@ -42,3 +42,18 @@ Testul de componentă API confirmă că termenul întrerupe citirea corpului blo
 
 - [Capturarea și reluarea RAG](../RAG.md)
 - [Selecția testelor](Testing_Selection_Review.md)
+
+## TS-EXTENT-AUDIT-RO
+
+```yaml
+testChanges:
+  - id: TS-EXTENT-AUDIT-RO
+    status: ACTIVE
+    base: 5f99db885216a12ba326f5b5a0753d3780aa2cbb
+    expires: 2027-01-08
+    reason: Distinge întreruperea verificatorului Extent de verdictul testelor deja păstrat.
+    proof: 'node --test --test-name-pattern="^accepts reviewed test changes$" scripts/test-change.proof.mjs'
+    paths:
+      - atf-reporting/src/transport.ts
+      - atf-reporting/test/publication.test.ts
+```

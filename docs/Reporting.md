@@ -61,4 +61,6 @@ Pentru a verifica sursa unei rulări arhivate, folosește commitul producător d
 
 `npm run test:governance` verifică dosarul Shop publicat. Pentru un dosar arhivat, rulează `node scripts/compare-shop.mjs --catalog <dosar>`.
 
+`EXTENT-VERIFY-TIMEOUT` identifică rularea pentru care verificarea Java offline a depășit termenul. Reia verificarea catalogului pe aceiași octeți ai raportului. TAP-ul Node păstrează verdictul original al testelor.
+
 Catalogul leagă fișierele originale, revizia producătoare și eliberarea browserului de verdictele Node și de Extent. O eliberare amânată a browserului produce un eșec nativ.

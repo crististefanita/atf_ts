@@ -2,13 +2,14 @@ import { execFile, spawn, spawnSync } from 'node:child_process';
 import type { ChildProcessWithoutNullStreams } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { accessSync, constants, existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
-import { delimiter, join } from 'node:path';
+import { basename, delimiter, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 
 const jar = 'atf-reporting-1.0.0-j35.jar';
 const renderOperations = new Set(['flush', 'audit', 'close']);
 const terminationBudgetMs = 5_000;
 const windowsTreeBudgetMs = 20_000;
+const publicationAuditBudgetMs = 120_000;
 type JsonObject = Record<string, unknown>;
 interface Reply { id: number; ok: boolean; data?: JsonObject; result?: JsonObject; error?: string }
 interface BridgeCommand { executable: string; args: readonly string[] }
@@ -174,11 +175,16 @@ async function terminateProcessTree(child: ChildProcessWithoutNullStreams): Prom
 }
 
 export function inspectPublishedExtent(root: string, directory: string, executable = javaCommand()): readonly string[] {
+  const run = basename(resolve(root, directory));
   const result = spawnSync(executable, ['-cp', classpath(root), 'com.atf.reporting.bridge.PublishedEvidenceAudit', directory], {
-    cwd: root, encoding: 'utf8', windowsHide: true, timeout: 120_000
+    cwd: root, encoding: 'utf8', windowsHide: true, timeout: publicationAuditBudgetMs
   });
-  if (result.error) throw result.error;
-  if (result.status !== 0) throw new Error('Cannot inspect original published Extent evidence: ' + result.stderr.trim());
+  if (result.error && 'code' in result.error && result.error.code === 'ETIMEDOUT')
+    throw new Error(`EXTENT-VERIFY-TIMEOUT: ${run} exceeded ${publicationAuditBudgetMs / 1000}s during offline verification. Rerun the catalog check against the same report.`, { cause: result.error });
+  if (result.error)
+    throw new Error(`EXTENT-VERIFY-PROCESS: Cannot start or read the verifier for ${run}: ${result.error.message}`, { cause: result.error });
+  if (result.status !== 0)
+    throw new Error(`EXTENT-VERIFY-PROCESS: The verifier failed for ${run}: ${result.stderr.trim() || result.signal || result.status}`);
   const findings: unknown = JSON.parse(result.stdout);
   if (!Array.isArray(findings) || !findings.every(finding => typeof finding === 'string'))
     throw new Error('The publication auditor returned an invalid response.');
