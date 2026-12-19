@@ -43,6 +43,9 @@ export class Checkout {
   private async identity() {
     const { evidence, settings } = this;
     if (this.authenticated) {
+      // The address form is already mounted. Let it hydrate before step entry can start a second load.
+      await evidence.ui.await('Saved billing address is populated', by.POSTAL_CODE,
+        () => evidence.ui.observe(by.POSTAL_CODE), field => field.value.trim().length > 0);
       await evidence.ready('AUTHENTICATED_PROCEED');
       await evidence.checkpoint('Authenticated checkout is ready', await evidence.controls(['AUTHENTICATED_PROCEED'], ['AUTHENTICATED_PROCEED']));
       await evidence.click('AUTHENTICATED_PROCEED', 'Proceed as the authenticated customer');
@@ -69,10 +72,6 @@ export class Checkout {
     const { ui } = evidence;
     const address = settings.billing;
     await evidence.ready('COUNTRY');
-    if (this.authenticated) {
-      await ui.await('Saved billing address is populated', by.POSTAL_CODE, () => ui.observe(by.POSTAL_CODE),
-        field => field.visible && field.value.trim().length > 0);
-    }
     const fence = await ui.trafficMarker();
     await ui.select('Select billing country', by.COUNTRY, address.country);
     await evidence.fill('POSTAL_CODE', address.postalCode);
